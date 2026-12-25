@@ -1,0 +1,3148 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뷰티 MD 인사이트</title>
+<style>
+  :root{
+    --paper:#F6F1E7;
+    --card:#FFFDF8;
+    --ink:#15110E;
+    --muted:#6E6255;
+    --line:#E1D6C4;
+    --accent:#8A6A2F;
+    --accent-soft:#F0E4C8;
+    --g:#1E7A4C;
+    --s:#C9264A;
+    --mu:#111111;
+    --zz:#C2185B;
+    --ab:#7A3FCB;
+    --oy:#5E7A1E;
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#131110;
+      --card:#1D1A17;
+      --ink:#F5EEE2;
+      --muted:#A2958A;
+      --line:#332C26;
+      --accent:#D8BC6A;
+      --accent-soft:#33291A;
+      --g:#5FC08B;
+      --s:#FF6E82;
+      --mu:#E6E0D6;
+      --zz:#FF7BA9;
+      --ab:#B995FF;
+      --oy:#B7D46A;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  }
+  body[data-cat="sun"]{--accent:#E2551F;--accent-soft:#FFE4CE}
+  body[data-cat="men"]{--accent:#1F4E6B;--accent-soft:#DDE8EE}
+  body[data-cat="skin"]{--accent:#2F6B4F;--accent-soft:#E2EEDF}
+  body[data-cat="makeup"]{--accent:#B0246B;--accent-soft:#F7DCE8}
+  body[data-cat="cleanser"]{--accent:#2A6F8E;--accent-soft:#DCEBF1}
+  body[data-cat="hairbody"]{--accent:#6B4E8E;--accent-soft:#E7DEF2}
+  @media (prefers-color-scheme: dark){
+    body[data-cat="sun"]{--accent:#FF7A45;--accent-soft:#3A2419}
+    body[data-cat="men"]{--accent:#7FB4D4;--accent-soft:#1B2B36}
+    body[data-cat="skin"]{--accent:#7BC49B;--accent-soft:#1B2E24}
+    body[data-cat="makeup"]{--accent:#FF8FC0;--accent-soft:#33192A}
+    body[data-cat="cleanser"]{--accent:#7FC6E0;--accent-soft:#152A33}
+    body[data-cat="hairbody"]{--accent:#C0A5EE;--accent-soft:#271E33}
+  }
+  a{color:inherit}
+  .wrap{max-width:820px;margin:0 auto;padding:0 17px}
+
+  .shelfedge{height:7px;background:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 18px);opacity:.85}
+  header{padding:20px 0 14px;border-bottom:2px solid var(--ink)}
+  .kicker{
+    font-family:"Barlow Condensed", Pretendard, sans-serif;text-transform:uppercase;
+    letter-spacing:.2em;font-size:11.5px;color:var(--muted);margin:0 0 9px;
+    display:flex;align-items:center;gap:9px;
+  }
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+  h1{font-family:"Do Hyeon", Pretendard, sans-serif;font-weight:400;font-size:29px;line-height:1.2;margin:0 0 9px;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .stamp{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+  .stamp b{color:var(--ink);font-weight:600}
+
+  .catswitch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 4px}
+  @media (max-width:359px){ .catswitch{grid-template-columns:repeat(3,1fr)} }
+  .catswitch button{
+    position:relative;appearance:none;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:11px 10px 10px;
+  }
+  .catswitch button .ic{display:block;font-size:15px;line-height:1;margin-bottom:6px}
+  .catswitch button .t{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.03em;line-height:1.25;word-break:keep-all}
+  .catswitch button .d{display:none}
+  .catswitch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (min-width:560px){ .catswitch button .d{display:block;font-size:10.5px;color:var(--muted);margin-top:2px} }
+  .catswitch button[aria-pressed="true"] .d{color:rgba(255,255,255,.8)}
+
+  .stathead{margin-top:20px;margin-bottom:3px}
+  .stathead .amp{color:var(--muted);font-weight:400;font-size:14px}
+  .stats{display:grid;gap:8px;margin:11px 0 0}
+  @media (min-width:720px){ .stats{grid-template-columns:1fr 1fr} }
+  .mall{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 13px 12px;position:relative;overflow:hidden}
+  .mall::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--mc,var(--muted));opacity:.5}
+  .mall.mine{--mc:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .mall.mine::before{opacity:1;width:4px}
+  .mall .hd{display:flex;align-items:center;gap:6px;margin:0 0 7px}
+  .mall .hd .nm{font-family:"Do Hyeon",Pretendard,sans-serif;font-size:15.5px;font-weight:400;line-height:1.05;margin:0}
+  .mall .badge{font-family:"Barlow Condensed",sans-serif;font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--card);background:var(--accent);border-radius:3px;padding:1px 4px 2px}
+  .mall .lab{font-family:"Barlow Condensed",sans-serif;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+  .mall .brands{font-size:13px;font-weight:700;line-height:1.45;letter-spacing:-.015em;margin:0 0 9px}
+  .mall .shape{display:flex;gap:2px;height:7px;border-radius:4px;overflow:hidden;margin:0 0 5px;background:var(--line)}
+  .mall .shape i{display:block;height:100%}
+  .mall .legend{display:flex;flex-wrap:wrap;gap:9px;font-size:10.5px;color:var(--muted);margin:0 0 9px}
+  .mall .legend b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .mall .legend i{width:6px;height:6px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:1px}
+  .mall .pt{font-size:12px;line-height:1.6;margin:0}
+  .mall .pt b{font-weight:700}
+  .mall.empty .brands{color:var(--muted);font-weight:600}
+  .mall.empty .pt{color:var(--muted)}
+  .k1{background:var(--accent)}
+  .k2{background:var(--ab)}
+  .k3{background:var(--ink);opacity:.28}
+  .dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none}
+
+  .tabbar{position:sticky;top:0;z-index:30;margin-top:18px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{
+    appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);
+    font-family:inherit;font-size:13px;font-weight:600;padding:11px 10px 9px;white-space:nowrap;cursor:pointer;
+  }
+  .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+  h2{font-family:"Do Hyeon", Pretendard, sans-serif;font-weight:400;font-size:18px;margin:24px 0 5px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  h2 .n{font-family:"Barlow Condensed",sans-serif;font-size:12px;letter-spacing:.14em;color:var(--accent)}
+  .lede{font-size:12.5px;color:var(--muted);margin:0 0 13px;line-height:1.6}
+
+  ol.rank{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+  @media (min-width:720px){ ol.rank{display:grid;grid-template-columns:1fr 1fr;column-gap:24px} }
+  ol.rank li{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:13px 0 12px;border-bottom:1px solid var(--line)}
+  .rk{font-family:"Barlow Condensed",sans-serif;font-size:29px;line-height:.92;font-weight:600;font-variant-numeric:tabular-nums;color:var(--line);padding-top:2px}
+  li.top .rk{color:var(--accent)}
+  .nm{font-size:13.5px;line-height:1.45;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+  .chip{font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card);white-space:nowrap}
+  .chip.t{color:var(--accent);border-color:currentColor;background:transparent;font-weight:600}
+  .pl{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+  .was{font-size:11.5px;color:var(--muted);text-decoration:line-through}
+  .now{font-family:"Barlow Condensed", Pretendard, sans-serif;font-variant-numeric:tabular-nums;font-size:19px;font-weight:700}
+  .off{font-family:"Barlow Condensed",sans-serif;font-size:12px;font-weight:600;color:#fff;background:var(--accent);border-radius:3px;padding:1px 5px 2px}
+  .plain{font-size:10.5px;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:9px}
+  .ship{font-size:11px;color:var(--muted);min-width:0;line-height:1.4}
+
+  .rev{margin-top:9px;background:var(--accent-soft);border-left:2px solid var(--accent);border-radius:0 8px 8px 0;padding:8px 10px 9px}
+  .rev.na{background:transparent;border-left:2px dashed var(--line)}
+  .rev .rh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700;letter-spacing:-.01em;color:var(--accent);margin:0 0 5px}
+  .rev.na .rh{color:var(--muted)}
+  .rev .rh .sc{font-family:"Barlow Condensed",Pretendard,sans-serif;font-variant-numeric:tabular-nums;font-size:12px;color:var(--ink);letter-spacing:0}
+  .rev .rh .sc b{font-size:14.5px}
+  .rev p{margin:0 0 4px;font-size:11.8px;line-height:1.62;color:var(--ink);letter-spacing:-.005em}
+  .rev p:last-child{margin-bottom:0}
+  .rev p b{font-weight:700}
+  .rev .lb{display:inline-block;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.04em;padding:1px 5px 2px;border-radius:3px;margin-right:4px;vertical-align:1px}
+  .rev .lb.ok{background:var(--accent);color:#fff}
+  .rev .lb.bad{background:var(--ink);color:var(--paper)}
+  .rev .src{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+  .revco{margin:13px 0 0;padding:11px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  .revco h4{margin:0 0 6px;font-family:"Do Hyeon",Pretendard,sans-serif;font-size:13.5px;font-weight:400}
+  .revco p{margin:0 0 4px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+  .revco p:last-child{margin-bottom:0}
+  .revco b{color:var(--ink);font-weight:600}
+  a.go{font-size:11.5px;font-weight:600;text-decoration:none;white-space:nowrap;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:1px}
+
+  .matrix{border-top:2px solid var(--ink);margin:12px 0 0}
+  @media (min-width:760px){ .matrix{display:grid;grid-template-columns:1fr 1fr;column-gap:26px} }
+  .matrix .rw{padding:11px 0 10px;border-bottom:1px solid var(--line)}
+  .matrix .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:3px}
+  .matrix .n{font-family:"Do Hyeon",Pretendard,sans-serif;font-size:14.5px;font-weight:400;display:flex;align-items:center;gap:5px}
+  .matrix .n .mine{font-family:"Barlow Condensed",sans-serif;font-size:9px;font-weight:700;letter-spacing:.09em;color:var(--accent);border:1px solid currentColor;border-radius:3px;padding:0 3px 1px}
+  .matrix .f{font-family:"Barlow Condensed",sans-serif;font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .matrix .b{display:block;font-size:12.5px;font-weight:700;line-height:1.4;margin:0 0 3px;letter-spacing:-.01em}
+  .matrix .x{display:block;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .matrix .x b{color:var(--ink);font-weight:600}
+
+  .champ{margin:12px 0 0;border-top:2px solid var(--ink)}
+  .champ .row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+  .champ .row .p{font-family:"Barlow Condensed",sans-serif;font-weight:600;color:var(--accent);font-size:14px}
+  .champ .row .t{font-size:12px;line-height:1.4;min-width:0}
+  .champ .row .t b{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-bottom:1px}
+  .champ .row .v{font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  ol.takes{list-style:none;padding:0;margin:12px 0 0;counter-reset:tk}
+  ol.takes li{position:relative;padding:0 0 12px 28px;border-bottom:1px solid var(--line);padding-top:1px}
+  ol.takes li + li{padding-top:11px}
+  ol.takes li::before{counter-increment:tk;content:counter(tk,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:600;color:var(--accent)}
+  ol.takes li + li::before{top:11px}
+  ol.takes b{font-weight:700}
+  ol.takes .tx{font-size:13px;line-height:1.62}
+  .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .kw span{font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+  .missing{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:15px;margin-top:12px}
+  .missing h3{margin:0 0 7px;font-family:"Do Hyeon",sans-serif;font-size:15px;font-weight:400}
+  .missing p{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.65}
+  .missing p:last-child{margin-bottom:0}
+  .missing b{color:var(--ink)}
+  .missing a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+
+  .oylink{display:grid;gap:8px;margin-top:12px}
+  a.oyl{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;
+  }
+  a.oyl .l{min-width:0}
+  a.oyl .l b{display:block;font-size:13.5px;font-weight:700;margin-bottom:2px}
+  a.oyl .l span{font-size:11.5px;color:var(--muted)}
+  a.oyl .ar{font-family:"Barlow Condensed",sans-serif;font-size:15px;color:var(--oy)}
+
+  footer{margin-top:26px;border-top:2px solid var(--ink);padding-top:14px}
+  .actions{display:grid;gap:8px;margin:0 0 14px}
+  a.act{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:var(--radius);padding:12px 14px;font-size:13.5px;font-weight:600}
+  a.act.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  a.act .ar{font-family:"Barlow Condensed",sans-serif;font-size:15px;opacity:.6}
+  .src{font-size:11px;color:var(--muted);line-height:1.75;margin:0}
+  .src a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .sign{margin-top:16px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-family:"Barlow Condensed",sans-serif}
+  .fade{animation:f .25s ease both}
+  @keyframes f{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none}}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body data-cat="all">
+
+<div class="shelfedge"></div>
+
+<div class="wrap">
+
+  <header>
+    <p class="kicker">Beauty Shelf Report · Vol.17 · MD VIEW</p>
+    <h1><em id="h1cat">뷰티 전체</em> MD 인사이트</h1>
+    <p class="stamp"><b>2026.12.25 (금) 10:00</b> 기준 · 11번가 · G마켓 · 무신사 · 지그재그 · 에이블리</p>
+  </header>
+
+  <div class="catswitch" id="catswitch" role="group" aria-label="카테고리 선택">
+    <button type="button" data-cat="all" aria-pressed="true">
+      <span class="ic">💄</span><span class="t">뷰티 전체</span><span class="d">스킨·메이크업·향수</span>
+    </button>
+    <button type="button" data-cat="sun" aria-pressed="false">
+      <span class="ic">☀️</span><span class="t">선케어</span><span class="d">선크림·선쿠션</span>
+    </button>
+    <button type="button" data-cat="men" aria-pressed="false">
+      <span class="ic">🧔</span><span class="t">남성화장품</span><span class="d">옴므·올인원</span>
+    </button>
+    <button type="button" data-cat="skin" aria-pressed="false">
+      <span class="ic">🧴</span><span class="t">스킨케어</span><span class="d">토너·세럼·크림</span>
+    </button>
+    <button type="button" data-cat="makeup" aria-pressed="false">
+      <span class="ic">💋</span><span class="t">메이크업</span><span class="d">색조·베이스</span>
+    </button>
+    <button type="button" data-cat="cleanser" aria-pressed="false">
+      <span class="ic">🫧</span><span class="t">클렌징</span><span class="d">폼·오일·필링</span>
+    </button>
+    <button type="button" data-cat="hairbody" aria-pressed="false">
+      <span class="ic">💇</span><span class="t">헤어바디</span><span class="d">샴푸·바디</span>
+    </button>
+  </div>
+
+  <h2 class="stathead"><span class="n">MALL SHELF</span>몰별 강세 브랜드 <span class="amp">&amp;</span> 기획 구성</h2>
+    <section class="stats" id="stats" aria-label="몰별 브랜드·구성 요약"></section>
+
+  <div class="tabbar">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="몰 선택">
+      <button role="tab" data-tab="gmarket" aria-selected="false">G마켓</button>
+      <button role="tab" data-tab="eleven" aria-selected="true">11번가</button>
+      <button role="tab" data-tab="musinsa" aria-selected="false">무신사</button>
+      <button role="tab" data-tab="zigzag" aria-selected="false">지그재그</button>
+      <button role="tab" data-tab="ably" aria-selected="false">에이블리</button>
+      <button role="tab" data-tab="olive" aria-selected="false">올리브영</button>
+    </nav>
+  </div>
+
+  <main id="panel">
+<div class="panel-pane fade" data-panel-cat="all" data-panel-tab="gmarket" hidden><h2><span class="n">RANKING</span>G마켓 뷰티 전체 베스트 5</h2><p class="lede">베스트 › 뷰티 전체 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">TG 도미나스 크림 7X 시즌7 기미크림 50g /An</p><div class="chips"><span class="chip t">기미크림 50g</span><span class="chip">TG</span></div><div class="pl"><span class="was">30,500원</span><span class="now">26,440원</span><span class="off">13%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=4820305036">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">(4+2 구성) 뷰.카 VU.CA 구취케어 치약 고불소 미백 칫솔 어린이 치약 모음</p><div class="chips"><span class="chip t">치약+칫솔 모음</span><span class="chip">뷰카</span></div><div class="pl"><span class="was">13,300원</span><span class="now">9,980원</span><span class="off">24%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=3426099800">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">도브 바디워시 1L 2개</p><div class="chips"><span class="chip t">바디워시 1L 2개</span><span class="chip">도브</span></div><div class="pl"><span class="was">16,900원</span><span class="now">12,680원</span><span class="off">24%</span></div><div class="foot"><span class="ship">무료배송 · 스타배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">바엘 파로 광채 글로우 크림 앰플 50ml 2개</p><div class="chips"><span class="chip t">크림 앰플 2개</span><span class="chip">바엘 파로</span></div><div class="pl"><span class="was">34,110원</span><span class="now">29,680원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">라보에이치 탈모증상완화 샴푸 두피강화 400ml+리필 400ml</p><div class="chips"><span class="chip t">샴푸+리필</span><span class="chip">라보에이치</span></div><div class="pl"><span class="was">42,900원</span><span class="now">29,610원</span><span class="off">30%</span></div><div class="foot"><span class="ship">무료배송 · 스타배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="all" data-panel-tab="eleven" hidden><h2><span class="n">RANKING</span>11번가 뷰티 전체 베스트 5</h2><p class="lede">베스트500 › 뷰티 전체 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">다이브인 저분자 히알루론산 토너 300ml 2개 (+다이브인토너 50ml + 수딩크림 20ml)</p><div class="chips"><span class="chip t">토너 2개+증정</span><span class="chip">토리든</span></div><div class="pl"><span class="was">42,000원</span><span class="now">31,900원</span><span class="off">24%</span></div><div class="foot"><span class="ship">무료배송 · 토리든본사공식몰</span><a class="go" href="https://www.11st.co.kr/products/8649508109">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">[에스쁘아] 26년 연말 결산 마지막 혜택전+본품용량 사은행사(선크림/비비크림/쿠션/프라이머/아이브로우/립스틱/립틴트/픽서/파우더 외)</p><div class="chips"><span class="chip t">연말 결산 기획전</span><span class="chip">에스쁘아</span></div><div class="pl"><span class="was">20,000원</span><span class="now">9,000원</span><span class="off">55%</span></div><div class="foot"><span class="ship">무료배송 · 에스쁘아_본사직영샵</span><a class="go" href="https://www.11st.co.kr/products/2628715246">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">[스킨푸드][택1]패드 60매+(증정)당근패드2매입5개+당근마스크팩2매</p><div class="chips"><span class="chip t">패드 60매+증정</span><span class="chip">스킨푸드</span></div><div class="pl"><span class="was">19,900원</span><span class="now">16,920원</span><span class="off">14%</span></div><div class="foot"><span class="ship">무료배송 · 스킨푸드_본사공식스토어</span><a class="go" href="https://www.11st.co.kr/products/3299015439">상품 보기 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[2개]이니스프리 화산송이 모공 바하 클렌징 폼 150g</p><div class="chips"><span class="chip t">클렌징 폼 2개</span><span class="chip">이니스프리</span></div><div class="pl"><span class="was">26,000원</span><span class="now">13,000원</span><span class="off">50%</span></div><div class="foot"><span class="ship">이니스프리_본사직영SHOP</span><a class="go" href="https://www.11st.co.kr/products/6460971321">상품 보기 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">이니스프리 밀크/그린티/레티놀/PDRN/비타C/블랙티/클렌징/선크림/노세범/화산송이/헤어</p><div class="chips"><span class="chip t">모음전</span><span class="chip">이니스프리</span></div><div class="pl"><span class="was">26,000원</span><span class="now">13,000원</span><span class="off">50%</span></div><div class="foot"><span class="ship">이니스프리_본사직영SHOP</span><a class="go" href="https://www.11st.co.kr/products/97490606">상품 보기 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="all" data-panel-tab="musinsa" hidden><h2><span class="n">RANKING</span>무신사 뷰티 전체 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 전체 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">글램웨이브 봉고데기 40mm 스트로베리크림</p><div class="chips"><span class="chip t">봉고데기 40mm</span><span class="chip">보다나</span></div><div class="pl"><span class="now">76,900원</span><span class="off">19%</span></div><div class="foot"><span class="ship">무료배송 · 판매 3천개</span><a class="go" href="https://www.musinsa.com/products/5618035">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">아토베리어365 크림 80ml 2개</p><div class="chips"><span class="chip t">아토베리어365 2개</span><span class="chip">에스트라</span></div><div class="pl"><span class="now">47,520원</span><span class="off">28%</span></div><div class="foot"><span class="ship">무료배송 · 판매 3.8만개</span><a class="go" href="https://www.musinsa.com/products/3992824">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">클리어 프로</p><div class="chips"><span class="chip t">클리어 프로 단품</span><span class="chip">피캄</span></div><div class="pl"><span class="now">179,000원</span><span class="off">46%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">아토베리어365 크림 80ml 3개</p><div class="chips"><span class="chip t">아토베리어365 3개</span><span class="chip">에스트라</span></div><div class="pl"><span class="now">69,300원</span><span class="off">30%</span></div><div class="foot"><span class="ship">무료배송 · 판매 1.4만개</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[파우치 증정] 볼티 프리볼트 소형 트래블 BLDC 헤어 드라이기 (100-240V 호환)</p><div class="chips"><span class="chip t">BLDC 헤어 드라이기</span><span class="chip">제이엠더블유</span></div><div class="pl"><span class="now">79,000원</span><span class="off">50%</span></div><div class="foot"><span class="ship">무료배송 · 판매 4.1천개</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="all" data-panel-tab="zigzag" hidden><h2><span class="n">RANKING</span>지그재그 뷰티 전체 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 전체 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">💄뷰티크위크💄 [톰포드] 톰포드 화이트 스웨이드 EDP 50ml (+뷰티크 쇼핑백 증정)</p><div class="chips"><span class="chip t">향수 단품</span><span class="chip">톰포드</span></div><div class="pl"><span class="now">384,290원</span><span class="off">8%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 6</span><a class="go" href="https://zigzag.kr/catalog/products/169905696">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">🔥클리어런스🔥 3개이상 구매 필수! [7포] 얌얌프로띵 단백질 쉐이크 40g 4종 택1 ( 딥초코, 곡물, 요구르트, 딸기 ) (유통기한: 27년 3월/8월)</p><div class="chips"><span class="chip t">단백질 쉐이크 7포</span><span class="chip">얌얌프로띵</span></div><div class="pl"><span class="now">3,900원~</span><span class="off">88%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 1,248</span><a class="go" href="https://zigzag.kr/catalog/products/159580130">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">🎄이브특가🎄 [메종마르지엘라] 스프링타임 인 어 파크 오 드 뚜왈렛 플로럴향 100ml</p><div class="chips"><span class="chip t">향수 단품</span><span class="chip">메종마르지엘라퍼퓸</span></div><div class="pl"><span class="now">185,580원</span><span class="off">22%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">🎄이브특가🎄 [딥티크] 도손 오드퍼퓸 EDP 75ml (프루티&amp;플로럴) (+쇼핑백 증정)</p><div class="chips"><span class="chip t">향수 단품</span><span class="chip">딥티크</span></div><div class="pl"><span class="now">287,380원</span><span class="off">8%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 58</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">🎄이브특가🎄[메종마르지엘라] 레이지 선데이 모닝 오 드 뚜왈렛 화이트머스크향 100ml (+뷰티크 쇼핑백 증정)</p><div class="chips"><span class="chip t">향수 단품</span><span class="chip">메종마르지엘라퍼퓸</span></div><div class="pl"><span class="now">145,580원</span><span class="off">39%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 1,541</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="all" data-panel-tab="olive" hidden><h2><span class="n">OLIVE YOUNG</span>올리브영 뷰티 전체 베스트 5</h2><p class="lede">올리브영 공식 랭킹 › 뷰티 전체 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">1</div><div><p class="nm">아누아 [어워즈 수상] 아누아 피디알엔 히알루론산 캡슐 100 세럼 30ml 더블 어워즈 기획 (+크림 30ml +마스크1매)</p><div class="chips"><span class="chip t">PDRN 세럼 더블기획</span><span class="chip">아누아</span></div><div class="pl"><span class="now">27,500원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">올리브영 공식몰</span><a class="go" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004697">상품 보기 →</a></div></div></li><li class="top"><div class="rk">2</div><div><p class="nm">고려은단 비타민C1000 600정 (20개월분)</p><div class="chips"><span class="chip t">비타민C 600정</span><span class="chip">고려은단</span></div><div class="pl"><span class="now">42,900원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">올리브영 공식몰</span><a class="go" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000225938">상품 보기 →</a></div></div></li><li><div class="rk">3</div><div><p class="nm">YNM [NEW/ 물장미 에디션] YNM 글로우 허니립밤 6종 단품/기획</p><div class="chips"><span class="chip t">허니립밤 6종</span><span class="chip">YNM</span></div><div class="pl"><span class="now">8,900원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">올리브영 공식몰</span><a class="go" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000255696">상품 보기 →</a></div></div></li><li><div class="rk">4</div><div><p class="nm">에스트라 [어워즈1등] 에스트라 아토베리어365 크림 80ml 어워즈 한정기획 (+립밤 본품 10g)</p><div class="chips"><span class="chip t">아토베리어365 크림 기획</span><span class="chip">에스트라</span></div><div class="pl"><span class="now">25,500원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">올리브영 공식몰</span><a class="go" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004778">상품 보기 →</a></div></div></li><li><div class="rk">5</div><div><p class="nm">메디힐 [2026 어워즈/15년 연속 1위] 메디힐 에센셜 마스크팩 10+1매/10매 7종 골라담기</p><div class="chips"><span class="chip t">마스크팩 10+1매</span><span class="chip">메디힐</span></div><div class="pl"><span class="now">10,000원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">올리브영 공식몰</span><a class="go" href="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000223414">상품 보기 →</a></div></div></li></ol><div class="oylink" style="margin-top:12px"><a class="oyl" href="https://www.oliveyoung.co.kr/store/main/getBestList.do"><span class="l"><b>올리브영 랭킹 열기</b><span>카테고리별 순위를 직접 확인</span></span><span class="ar">→</span></a></div></div>
+<div class="panel-pane fade" data-panel-cat="all" data-panel-tab="ably" hidden><h2><span class="n">RANKING</span>에이블리 뷰티 전체 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 전체 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">🏆2026 어워즈 선정🏆 디테일링 메탈 마스카라</p><div class="chips"><span class="chip t">메탈 마스카라 단품</span><span class="chip">투쿨포스쿨</span></div><div class="pl"><span class="now">10,500원</span><span class="off">34%</span></div><div class="foot"><span class="ship">무료배송 · 16,096개 구매중</span><a class="go" href="https://m.a-bly.com/goods/67586518">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">[블러리 립 메이커+오버 립 브러쉬 증정/청담샵공동개발✨] 하이 듀 립 글레이즈</p><div class="chips"><span class="chip t">립 글레이즈 단품</span><span class="chip">네이밍</span></div><div class="pl"><span class="now">12,500원</span><span class="off">26%</span></div><div class="foot"><span class="ship">무료배송 · 6,804개 구매중</span><a class="go" href="https://m.a-bly.com/goods/68768141">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">프로타주 팔레트 (2colors)</p><div class="chips"><span class="chip t">팔레트 단품</span><span class="chip">투쿨포스쿨</span></div><div class="pl"><span class="now">9,900원</span><span class="off">70%</span></div><div class="foot"><span class="ship">무료배송 · 27,249개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">철벽녀 시즌17 FW 에이징 리커버리 커버 쿠션 파운데이션 본품 18g</p><div class="chips"><span class="chip t">커버 쿠션 단품</span><span class="chip">뷰티피플</span></div><div class="pl"><span class="now">26,900원</span><span class="off">49%</span></div><div class="foot"><span class="ship">무료배송 · 2,112개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[BEST] 윙크 파운데이션 팩트 15g</p><div class="chips"><span class="chip t">파운데이션 팩트</span><span class="chip">자빈드서울</span></div><div class="pl"><span class="now">18,890원</span><span class="off">32%</span></div><div class="foot"><span class="ship">무료배송 · 60,404개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="sun" data-panel-tab="gmarket" hidden><h2><span class="n">RANKING</span>G마켓 선케어 베스트 5</h2><p class="lede">선케어 카테고리 인기순 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">제나벨 더마 쉴드 쿠션 자극 없는 선쿠션</p><div class="chips"><span class="chip t">선쿠션 단품</span><span class="chip">제나벨</span></div><div class="pl"><span class="was">42,000원</span><span class="now">39,060원</span><span class="off">7%</span></div><div class="foot"><span class="ship">배송비 3,000원 · 상품평 245 · 구매 132</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=4388418060">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">제나벨 PDRN 듀이 톤업 선 스크린 40ml 혼합자차 촉촉하게 톤업</p><div class="chips"><span class="chip t">톤업 선스크린 단품</span><span class="chip">제나벨</span></div><div class="pl"><span class="was">19,900원</span><span class="now">18,510원</span><span class="off">6%</span></div><div class="foot"><span class="ship">배송비 3,000원 · 상품평 548 · 구매 332</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=3352393592">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">닥터지 브라이트닝 업 선 플러스 50ml 2개 +블랙스네일 2열 샘플</p><div class="chips"><span class="chip t">선크림 2개+샘플</span><span class="chip">닥터지</span></div><div class="pl"><span class="was">35,370원</span><span class="now">24,770원</span><span class="off">29%</span></div><div class="foot"><span class="ship">무료배송 · 상품평 689 · 구매 2,317</span><a class="go" href="https://www.gmarket.co.kr/n/list?category=200001544&amp;s=8">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">제나벨 더마 수딩 선 스크린 70ml 저자극 촉촉 백탁 없는 선크림</p><div class="chips"><span class="chip t">선스크린 단품</span><span class="chip">제나벨</span></div><div class="pl"><span class="was">25,400원</span><span class="now">23,630원</span><span class="off">6%</span></div><div class="foot"><span class="ship">배송비 3,000원 · 상품평 581 · 구매 553</span><a class="go" href="https://www.gmarket.co.kr/n/list?category=200001544&amp;s=8">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">디에이이팩트 하이드로 선스크린 30ml 1개 스킨케어선크림</p><div class="chips"><span class="chip t">선스크린 단품</span><span class="chip">디에이이팩트</span></div><div class="pl"><span class="was">31,800원</span><span class="now">29,580원</span><span class="off">6%</span></div><div class="foot"><span class="ship">배송비 3,000원 · 상품평 8 · 구매 249</span><a class="go" href="https://www.gmarket.co.kr/n/list?category=200001544&amp;s=8">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="sun" data-panel-tab="eleven" hidden><h2><span class="n">RANKING</span>11번가 선케어 베스트 5</h2><p class="lede">베스트500 › 선케어 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">[만족도100%]No끈적임/입소문 썬크림(SPF50+/PA+++)</p><div class="chips"><span class="chip t">썬크림 단품</span><span class="chip">퍼스트픽</span></div><div class="pl"><span class="was">9,900원</span><span class="now">8,900원</span><span class="off">10%</span></div><div class="foot"><span class="ship">무료배송 · 판매1위공식브랜드</span><a class="go" href="https://www.11st.co.kr/products/59234110">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">피지오겔 DMT 크림 150ml + DMT 클렌징젤 30ml</p><div class="chips"><span class="chip t">DMT 크림+클렌징젤</span><span class="chip">피지오겔</span></div><div class="pl"><span class="now">24,900원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">무료배송 · LG생활건강직영2</span><a class="go" href="https://www.11st.co.kr/products/8994615261">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">한율 흰감국 광채 선크림 70ml(SPF50+)</p><div class="chips"><span class="chip t">선크림 70ml</span><span class="chip">한율</span></div><div class="pl"><span class="was">25,900원</span><span class="now">23,830원</span><span class="off">7%</span></div><div class="foot"><span class="ship">달디단뷰티</span><a class="go" href="https://www.11st.co.kr/products/7940529575">상품 보기 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[공식수입] ANESSA 아넷사 퍼펙트 UV 선스크린 스킨케어 밀크NA 60ml</p><div class="chips"><span class="chip t">선스크린 60ml</span><span class="chip">아넷사</span></div><div class="pl"><span class="was">26,900원</span><span class="now">23,680원</span><span class="off">11%</span></div><div class="foot"><span class="ship">무료배송 · GSSHOP</span><a class="go" href="https://www.11st.co.kr/products/9726729814">상품 보기 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[2개/본품용량 추가 제공] 에스쁘아 워터 스플래쉬 선크림 세라마이드 선크림 60mL 2개 + 본품용량 추가</p><div class="chips"><span class="chip t">선크림 2개+추가</span><span class="chip">에스쁘아</span></div><div class="pl"><span class="was">44,000원</span><span class="now">24,200원</span><span class="off">45%</span></div><div class="foot"><span class="ship">무료배송 · 에스쁘아_본사직영샵</span><a class="go" href="https://www.11st.co.kr/products/9709619887">상품 보기 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="sun" data-panel-tab="musinsa" hidden><h2><span class="n">RANKING</span>무신사 선케어 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 선케어 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">히알루론 수분 선크림 SPF50+ PA4+ 50mL 2개</p><div class="chips"><span class="chip t">수분 선크림 2개</span><span class="chip">이니스프리</span></div><div class="pl"><span class="now">27,720원</span><span class="off">51%</span></div><div class="foot"><span class="ship">무료배송 · 판매 1.6천개</span><a class="go" href="https://www.musinsa.com/products/3262898">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">기미 선세럼 쿠션 15g</p><div class="chips"><span class="chip t">선세럼 쿠션</span><span class="chip">네리티아</span></div><div class="pl"><span class="now">34,900원</span><span class="off">33%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/products/7675855">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">스킨톤 선파우더 (SPF 50+ / PA++++)</p><div class="chips"><span class="chip t">선파우더</span><span class="chip">두잉왓</span></div><div class="pl"><span class="now">14,900원</span><span class="off">32%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">그린티 프레쉬 선 스크린 50ml</p><div class="chips"><span class="chip t">선스크린 단품</span><span class="chip">닥터엘시아</span></div><div class="pl"><span class="now">16,880원</span><span class="off">32%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[2SET]VT 에어 클라우드 워터 파우더 선 쿠션 블루 (+구름 파우치,피디알엔 베리어 클렌저 50ml)</p><div class="chips"><span class="chip t">선쿠션 2SET+증정</span><span class="chip">브이티코스메틱</span></div><div class="pl"><span class="now">45,900원</span><span class="off">15%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="sun" data-panel-tab="zigzag" hidden><h2><span class="n">RANKING</span>지그재그 선케어 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 선케어 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">[대용량/클리어런스] 아쿠아 피토플렉스 크림 인 젤 100ml</p><div class="chips"><span class="chip t">선젤 100ml</span><span class="chip">아이레시피</span></div><div class="pl"><span class="now">15,000원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 184</span><a class="go" href="https://zigzag.kr/catalog/products/116392501">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">[화잘먹수분🩵] 수분초 히알루론 선세럼 워터리 튜브 SPF50+ PA++++ 50ml (+수분 선세럼 3매)</p><div class="chips"><span class="chip t">선세럼 단품</span><span class="chip">아비브</span></div><div class="pl"><span class="now">20,700원</span><span class="off">17%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 387</span><a class="go" href="https://zigzag.kr/catalog/products/159268611">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">[호호뷰티PICK/NEW] 누즈 리쥬 토닝 선쿠션 (+ 리쥬 퍼프 2P 증정)</p><div class="chips"><span class="chip t">토닝 선쿠션</span><span class="chip">누즈</span></div><div class="pl"><span class="now">26,900원</span><span class="off">27%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 254</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[2개입/톤업선💗]에코 어스 핑크 선 크림</p><div class="chips"><span class="chip t">톤업 선크림</span><span class="chip">더샘</span></div><div class="pl"><span class="now">14,000원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 44</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">헤라 UV프로텍터 멀티디펜스 프레쉬 SPF50+PA4+ 50ml</p><div class="chips"><span class="chip t">선크림 단품</span><span class="chip">헤라</span></div><div class="pl"><span class="now">44,180원</span><span class="off">6%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 112</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="sun" data-panel-tab="olive" hidden><h2><span class="n">OLIVE YOUNG</span>올리브영 랭킹 바로가기</h2><p class="lede">순위·가격은 수집하지 않고, 공식 랭킹 화면으로만 연결합니다.</p><div class="oylink"><a class="oyl" href="https://www.oliveyoung.co.kr/store/main/getBestList.do"><span class="l"><b>올리브영 랭킹 열기</b><span>선케어 탭을 골라 확인</span></span><span class="ar">→</span></a></div></div>
+<div class="panel-pane fade" data-panel-cat="sun" data-panel-tab="ably" hidden><h2><span class="n">RANKING</span>에이블리 선케어 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 선케어 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">[미니추가증정]💗화장뜨면사세요💗1위 톤업🏆 뷰티 유튜버 pick ! 올어바웃 글로우 톤업크림</p><div class="chips"><span class="chip t">톤업크림 단품</span><span class="chip">체이싱래빗</span></div><div class="pl"><span class="now">7,230원</span><span class="off">54%</span></div><div class="foot"><span class="ship">무료배송 · 132,563개 구매중</span><a class="go" href="https://m.a-bly.com/goods/11603341">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">[🎖️톤업크림 대상] 톤업 뽀용 크림(100ml 대용량)</p><div class="chips"><span class="chip t">톤업크림 100ml</span><span class="chip">에이오유</span></div><div class="pl"><span class="now">14,900원</span><span class="off">21%</span></div><div class="foot"><span class="ship">무료배송 · 18,185개 구매중</span><a class="go" href="https://m.a-bly.com/goods/50734395">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">[10주년 기획세트🎀] 화이트닝 드레스 미백 톤업크림</p><div class="chips"><span class="chip t">톤업크림 단품</span><span class="chip">코스노리</span></div><div class="pl"><span class="now">17,500원</span><span class="off">32%</span></div><div class="foot"><span class="ship">무료배송 · 53,738개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[☀️선세럼 8g 추가 증정]🔆수분선세럼🔆 마데카소사이드 수분 선세럼 흔적 리페어 50g</p><div class="chips"><span class="chip t">선세럼 50g</span><span class="chip">메디힐</span></div><div class="pl"><span class="now">13,430원</span><span class="off">38%</span></div><div class="foot"><span class="ship">무료배송 · 2,804개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[미니추가증정] 💗에이블리1등💗[1+1] 화잘먹 톤업크림 ! / 올어바웃 글로우 톤업크림</p><div class="chips"><span class="chip t">톤업크림 1+1</span><span class="chip">체이싱래빗</span></div><div class="pl"><span class="now">14,880원</span><span class="off">48%</span></div><div class="foot"><span class="ship">무료배송 · 28,581개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="men" data-panel-tab="gmarket" hidden><h2><span class="n">RANKING</span>G마켓 남성화장품 베스트 5</h2><p class="lede">베스트 › 남성화장품 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">올드스파이스 애프터 쉐이브 클래식 스킨 188ml 1개</p><div class="chips"><span class="chip t">애프터쉐이브 스킨</span><span class="chip">올드스파이스</span></div><div class="pl"><span class="was">19,900원</span><span class="now">18,910원</span><span class="off">4%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=4927917775">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">우르오스 올인원 모이스처라이저 스킨 밀크 200ml 1개</p><div class="chips"><span class="chip t">올인원 스킨 밀크</span><span class="chip">우르오스</span></div><div class="pl"><span class="was">29,000원</span><span class="now">21,750원</span><span class="off">25%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=1475873433">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">니오베 옴므 스킨 2개+로션 1개/애프터쉐이브/화장품</p><div class="chips"><span class="chip t">스킨 2+로션 1</span><span class="chip">니오베</span></div><div class="pl"><span class="was">18,900원</span><span class="now">17,960원</span><span class="off">4%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200000023">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">헤라 옴므 에센스 인 세트 2종 스킨+에멀전_MZ</p><div class="chips"><span class="chip t">2종 세트</span><span class="chip">헤라</span></div><div class="pl"><span class="was">52,500원</span><span class="now">45,680원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200000023">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">헤라 NEW 옴므 블랙 인텐스 기획세트 2종 남성 남자 기초 스킨 로션 세트 최신제조 쇼핑백 선택 가능</p><div class="chips"><span class="chip t">블랙 인텐스 2종</span><span class="chip">헤라</span></div><div class="pl"><span class="was">96,500원</span><span class="now">83,960원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200000023">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="men" data-panel-tab="eleven" hidden><h2><span class="n">RANKING</span>11번가 남성화장품 베스트 5</h2><p class="lede">베스트500 › 남성화장품 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">싸이닉 파워 옴므 올인원 플루이드 EX 남자로션 150ml 2개 / 스킨+로션+에센스</p><div class="chips"><span class="chip t">올인원 플루이드 2개</span><span class="chip">싸이닉</span></div><div class="pl"><span class="was">70,000원</span><span class="now">27,000원</span><span class="off">61%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.11st.co.kr/products/5209210431">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">꽃을든남자 옴므 스킨/로션/140ml/선택3개</p><div class="chips"><span class="chip t">스킨·로션 3개</span><span class="chip">꽃을든남자</span></div><div class="pl"><span class="was">10,800원</span><span class="now">9,620원</span><span class="off">10%</span></div><div class="foot"><span class="ship">Blossoms</span><a class="go" href="https://www.11st.co.kr/products/3138679788">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">라운드랩 포 맨 1025 독도 올인원 플루이드 펌프형 200ml 1개 + 튜브형 200ml 1개</p><div class="chips"><span class="chip t">올인원 플루이드 2개</span><span class="chip">라운드랩</span></div><div class="pl"><span class="was">17,450원</span><span class="now">16,060원</span><span class="off">7%</span></div><div class="foot"><span class="ship">무료배송 · 이쁨가득</span><a class="go" href="https://www.11st.co.kr/products/9793093648">상품 보기 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">오릭스 엘레강스 로션 365ml x 1개 / 에멀젼 목욕</p><div class="chips"><span class="chip t">로션 365ml</span><span class="chip">오릭스</span></div><div class="pl"><span class="now">2,130원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">알뜰세상</span><a class="go" href="https://www.11st.co.kr/products/6552821406">상품 보기 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">퓨어마린 남성화장품 스킨300ml+로션300ml 2종 히알루론산 6천배 수분보습  수분저장/미백 주름성분 추가</p><div class="chips"><span class="chip t">스킨·로션 2종</span><span class="chip">퓨어마린</span></div><div class="pl"><span class="was">19,900원</span><span class="now">19,790원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">무료배송 · BORNTREE</span><a class="go" href="https://www.11st.co.kr/products/835496329">상품 보기 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="men" data-panel-tab="musinsa" hidden><h2><span class="n">RANKING</span>무신사 남성화장품 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 남성 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">클리어 프로</p><div class="chips"><span class="chip t">클리어 프로 단품</span><span class="chip">피캄</span></div><div class="pl"><span class="now">179,000원</span><span class="off">46%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/products/4985445">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">레플리카 레이지 선데이 모닝 EDT 100ML</p><div class="chips"><span class="chip t">향수 단품</span><span class="chip">메종마르지엘라퍼퓸</span></div><div class="pl"><span class="now">183,600원</span><span class="off">24%</span></div><div class="foot"><span class="ship">무료배송 · 판매 4.3천개</span><a class="go" href="https://www.musinsa.com/products/2027860">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">스텔라 오드퍼퓸 50ml</p><div class="chips"><span class="chip t">향수 단품</span><span class="chip">아쿠아델엘바</span></div><div class="pl"><span class="now">149,250원</span><span class="off">25%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[신제품+휴대용2포증정] 고함량 bcaa 7000mg 엑스텐드 제로슈가 레몬맛 50회분+2포증정</p><div class="chips"><span class="chip t">BCAA 7000mg</span><span class="chip">엑스텐드</span></div><div class="pl"><span class="now">29,900원</span><span class="off">60%</span></div><div class="foot"><span class="ship">무료배송 · 급상승</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">지미추 퍼퓸 우먼 EDT 40ML(+샘플 1종 증정)</p><div class="chips"><span class="chip t">향수 단품</span><span class="chip">지미추 퍼퓸</span></div><div class="pl"><span class="now">87,000원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">무료배송 · 판매 2.8천개</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="men" data-panel-tab="zigzag" hidden><h2><span class="n">NO DATA</span>지그재그 · 남성화장품</h2><p class="lede">2026.12.25 (금) 10:00 기준 확인 결과</p><div class="missing"><h3>카테고리 미운영</h3><p>지그재그 뷰티 랭킹에는 남성화장품 카테고리가 없습니다.</p><p><b>순위를 추측해 채우지 않았습니다.</b> 확인되지 않은 상태 그대로 둡니다.</p></div></div>
+<div class="panel-pane fade" data-panel-cat="men" data-panel-tab="olive" hidden><h2><span class="n">OLIVE YOUNG</span>올리브영 랭킹 바로가기</h2><p class="lede">순위·가격은 수집하지 않고, 공식 랭킹 화면으로만 연결합니다.</p><div class="oylink"><a class="oyl" href="https://www.oliveyoung.co.kr/store/main/getBestList.do"><span class="l"><b>올리브영 랭킹 열기</b><span>남성화장품 탭을 골라 확인</span></span><span class="ar">→</span></a></div></div>
+<div class="panel-pane fade" data-panel-cat="men" data-panel-tab="ably" hidden><h2><span class="n">NO DATA</span>에이블리 · 남성화장품</h2><p class="lede">2026.12.25 (금) 10:00 기준 확인 결과</p><div class="missing"><h3>카테고리 미운영</h3><p>에이블리 뷰티 랭킹에는 남성화장품 카테고리가 없습니다.</p><p><b>순위를 추측해 채우지 않았습니다.</b> 확인되지 않은 상태 그대로 둡니다.</p></div></div>
+<div class="panel-pane fade" data-panel-cat="skin" data-panel-tab="gmarket" hidden><h2><span class="n">RANKING</span>G마켓 스킨케어 베스트 5</h2><p class="lede">베스트 › 스킨케어 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">TG 도미나스 크림 7X 시즌7 기미크림 50g /An</p><div class="chips"><span class="chip t">기미크림 50g</span><span class="chip">TG</span></div><div class="pl"><span class="was">30,500원</span><span class="now">26,440원</span><span class="off">13%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=4820305036">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">바엘 파로 광채 글로우 크림 앰플 50ml 2개</p><div class="chips"><span class="chip t">크림 앰플 2개</span><span class="chip">바엘 파로</span></div><div class="pl"><span class="was">34,110원</span><span class="now">29,680원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=4929795314">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">(+20%쿠폰) 토니모리 연말특가 메이크업 반값할인/세럼 11900원 UP TO 83%</p><div class="chips"><span class="chip t">연말특가 모음전</span><span class="chip">토니모리</span></div><div class="pl"><span class="was">53,800원</span><span class="now">20,180원</span><span class="off">62%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200000017">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">김정문 퓨어알로에/스킨/로션/크림/젤리/에센스-선택1</p><div class="chips"><span class="chip t">알로에 모음전</span><span class="chip">김정문</span></div><div class="pl"><span class="was">20,900원</span><span class="now">18,190원</span><span class="off">12%</span></div><div class="foot"><span class="ship">배송비 3,000원</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200000017">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">설화수 NEW 자음 2종(+여윤팩 추가) +쇼핑백+증정</p><div class="chips"><span class="chip t">자음 2종 세트</span><span class="chip">설화수</span></div><div class="pl"><span class="was">150,000원</span><span class="now">111,000원</span><span class="off">26%</span></div><div class="foot"><span class="ship">무료배송 · 스타배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200000017">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="skin" data-panel-tab="eleven" hidden><h2><span class="n">RANKING</span>11번가 스킨케어 베스트 5</h2><p class="lede">베스트500 › 스킨케어 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">다이브인 저분자 히알루론산 토너 300ml 2개 (+다이브인토너 50ml + 수딩크림 20ml)</p><div class="chips"><span class="chip t">토너 2개+증정</span><span class="chip">토리든</span></div><div class="pl"><span class="was">42,000원</span><span class="now">31,900원</span><span class="off">24%</span></div><div class="foot"><span class="ship">무료배송 · 토리든본사공식몰</span><a class="go" href="https://www.11st.co.kr/products/8649508109">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">[스킨푸드][택1]패드 60매+(증정)당근패드2매입5개+당근마스크팩2매</p><div class="chips"><span class="chip t">패드 60매+증정</span><span class="chip">스킨푸드</span></div><div class="pl"><span class="was">19,900원</span><span class="now">16,920원</span><span class="off">14%</span></div><div class="foot"><span class="ship">무료배송 · 스킨푸드_본사공식스토어</span><a class="go" href="https://www.11st.co.kr/products/3299015439">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">이니스프리 밀크/그린티/레티놀/PDRN/비타C/블랙티/클렌징/선크림/노세범/화산송이/헤어</p><div class="chips"><span class="chip t">모음전</span><span class="chip">이니스프리</span></div><div class="pl"><span class="was">26,000원</span><span class="now">13,000원</span><span class="off">50%</span></div><div class="foot"><span class="ship">이니스프리_본사직영SHOP</span><a class="go" href="https://www.11st.co.kr/products/97490606">상품 보기 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">트라넥삼산 크림 [최신상] 도미나스 크림 시즌7(7세대) 5통 + 스팟앰플3통최다+체험분최대용량</p><div class="chips"><span class="chip t">도미나스 5통+증정</span><span class="chip">도미나스</span></div><div class="pl"><span class="was">159,000원</span><span class="now">139,920원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송 · GSSHOP</span><a class="go" href="https://www.11st.co.kr/products/9824588842">상품 보기 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">아로셀 슈퍼 콜라겐 마스크 2.0 ECM 액티브 12매입 1박스</p><div class="chips"><span class="chip t">콜라겐 마스크 12매</span><span class="chip">아로셀</span></div><div class="pl"><span class="was">40,900원</span><span class="now">39,190원</span><span class="off">4%</span></div><div class="foot"><span class="ship">정_샵</span><a class="go" href="https://www.11st.co.kr/products/9566147136">상품 보기 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="skin" data-panel-tab="musinsa" hidden><h2><span class="n">RANKING</span>무신사 스킨케어 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 스킨케어 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">아토베리어365 크림 80ml 2개</p><div class="chips"><span class="chip t">아토베리어365 2개</span><span class="chip">에스트라</span></div><div class="pl"><span class="now">47,520원</span><span class="off">28%</span></div><div class="foot"><span class="ship">무료배송 · 판매 3.8만개</span><a class="go" href="https://www.musinsa.com/products/3992824">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">아토베리어365 크림 80ml 3개</p><div class="chips"><span class="chip t">아토베리어365 3개</span><span class="chip">에스트라</span></div><div class="pl"><span class="now">69,300원</span><span class="off">30%</span></div><div class="foot"><span class="ship">무료배송 · 판매 1.4만개</span><a class="go" href="https://www.musinsa.com/products/4656181">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">더 세라마이드 스킨 베리어 모이스처라이저 80ml</p><div class="chips"><span class="chip t">베리어 모이스처라이저</span><span class="chip">코스알엑스</span></div><div class="pl"><span class="now">16,880원</span><span class="off">32%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[SET] 메타 PDRN 얼티밋 리커버리 캡슐 크림 60ml+앰플60ml (+토너 150ml +선크림 5g)</p><div class="chips"><span class="chip t">PDRN 크림+앰플 SET</span><span class="chip">디오프러스</span></div><div class="pl"><span class="now">35,200원</span><span class="off">35%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">스킨 글로우 에센스 비타 래디언스 50ml</p><div class="chips"><span class="chip t">에센스 50ml</span><span class="chip">헉슬리</span></div><div class="pl"><span class="now">15,230원</span><span class="off">47%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="skin" data-panel-tab="zigzag" hidden><h2><span class="n">RANKING</span>지그재그 스킨케어 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 스킨케어 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">💄뷰티크위크💄 [라로슈포제] 시카플라스트 밤 B5+ 100ml</p><div class="chips"><span class="chip t">시카밤 단품</span><span class="chip">라로슈포제</span></div><div class="pl"><span class="now">35,150원</span><span class="off">14%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 25,473</span><a class="go" href="https://zigzag.kr/catalog/products/145661347">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">💛신규입고특가💛 [키엘] 울트라 훼이셜 모이스처라이저 250ml (+쇼핑백 증정)</p><div class="chips"><span class="chip t">모이스처라이저 250ml</span><span class="chip">키엘</span></div><div class="pl"><span class="now">74,150원</span><span class="off">4%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 4,970</span><a class="go" href="https://zigzag.kr/catalog/products/173935863">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">✨NEW/2개 세트✨ 토리든 다이브인 저분자 히알루론산 세럼 50ml+40ml (+다이브인 수딩크림 2ml*3매+모공마스크 1매)</p><div class="chips"><span class="chip t">세럼 50+40ml</span><span class="chip">토리든</span></div><div class="pl"><span class="now">31,200원</span><span class="off">25%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 14,847</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">💄뷰티크위크💄 [라로슈포제] 시카플라스트 밤 B5+ 40ml</p><div class="chips"><span class="chip t">시카밤 40ml</span><span class="chip">라로슈포제</span></div><div class="pl"><span class="now">23,630원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 1,329</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">아이레놀 다크서클 크림</p><div class="chips"><span class="chip t">다크서클 크림</span><span class="chip">아이레놀</span></div><div class="pl"><span class="now">19,800원~</span><span class="off">50%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 4,834</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="skin" data-panel-tab="olive" hidden><h2><span class="n">OLIVE YOUNG</span>올리브영 랭킹 바로가기</h2><p class="lede">순위·가격은 수집하지 않고, 공식 랭킹 화면으로만 연결합니다.</p><div class="oylink"><a class="oyl" href="https://www.oliveyoung.co.kr/store/main/getBestList.do"><span class="l"><b>올리브영 랭킹 열기</b><span>스킨케어 탭을 골라 확인</span></span><span class="ar">→</span></a></div></div>
+<div class="panel-pane fade" data-panel-cat="skin" data-panel-tab="ably" hidden><h2><span class="n">RANKING</span>에이블리 스킨케어 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 스킨케어 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">💧쫀쫀촉촉💧 포백 소프트 PHA 버블토너 100ml</p><div class="chips"><span class="chip t">버블토너 단품</span><span class="chip">포백</span></div><div class="pl"><span class="now">14,400원</span><span class="off">40%</span></div><div class="foot"><span class="ship">무료배송 · 8,723개 구매중</span><a class="go" href="https://m.a-bly.com/goods/67913846">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">[미니추가증정]💗화장뜨면사세요💗1위 톤업🏆 뷰티 유튜버 pick ! 올어바웃 글로우 톤업크림</p><div class="chips"><span class="chip t">톤업크림 단품</span><span class="chip">체이싱래빗</span></div><div class="pl"><span class="now">7,230원</span><span class="off">54%</span></div><div class="foot"><span class="ship">무료배송 · 132,563개 구매중</span><a class="go" href="https://m.a-bly.com/goods/11603341">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">화잘먹 세트💕 포백 버블토너 + 수분크림 세트</p><div class="chips"><span class="chip t">버블토너+크림 세트</span><span class="chip">포백</span></div><div class="pl"><span class="now">30,900원</span><span class="off">36%</span></div><div class="foot"><span class="ship">무료배송 · 3,127개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">🩷화잘먹🩷 포백 멀티 레이어링 수분크림 100ml</p><div class="chips"><span class="chip t">수분크림 단품</span><span class="chip">포백</span></div><div class="pl"><span class="now">14,900원</span><span class="off">40%</span></div><div class="foot"><span class="ship">무료배송 · 9,890개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[한정수량]🥕스킨푸드 클리어런스 특가🥕</p><div class="chips"><span class="chip t">클리어런스 특가</span><span class="chip">스킨푸드</span></div><div class="pl"><span class="now">7,500원</span><span class="off">76%</span></div><div class="foot"><span class="ship">무료배송 · 247개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="makeup" data-panel-tab="gmarket" hidden><h2><span class="n">RANKING</span>G마켓 메이크업 베스트 5</h2><p class="lede">베스트 › 메이크업 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">헤라 블랙 쿠션 파운데이션 본품+리필(SPF34) 21N1 30g MG</p><div class="chips"><span class="chip t">블랙쿠션 본품+리필</span><span class="chip">헤라</span></div><div class="pl"><span class="was">47,900원</span><span class="now">41,680원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=4322664425">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">AGE20S 스파클 화이트 뉴에센스 커버팩트 13호/21호/23호 (케이스1+리필3)</p><div class="chips"><span class="chip t">커버팩트+리필3</span><span class="chip">AGE20S</span></div><div class="pl"><span class="was">45,000원</span><span class="now">27,900원</span><span class="off">38%</span></div><div class="foot"><span class="ship">무료배송 · 스타배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=4759694507">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">이자녹스 듀얼커버 쿠션 최신상 (본품1+리필3)</p><div class="chips"><span class="chip t">쿠션+리필3</span><span class="chip">이자녹스</span></div><div class="pl"><span class="was">44,000원</span><span class="now">31,390원</span><span class="off">28%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200000019">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">에이지투웨니스 뉴오리지널 에센스 커버팩트 샤이닝드롭에디션(퍼플케이스1+리필3)</p><div class="chips"><span class="chip t">커버팩트+리필3</span><span class="chip">에이지투웨니스</span></div><div class="pl"><span class="was">33,900원</span><span class="now">30,220원</span><span class="off">10%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200000019">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">본사 공식 판매처 블랑로더 판타지 글로우 스킨 쿠션 본품+리필</p><div class="chips"><span class="chip t">스킨 쿠션 본품+리필</span><span class="chip">블랑로더</span></div><div class="pl"><span class="was">34,000원</span><span class="now">22,190원</span><span class="off">34%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200000019">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="makeup" data-panel-tab="eleven" hidden><h2><span class="n">RANKING</span>11번가 메이크업 베스트 5</h2><p class="lede">베스트500 › 메이크업 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">[에스쁘아] 26년 연말 결산 마지막 혜택전+본품용량 사은행사(선크림/비비크림/쿠션/프라이머/아이브로우/립스틱/립틴트/픽서/파우더 외)</p><div class="chips"><span class="chip t">연말 결산 기획전</span><span class="chip">에스쁘아</span></div><div class="pl"><span class="was">20,000원</span><span class="now">9,000원</span><span class="off">55%</span></div><div class="foot"><span class="ship">무료배송 · 에스쁘아_본사직영샵</span><a class="go" href="https://www.11st.co.kr/products/2628715246">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">[UPTO82%+스묶20%] 클리오 윈터 원쁠딜 / 클리오 쿠션 / 페리페라 틴트 / 구달 겔마스크 외 BEST</p><div class="chips"><span class="chip t">윈터 원쁠딜 모음전</span><span class="chip">클리오</span></div><div class="pl"><span class="was">12,000원</span><span class="now">5,400원</span><span class="off">55%</span></div><div class="foot"><span class="ship">클럽클리오본사</span><a class="go" href="https://www.11st.co.kr/products/1730891888">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">(기한임박 27년2월/15,900원) 에이지투웨니스 시그니처 에센스 커버팩트 마스터 벨벳 본품+리필</p><div class="chips"><span class="chip t">커버팩트 본품+리필</span><span class="chip">에이지투웨니스</span></div><div class="pl"><span class="now">25,900원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">무료배송 · 애경뷰티공식인증점</span><a class="go" href="https://www.11st.co.kr/products/3627620296">상품 보기 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[뷰플10%+금액별추가쿠폰+T11%] 홀리카홀리카X11번가 2026 연말결산 빅세일 (NEW신상,FW메이크업,보습케어)</p><div class="chips"><span class="chip t">연말결산 빅세일</span><span class="chip">홀리카홀리카</span></div><div class="pl"><span class="was">19,000원</span><span class="now">8,550원</span><span class="off">55%</span></div><div class="foot"><span class="ship">홀리카온라인스토어</span><a class="go" href="https://www.11st.co.kr/products/1539198021">상품 보기 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[로쎄앙 본사] 지워지지 않는 틴트스틱 립스틱 13종</p><div class="chips"><span class="chip t">틴트스틱 13종</span><span class="chip">로쎄앙</span></div><div class="pl"><span class="was">8,800원</span><span class="now">7,900원</span><span class="off">10%</span></div><div class="foot"><span class="ship">무료배송 · 로쎄앙샵</span><a class="go" href="https://www.11st.co.kr/products/2817492882">상품 보기 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="makeup" data-panel-tab="musinsa" hidden><h2><span class="n">RANKING</span>무신사 메이크업 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 메이크업 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">트랜스루센트 프레스드 세팅 파우더 울트라 블러</p><div class="chips"><span class="chip t">세팅 파우더</span><span class="chip">로라메르시에</span></div><div class="pl"><span class="now">80,100원</span><span class="off">10%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/products/5130398">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">블랙쿠션 리필 15g (옵션)</p><div class="chips"><span class="chip t">블랙쿠션 리필</span><span class="chip">헤라</span></div><div class="pl"><span class="now">30,940원</span><span class="off">19%</span></div><div class="foot"><span class="ship">무료배송 · 판매 4.1만개</span><a class="go" href="https://www.musinsa.com/products/1867543">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">낫 드라이 컨실러</p><div class="chips"><span class="chip t">컨실러</span><span class="chip">글로우</span></div><div class="pl"><span class="now">25,600원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송 · 판매 1.1만개</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">에어포뮬러 리얼콜라겐 스틱 파운데이션 11g</p><div class="chips"><span class="chip t">스틱 파운데이션</span><span class="chip">베이시아</span></div><div class="pl"><span class="now">39,000원</span><span class="off">19%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">롱래스팅 팁 컨실러 커버핏 EX</p><div class="chips"><span class="chip t">팁 컨실러</span><span class="chip">루나</span></div><div class="pl"><span class="now">12,000원</span><span class="off">29%</span></div><div class="foot"><span class="ship">무료배송 · 판매 1.5만개</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="makeup" data-panel-tab="zigzag" hidden><h2><span class="n">RANKING</span>지그재그 메이크업 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 베이스메이크업 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">스킨 레이어 핏 파운데이션 (8colors)</p><div class="chips"><span class="chip t">파운데이션 8colors</span><span class="chip">어바웃톤</span></div><div class="pl"><span class="now">24,000원</span><span class="off">14%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 20,417</span><a class="go" href="https://zigzag.kr/catalog/products/149419525">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">🩷리퀴드 치크 브러쉬 증정🩷봉봉 글로우 치크 10 Colors</p><div class="chips"><span class="chip t">글로우 치크 10종</span><span class="chip">디어에이</span></div><div class="pl"><span class="now">15,000원</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 19</span><a class="go" href="https://zigzag.kr/catalog/products/169786255">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">누 글로우 화이트 쿠션 리필</p><div class="chips"><span class="chip t">쿠션 리필</span><span class="chip">힌스</span></div><div class="pl"><span class="now">18,000원</span><span class="off">10%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 164</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[1위파데🥇] 비글로우 파운데이션</p><div class="chips"><span class="chip t">파운데이션 단품</span><span class="chip">에스쁘아</span></div><div class="pl"><span class="now">36,750원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 1,979</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[리필] 윙크 파운데이션 팩트 15g</p><div class="chips"><span class="chip t">파운데이션 리필</span><span class="chip">자빈드서울</span></div><div class="pl"><span class="now">16,380원</span><span class="off">9%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 4,040</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="makeup" data-panel-tab="olive" hidden><h2><span class="n">OLIVE YOUNG</span>올리브영 랭킹 바로가기</h2><p class="lede">순위·가격은 수집하지 않고, 공식 랭킹 화면으로만 연결합니다.</p><div class="oylink"><a class="oyl" href="https://www.oliveyoung.co.kr/store/main/getBestList.do"><span class="l"><b>올리브영 랭킹 열기</b><span>메이크업 탭을 골라 확인</span></span><span class="ar">→</span></a></div></div>
+<div class="panel-pane fade" data-panel-cat="makeup" data-panel-tab="ably" hidden><h2><span class="n">RANKING</span>에이블리 메이크업 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 메이크업 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">철벽녀 시즌17 FW 에이징 리커버리 커버 쿠션 파운데이션 본품 18g</p><div class="chips"><span class="chip t">커버 쿠션 단품</span><span class="chip">뷰티피플</span></div><div class="pl"><span class="now">26,900원</span><span class="off">49%</span></div><div class="foot"><span class="ship">무료배송 · 2,112개 구매중</span><a class="go" href="https://m.a-bly.com/goods/77649364">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">[BEST] 윙크 파운데이션 팩트 15g</p><div class="chips"><span class="chip t">파운데이션 팩트</span><span class="chip">자빈드서울</span></div><div class="pl"><span class="now">18,890원</span><span class="off">32%</span></div><div class="foot"><span class="ship">무료배송 · 60,405개 구매중</span><a class="go" href="https://m.a-bly.com/goods/36111732">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">[🏆어워즈 수상] 세모 탭 치크 12종💗</p><div class="chips"><span class="chip t">탭 치크 12종</span><span class="chip">누그레이</span></div><div class="pl"><span class="now">12,920원</span><span class="off">19%</span></div><div class="foot"><span class="ship">무료배송 · 12,868개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">⏰품절대란⏰1번 판토텐산 스킨케어100 블러파우더 7g</p><div class="chips"><span class="chip t">블러파우더 7g</span><span class="chip">넘버즈인</span></div><div class="pl"><span class="now">13,600원</span><span class="off">38%</span></div><div class="foot"><span class="ship">무료배송 · 13,675개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[NEW/세럼광블러셔] 듀 세럼 리퀴드 블러쉬 7종</p><div class="chips"><span class="chip t">리퀴드 블러쉬 7종</span><span class="chip">어뮤즈</span></div><div class="pl"><span class="now">14,880원</span><span class="off">17%</span></div><div class="foot"><span class="ship">무료배송 · 8,341개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="cleanser" data-panel-tab="gmarket" hidden><h2><span class="n">RANKING</span>G마켓 클렌징 베스트 5</h2><p class="lede">베스트 › 클렌징 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">(단독특가) 아쿠아 휩 폼클렌징 225ml 4개 클렌징폼 대용량 세안제 휩폼</p><div class="chips"><span class="chip t">폼클렌징 4개</span><span class="chip">아쿠아 휩</span></div><div class="pl"><span class="was">15,860원</span><span class="now">11,900원</span><span class="off">24%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=542263037">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">닥터지 약산성 레드 블레미쉬 클리어 수딩 폼클렌징 150ml 2개 +블랙스네일 크림 20ml</p><div class="chips"><span class="chip t">폼클렌징 2개+증정</span><span class="chip">닥터지</span></div><div class="pl"><span class="was">25,620원</span><span class="now">17,940원</span><span class="off">29%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=4472219765">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">고농축 앰플 마스크팩 6종 60매 PDRN 콜라겐 팩 시트팩 1일 1팩</p><div class="chips"><span class="chip t">마스크팩 60매</span><span class="chip">미상</span></div><div class="pl"><span class="was">21,000원</span><span class="now">15,750원</span><span class="off">25%</span></div><div class="foot"><span class="ship">무료배송 · 스타배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200003008">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">센카 퍼펙트 휩 120g 4개 + 카밍 시카 15g 2개</p><div class="chips"><span class="chip t">퍼펙트 휩 4개+증정</span><span class="chip">센카</span></div><div class="pl"><span class="was">27,200원</span><span class="now">22,770원</span><span class="off">16%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200003008">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">도브 센서티브 바 미국 비누 106g 6개</p><div class="chips"><span class="chip t">비누 6개</span><span class="chip">도브</span></div><div class="pl"><span class="was">18,300원</span><span class="now">15,020원</span><span class="off">17%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200003008">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="cleanser" data-panel-tab="eleven" hidden><h2><span class="n">RANKING</span>11번가 클렌징 베스트 5</h2><p class="lede">베스트500 › 클렌징 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">[2개]이니스프리 화산송이 모공 바하 클렌징 폼 150g</p><div class="chips"><span class="chip t">클렌징 폼 2개</span><span class="chip">이니스프리</span></div><div class="pl"><span class="was">26,000원</span><span class="now">13,000원</span><span class="off">50%</span></div><div class="foot"><span class="ship">이니스프리_본사직영SHOP</span><a class="go" href="https://www.11st.co.kr/products/6460971321">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">뉴트로지나 딥클린 클렌징 로션 200ml, 3개+증정(딥클린 젠틀폼 클렌저 10g, 2개)</p><div class="chips"><span class="chip t">클렌징 로션 3개+증정</span><span class="chip">뉴트로지나</span></div><div class="pl"><span class="was">38,700원</span><span class="now">18,900원</span><span class="off">51%</span></div><div class="foot"><span class="ship">무료배송 · 슈팅배송</span><a class="go" href="https://www.11st.co.kr/products/5680247082">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">[스킨푸드][1+1]밀크 쉐이크 포인트 메이크업 리무버</p><div class="chips"><span class="chip t">포인트 리무버 1+1</span><span class="chip">스킨푸드</span></div><div class="pl"><span class="was">12,000원</span><span class="now">10,200원</span><span class="off">15%</span></div><div class="foot"><span class="ship">무료배송 · 스킨푸드_본사공식스토어</span><a class="go" href="https://www.11st.co.kr/products/2953259743">상품 보기 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">뉴트로지나 NEW 딥클린 포밍 클렌저, 150g, 3개+증정(딥클린 젠틀폼 클렌저 10g, 2개)</p><div class="chips"><span class="chip t">포밍 클렌저 3개+증정</span><span class="chip">뉴트로지나</span></div><div class="pl"><span class="was">41,700원</span><span class="now">18,700원</span><span class="off">55%</span></div><div class="foot"><span class="ship">무료배송 · 슈팅배송</span><a class="go" href="https://www.11st.co.kr/products/5679904182">상품 보기 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">알뜨랑 화이트 비누 130g 10개</p><div class="chips"><span class="chip t">화이트 비누 10개</span><span class="chip">알뜨랑</span></div><div class="pl"><span class="was">9,300원</span><span class="now">8,680원</span><span class="off">6%</span></div><div class="foot"><span class="ship">무료배송 · 베이비또</span><a class="go" href="https://www.11st.co.kr/products/5648678171">상품 보기 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="cleanser" data-panel-tab="musinsa" hidden><h2><span class="n">RANKING</span>무신사 클렌징 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 클렌징 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">젠틀 딥 페이셜 클렌저 250ml 2입+클렌저 30ml 증정</p><div class="chips"><span class="chip t">클렌저 2입+증정</span><span class="chip">일리윤</span></div><div class="pl"><span class="now">32,600원</span><span class="off">22%</span></div><div class="foot"><span class="ship">무료배송 · 판매 1.7천개</span><a class="go" href="https://www.musinsa.com/products/4860385">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">녹두 약산성 클렌징 폼 160ml X 2개 (증정:블레미쉬 패드 10매)</p><div class="chips"><span class="chip t">클렌징 폼 2개+증정</span><span class="chip">비플레인</span></div><div class="pl"><span class="now">33,800원</span><span class="off">35%</span></div><div class="foot"><span class="ship">무료배송 · 판매 5.9만개</span><a class="go" href="https://www.musinsa.com/products/3138771">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">화산송이 모공 바하 클렌징 폼 150g 2개</p><div class="chips"><span class="chip t">클렌징 폼 2개</span><span class="chip">이니스프리</span></div><div class="pl"><span class="now">12,880원</span><span class="off">50%</span></div><div class="foot"><span class="ship">무료배송 · 판매 6.5만개</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">더모리페어 솔루션 클렌징 젤 200ml</p><div class="chips"><span class="chip t">클렌징 젤 200ml</span><span class="chip">유세린</span></div><div class="pl"><span class="now">22,400원</span><span class="off">20%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">로즈 젠틀 클렌징 밀크 250ml</p><div class="chips"><span class="chip t">클렌징 밀크 250ml</span><span class="chip">주닥</span></div><div class="pl"><span class="now">29,600원</span><span class="off">22%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="cleanser" data-panel-tab="zigzag" hidden><h2><span class="n">RANKING</span>지그재그 클렌징 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 클렌징 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">1.618 티트리 클리어링 폼클렌저 150ml</p><div class="chips"><span class="chip t">폼클렌저 150ml</span><span class="chip">1.618</span></div><div class="pl"><span class="now">18,000원~</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 10</span><a class="go" href="https://zigzag.kr/catalog/products/170591439">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">딥 클린 멜팅 저자극 보습 수분 모공 클렌징 밤 패드 50매🔥에센스패드10매증정🔥</p><div class="chips"><span class="chip t">클렌징 밤 패드 50매</span><span class="chip">가쉬</span></div><div class="pl"><span class="now">20,800원</span><span class="off">25%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 30</span><a class="go" href="https://zigzag.kr/catalog/products/171481458">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">무자극 뮤신베라 저자극 비건 수분 진정 쫀쫀버블 폼 클렌저 210ml🔥에센스패드10매증정🔥</p><div class="chips"><span class="chip t">폼 클렌저 210ml</span><span class="chip">가쉬</span></div><div class="pl"><span class="now">19,800원</span><span class="off">40%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 75</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">💄뷰티크위크💄 [바이오더마] 센시비오/크레알린 클렌징워터 500ml * 2개</p><div class="chips"><span class="chip t">클렌징워터 500ml 2개</span><span class="chip">바이오더마</span></div><div class="pl"><span class="now">37,000원</span><span class="off">31%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 1,929</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">말차 PDRN 셀프포밍 팩 클렌저 200ml</p><div class="chips"><span class="chip t">팩 클렌저 200ml</span><span class="chip">라라레서피</span></div><div class="pl"><span class="now">18,900원</span><span class="off">37%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="cleanser" data-panel-tab="olive" hidden><h2><span class="n">OLIVE YOUNG</span>올리브영 랭킹 바로가기</h2><p class="lede">순위·가격은 수집하지 않고, 공식 랭킹 화면으로만 연결합니다.</p><div class="oylink"><a class="oyl" href="https://www.oliveyoung.co.kr/store/main/getBestList.do"><span class="l"><b>올리브영 랭킹 열기</b><span>클렌징 탭을 골라 확인</span></span><span class="ar">→</span></a></div></div>
+<div class="panel-pane fade" data-panel-cat="cleanser" data-panel-tab="ably" hidden><h2><span class="n">RANKING</span>에이블리 클렌징 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 클렌징 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">펩타이드 피지 멜팅 크림 투 오일 50ml</p><div class="chips"><span class="chip t">멜팅 크림 투 오일</span><span class="chip">풀리</span></div><div class="pl"><span class="now">16,070원</span><span class="off">26%</span></div><div class="foot"><span class="ship">무료배송 · 2,818개 구매중</span><a class="go" href="https://m.a-bly.com/goods/67056907">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">[🍧그라인딩] 1025 독도 클렌징 밤 50ml</p><div class="chips"><span class="chip t">클렌징 밤 50ml</span><span class="chip">라운드랩</span></div><div class="pl"><span class="now">9,900원</span><span class="off">64%</span></div><div class="foot"><span class="ship">무료배송 · 4,594개 구매중</span><a class="go" href="https://m.a-bly.com/goods/23745587">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">[ABLY 클폼 1위🏆] 딥 클렌징폼 150ml 2개</p><div class="chips"><span class="chip t">클렌징폼 2개</span><span class="chip">셀리맥스</span></div><div class="pl"><span class="now">8,930원</span><span class="off">50%</span></div><div class="foot"><span class="ship">무료배송 · 33,837개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[🥇1등 피지클리너 SET] 슈퍼 멜팅 세범 소프트너 150ml+블랙헤드제거기+착붙솜40매</p><div class="chips"><span class="chip t">세범 소프트너 세트</span><span class="chip">일소</span></div><div class="pl"><span class="now">25,900원</span><span class="off">35%</span></div><div class="foot"><span class="ship">무료배송 · 27,246개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[용량UP/신규옵션추가]원조1등🥇 스피디 마스카라 리무버</p><div class="chips"><span class="chip t">마스카라 리무버</span><span class="chip">키스미</span></div><div class="pl"><span class="now">10,400원</span><span class="off">20%</span></div><div class="foot"><span class="ship">무료배송 · 34,237개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="hairbody" data-panel-tab="gmarket" hidden><h2><span class="n">RANKING</span>G마켓 헤어바디 베스트 5</h2><p class="lede">베스트 › 헤어바디 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">(4+2 구성) 뷰.카 VU.CA 구취케어 치약 고불소 미백 칫솔 어린이 치약 모음</p><div class="chips"><span class="chip t">치약+칫솔 모음</span><span class="chip">뷰카</span></div><div class="pl"><span class="was">13,300원</span><span class="now">9,980원</span><span class="off">24%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=3426099800">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">도브 바디워시 1L 2개</p><div class="chips"><span class="chip t">바디워시 1L 2개</span><span class="chip">도브</span></div><div class="pl"><span class="was">16,900원</span><span class="now">12,680원</span><span class="off">24%</span></div><div class="foot"><span class="ship">무료배송 · 스타배송</span><a class="go" href="https://item.gmarket.co.kr/Item?goodscode=1677460336">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">라보에이치 탈모증상완화 샴푸 두피강화 400ml+리필 400ml</p><div class="chips"><span class="chip t">샴푸+리필</span><span class="chip">라보에이치</span></div><div class="pl"><span class="was">42,900원</span><span class="now">29,610원</span><span class="off">30%</span></div><div class="foot"><span class="ship">무료배송 · 스타배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200014001">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">스킨케어 퍼퓸 샴푸 페어엔프리지아향 900ml x 2개</p><div class="chips"><span class="chip t">퍼퓸 샴푸 900ml 2개</span><span class="chip">스킨케어</span></div><div class="pl"><span class="was">30,600원</span><span class="now">18,670원</span><span class="off">38%</span></div><div class="foot"><span class="ship">무료배송 · 스타배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200014001">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">콜게이트 치약 250g x 5 개 - 그레이트 레귤러 플레이버</p><div class="chips"><span class="chip t">치약 250g 5개</span><span class="chip">콜게이트</span></div><div class="pl"><span class="was">24,190원</span><span class="now">21,050원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.gmarket.co.kr/n/best?groupCode=100000003&amp;subGroupCode=200014001">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="hairbody" data-panel-tab="eleven" hidden><h2><span class="n">RANKING</span>11번가 헤어바디 베스트 5</h2><p class="lede">베스트500 › 헤어바디 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">미쟝센 컬링에센스2X, 150ml, 볼륨컬, 2개</p><div class="chips"><span class="chip t">컬링에센스 2개</span><span class="chip">미쟝센</span></div><div class="pl"><span class="was">20,000원</span><span class="now">11,700원</span><span class="off">41%</span></div><div class="foot"><span class="ship">무료배송 · 슈팅배송</span><a class="go" href="https://www.11st.co.kr/products/5004758124">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">댄트롤 비듬두피 샴푸, 820ml, 딥클린박하솔트, 4개</p><div class="chips"><span class="chip t">비듬 샴푸 4개</span><span class="chip">댄트롤</span></div><div class="pl"><span class="was">30,710원</span><span class="now">21,500원</span><span class="off">29%</span></div><div class="foot"><span class="ship">무료배송 · 슈팅배송</span><a class="go" href="https://www.11st.co.kr/products/5544674579">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">라보에이치 탈모케어 두피강화 샴푸 400ml, 1개+리필 400ml ,1개+증정(두피강화클리닉 샴푸 100ml, 1개)</p><div class="chips"><span class="chip t">샴푸+리필+증정</span><span class="chip">라보에이치</span></div><div class="pl"><span class="was">39,050원</span><span class="now">29,680원</span><span class="off">23%</span></div><div class="foot"><span class="ship">무료배송 · 슈팅배송</span><a class="go" href="https://www.11st.co.kr/products/7644803067">상품 보기 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">모모 2.0 흑채 순간증모제 23g</p><div class="chips"><span class="chip t">순간증모제 23g</span><span class="chip">모모</span></div><div class="pl"><span class="was">14,900원</span><span class="now">13,920원</span><span class="off">6%</span></div><div class="foot"><span class="ship">아이두젠</span><a class="go" href="https://www.11st.co.kr/products/14947590">상품 보기 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">과일나라 컨퓸 슈퍼하드 워터 스프레이 252ml 5개</p><div class="chips"><span class="chip t">워터 스프레이 5개</span><span class="chip">과일나라</span></div><div class="pl"><span class="was">21,930원</span><span class="now">19,740원</span><span class="off">9%</span></div><div class="foot"><span class="ship">무료배송 · 리코셀_뷰티공식몰</span><a class="go" href="https://www.11st.co.kr/products/3126053797">상품 보기 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="hairbody" data-panel-tab="musinsa" hidden><h2><span class="n">RANKING</span>무신사 헤어바디 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 헤어바디 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">아누카틴 헤어 오일 80ml</p><div class="chips"><span class="chip t">헤어 오일 80ml</span><span class="chip">모에브</span></div><div class="pl"><span class="now">14,330원</span><span class="off">63%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/products/6229579">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">퍼퓸 본딩 리페어 헤어마스크 팩 200g</p><div class="chips"><span class="chip t">헤어마스크 200g</span><span class="chip">모에브</span></div><div class="pl"><span class="now">13,520원</span><span class="off">65%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/products/7859874">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">퍼퓸 본딩 리페어 헤어 오일 세럼 50ml</p><div class="chips"><span class="chip t">헤어 오일 세럼</span><span class="chip">모에브</span></div><div class="pl"><span class="now">13,520원</span><span class="off">65%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">아누카틴 샴푸 525ml</p><div class="chips"><span class="chip t">샴푸 525ml</span><span class="chip">모에브</span></div><div class="pl"><span class="now">21,530원</span><span class="off">64%</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">[증정] 탈모증상완화 샴푸 두피강화 (본품+리필) 400ml 2입 기획</p><div class="chips"><span class="chip t">샴푸+리필 2입</span><span class="chip">라보에이치</span></div><div class="pl"><span class="now">28,800원</span><span class="off">40%</span></div><div class="foot"><span class="ship">무료배송 · 판매 1.1만개</span><a class="go" href="https://www.musinsa.com/main/beauty/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="hairbody" data-panel-tab="zigzag" hidden><h2><span class="n">RANKING</span>지그재그 헤어바디 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 헤어 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">라페름 에스 디파이닝 컬 크림 120ml</p><div class="chips"><span class="chip t">컬 크림 120ml</span><span class="chip">라페름</span></div><div class="pl"><span class="now">14,900원~</span><span class="plain">할인 표기 없음</span></div><div class="foot"><span class="ship">무료배송</span><a class="go" href="https://zigzag.kr/catalog/products/166276229">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">💄뷰티크위크💄 [모로칸오일] 오리지널 트리트먼트 아르간오일향 100ml (+펌프 포함)</p><div class="chips"><span class="chip t">트리트먼트 100ml</span><span class="chip">모로칸오일</span></div><div class="pl"><span class="now">58,630원</span><span class="off">12%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 121</span><a class="go" href="https://zigzag.kr/catalog/products/171058646">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">퀴닌 에델바이스 두피 세럼(우디향) 100ml * 2개</p><div class="chips"><span class="chip t">두피 세럼 100ml 2개</span><span class="chip">클로란</span></div><div class="pl"><span class="now">47,000원</span><span class="off">27%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 100</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[직잭온리] 미쟝센 살롱10 펩타이드 리페어 노워시 앰플 트리트먼트 200ml 2입</p><div class="chips"><span class="chip t">노워시 트리트먼트 2입</span><span class="chip">미쟝센</span></div><div class="pl"><span class="now">37,800원</span><span class="off">13%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 9</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">💄뷰티크위크💄 딥티크 플레르 드 뽀 헤어 미스트 파우더리플로럴향 30ml (+쇼핑백)</p><div class="chips"><span class="chip t">헤어 미스트 30ml</span><span class="chip">딥티크</span></div><div class="pl"><span class="now">103,250원</span><span class="off">5%</span></div><div class="foot"><span class="ship">무료배송 · 리뷰 41</span><a class="go" href="https://zigzag.kr/pages/srp-clp-category?category_id=1098">몰 랭킹 →</a></div></div></li></ol></div>
+<div class="panel-pane fade" data-panel-cat="hairbody" data-panel-tab="olive" hidden><h2><span class="n">OLIVE YOUNG</span>올리브영 랭킹 바로가기</h2><p class="lede">순위·가격은 수집하지 않고, 공식 랭킹 화면으로만 연결합니다.</p><div class="oylink"><a class="oyl" href="https://www.oliveyoung.co.kr/store/main/getBestList.do"><span class="l"><b>올리브영 랭킹 열기</b><span>헤어바디 탭을 골라 확인</span></span><span class="ar">→</span></a></div></div>
+<div class="panel-pane fade" data-panel-cat="hairbody" data-panel-tab="ably" hidden><h2><span class="n">RANKING</span>에이블리 헤어바디 베스트 5</h2><p class="lede">실시간 뷰티 랭킹 · 헤어 · 2026.12.25 (금) 10:00 기준</p><ol class="rank"><li class="top"><div class="rk">01</div><div><p class="nm">블러 핏 이지 브러쉬 (치크)</p><div class="chips"><span class="chip t">브러쉬(치크)</span><span class="chip">투에이엔</span></div><div class="pl"><span class="now">6,710원</span><span class="off">32%</span></div><div class="foot"><span class="ship">무료배송 · 6,454개 구매중</span><a class="go" href="https://m.a-bly.com/goods/5180564">상품 보기 →</a></div></div></li><li class="top"><div class="rk">02</div><div><p class="nm">품절대란🔥바이오레시피❤️단백질폭탄 마블 헤어팩 / SNS핫템 1초 극손상모 복구 트리트먼트 LPP 클리닉 트리트먼트</p><div class="chips"><span class="chip t">헤어팩 단품</span><span class="chip">바이오레시피</span></div><div class="pl"><span class="now">32,900원</span><span class="off">39%</span></div><div class="foot"><span class="ship">무료배송 · 34,905개 구매중</span><a class="go" href="https://m.a-bly.com/goods/2858979">상품 보기 →</a></div></div></li><li><div class="rk">03</div><div><p class="nm">메이크업 브러쉬 3종 키트 (섀도우+치크+하이라이터)</p><div class="chips"><span class="chip t">브러쉬 3종 키트</span><span class="chip">투에이엔</span></div><div class="pl"><span class="now">11,900원</span><span class="off">40%</span></div><div class="foot"><span class="ship">무료배송 · 866개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">04</div><div><p class="nm">[주문폭주][🏆헤어스프레이 3관왕/강력고정🔥] 💜달리프 글램 피니쉬 하드스프레이 150ml</p><div class="chips"><span class="chip t">하드 스프레이 150ml</span><span class="chip">달리프</span></div><div class="pl"><span class="now">10,710원</span><span class="off">40%</span></div><div class="foot"><span class="ship">무료배송 · 33,917개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li><li><div class="rk">05</div><div><p class="nm">데미지 테라피 노워시 트리트먼트 EX 250ml</p><div class="chips"><span class="chip t">노워시 트리트먼트</span><span class="chip">그로우어스</span></div><div class="pl"><span class="now">12,000원</span><span class="off">64%</span></div><div class="foot"><span class="ship">무료배송 · 10,117개 구매중</span><a class="go" href="https://mobile.a-bly.com/ranking">몰 랭킹 →</a></div></div></li></ol></div>
+  </main>
+
+  <footer>
+    <p class="sign">Beauty MD Insight · 6대 몰 뷰티 랭킹 리포트</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var GM = "https://item.gmarket.co.kr/Item?goodscode=";
+  var EL = "https://www.11st.co.kr/products/";
+  var MU = "https://www.musinsa.com/products/";
+  var ZZ = "https://zigzag.kr/catalog/products/";
+  var AB = "https://m.a-bly.com/goods/";
+  var OY = "https://www.oliveyoung.co.kr/store/main/getBestList.do";
+
+  var MALLS = ["gmarket","eleven","musinsa","zigzag"];
+
+  var MALL_META = {
+    gmarket:{label:"G마켓", short:"G마켓", color:"var(--g)"},
+    eleven:{label:"11번가", short:"11번가", color:"var(--s)"},
+    musinsa:{label:"무신사", short:"무신사", color:"var(--mu)"},
+    zigzag:{label:"지그재그", short:"지그재그", color:"var(--zz)"},
+    ably:{label:"에이블리", short:"에이블리", color:"var(--ab)"}
+  };
+
+  var ORDER = ["eleven","gmarket","musinsa","zigzag","ably"];
+
+  var FORM = {
+  "all": {
+    "eleven": [
+      "기획",
+      "기획",
+      "기획",
+      "기획",
+      "기획"
+    ],
+    "gmarket": [
+      "단품",
+      "기획",
+      "기획",
+      "기획",
+      "기획"
+    ],
+    "musinsa": [
+      "단품",
+      "기획",
+      "단품",
+      "기획",
+      "기획"
+    ],
+    "zigzag": [
+      "단품",
+      "기획",
+      "단품",
+      "단품",
+      "단품"
+    ],
+    "ably": [
+      "단품",
+      "단품",
+      "단품",
+      "단품",
+      "단품"
+    ]
+  },
+  "sun": {
+    "eleven": [
+      "단품",
+      "기획",
+      "단품",
+      "단품",
+      "기획"
+    ],
+    "gmarket": [
+      "단품",
+      "단품",
+      "기획",
+      "단품",
+      "단품"
+    ],
+    "musinsa": [
+      "기획",
+      "단품",
+      "단품",
+      "단품",
+      "기획"
+    ],
+    "zigzag": [
+      "단품",
+      "단품",
+      "단품",
+      "기획",
+      "단품"
+    ],
+    "ably": [
+      "단품",
+      "단품",
+      "단품",
+      "단품",
+      "기획"
+    ]
+  },
+  "men": {
+    "eleven": [
+      "기획",
+      "기획",
+      "기획",
+      "단품",
+      "기획"
+    ],
+    "gmarket": [
+      "단품",
+      "단품",
+      "기획",
+      "기획",
+      "기획"
+    ],
+    "musinsa": [
+      "단품",
+      "단품",
+      "단품",
+      "기획",
+      "단품"
+    ]
+  },
+  "skin": {
+    "eleven": [
+      "기획",
+      "기획",
+      "기획",
+      "기획",
+      "단품"
+    ],
+    "gmarket": [
+      "단품",
+      "기획",
+      "기획",
+      "기획",
+      "기획"
+    ],
+    "musinsa": [
+      "기획",
+      "기획",
+      "단품",
+      "기획",
+      "단품"
+    ],
+    "zigzag": [
+      "단품",
+      "단품",
+      "기획",
+      "단품",
+      "단품"
+    ],
+    "ably": [
+      "단품",
+      "단품",
+      "기획",
+      "단품",
+      "기획"
+    ]
+  },
+  "makeup": {
+    "eleven": [
+      "기획",
+      "기획",
+      "기획",
+      "기획",
+      "단품"
+    ],
+    "gmarket": [
+      "기획",
+      "기획",
+      "기획",
+      "기획",
+      "기획"
+    ],
+    "musinsa": [
+      "단품",
+      "단품",
+      "단품",
+      "단품",
+      "단품"
+    ],
+    "zigzag": [
+      "단품",
+      "단품",
+      "단품",
+      "단품",
+      "단품"
+    ],
+    "ably": [
+      "단품",
+      "단품",
+      "단품",
+      "단품",
+      "단품"
+    ]
+  },
+  "cleanser": {
+    "eleven": [
+      "기획",
+      "기획",
+      "기획",
+      "기획",
+      "기획"
+    ],
+    "gmarket": [
+      "기획",
+      "기획",
+      "기획",
+      "기획",
+      "기획"
+    ],
+    "musinsa": [
+      "기획",
+      "기획",
+      "기획",
+      "단품",
+      "단품"
+    ],
+    "zigzag": [
+      "단품",
+      "기획",
+      "단품",
+      "기획",
+      "단품"
+    ],
+    "ably": [
+      "단품",
+      "단품",
+      "기획",
+      "기획",
+      "단품"
+    ]
+  },
+  "hairbody": {
+    "eleven": [
+      "기획",
+      "기획",
+      "기획",
+      "단품",
+      "기획"
+    ],
+    "gmarket": [
+      "기획",
+      "기획",
+      "기획",
+      "기획",
+      "기획"
+    ],
+    "musinsa": [
+      "단품",
+      "단품",
+      "단품",
+      "단품",
+      "기획"
+    ],
+    "zigzag": [
+      "단품",
+      "단품",
+      "기획",
+      "기획",
+      "단품"
+    ],
+    "ably": [
+      "단품",
+      "단품",
+      "단품",
+      "단품",
+      "단품"
+    ]
+  }
+};
+
+  var CARDS = {
+  "all": {
+    "eleven": {
+      "brands": "토리든 · 에스쁘아 · 스킨푸드 · 이니스프리 2",
+      "point": "<b>1위가 토리든 다이브인 저분자 히알루론산 토너 300ml 2개+증정 31,900원(24%·리뷰 3,961)</b>로 새로 올랐고, 2위 에스쁘아 연말 결산 혜택전 9,000원(55%·리뷰 3.3만), 3위 스킨푸드 당근패드 60매+증정 16,920원(14%·1.1만), 4위 이니스프리 화산송이 폼 2개 13,000원(50%·1,552), 5위 이니스프리 모음전 13,000원(50%·리뷰 12.3만)입니다. 어제 1위 미샤 타임딜·2위 에스트라·5위 이니스프리 그린티 크림이 빠지고 에스쁘아가 4위→2위, 이니스프리 모음전이 3위→5위로 이어졌으며 <b>토리든 대용량 토너 기획과 스킨푸드 패드</b>가 새로 들어왔습니다."
+    },
+    "gmarket": {
+      "brands": "TG · 뷰카 · 도브 · 바엘 파로 · 라보에이치",
+      "point": "<b>1위 TG 도미나스 크림 7X 시즌7 50g 26,440원(13%)</b>이 새로 올랐고, 2위 뷰카 구취케어 치약·칫솔 모음 9,980원(24%), 3위 도브 바디워시 1L 2개 12,680원(24%), 4위 바엘 파로 광채 글로우 크림 앰플 2개 29,680원(12%), 5위 라보에이치 탈모 샴푸+리필 29,610원(30%)입니다. 어제 1~5위(쿤달 칫솔·닥터브로너스·미쟝센·우르오스·마데카크림)가 전부 빠지고 <b>기미크림·치약·바디워시·샴푸</b>가 새로 채웠습니다."
+    },
+    "musinsa": {
+      "brands": "보다나 · 에스트라 2 · 피캄 · 제이엠더블유",
+      "point": "<b>1위에 보다나 글램웨이브 봉고데기 40mm 76,900원(19%·판매 3천개)</b>가 새로 올랐고, 2위 에스트라 아토베리어365 크림 2개 47,520원(28%·3.8만), 3위 피캄 클리어 프로 179,000원(46%), 4위 에스트라 아토베리어365 3개 69,300원(30%·1.4만), 5위 제이엠더블유 볼티 트래블 BLDC 드라이기 79,000원(50%·4.1천)입니다. 어제 1~5위 중 제이엠더블유만 4위→5위로 남고 <b>에스트라 크림 2칸과 봉고데기·피캄</b>이 새로 들어왔습니다."
+    },
+    "zigzag": {
+      "brands": "톰포드 · 얌얌프로띵 · 메종마르지엘라퍼퓸 2 · 딥티크",
+      "point": "<b>1위 톰포드 화이트 스웨이드 EDP 50ml 384,290원(8%·리뷰 6)</b>가 새로 올랐고, <b>메종마르지엘라 2칸(3위 스프링타임 인 어 파크 EDT 100ml 185,580원·22%, 5위 레이지 선데이 모닝 EDT 100ml 145,580원·39%·리뷰 1,541)</b>, 4위 딥티크 도손 EDP 75ml 287,380원(8%·58), 2위는 얌얌프로띵 단백질 쉐이크 7포 3,900원~(88%·1,248·어제 1위→2위)입니다. 어제 2위 재즈클럽·5위 랑방이 빠지고 <b>명품 향수 4칸</b>이 상위를 채웠습니다."
+    },
+    "ably": {
+      "brands": "투쿨포스쿨 2 · 네이밍 · 뷰티피플 · 자빈드서울",
+      "point": "<b>1위 투쿨포스쿨 디테일링 메탈 마스카라 10,500원(34%·16,096개)</b>가 어제 4위에서 올랐고, 2위 네이밍 하이 듀 립 글레이즈 12,500원(26%·6,804개·어제 3위→2위), 3위 투쿨포스쿨 프로타주 팔레트 9,900원(70%·27,249개), 4위 뷰티피플 철벽녀 시즌17 커버 쿠션 26,900원(49%·2,112개), 5위 자빈드서울 윙크 파운데이션 팩트 18,890원(32%·6만개)입니다. 어제 1위 어뮤즈·2위 포백·5위 코링코가 빠지고 <b>마스카라·립·팔레트·쿠션·팩트</b>로 5칸이 바뀌었습니다."
+    }
+  },
+  "sun": {
+    "eleven": {
+      "brands": "퍼스트픽 · 피지오겔 · 한율 · 아넷사 · 에스쁘아",
+      "point": "<b>1위 퍼스트픽 No끈적임 썬크림 8,900원(10%·리뷰 21,649)</b>가 새로 올랐고, 2위 피지오겔 DMT 크림 150ml+클렌징젤 30ml 24,900원(할인 표기 없음·585), 3위 한율 흰감국 광채 선크림 70ml 23,830원(7%·리뷰 2), 4위 아넷사 퍼펙트 UV 선스크린 밀크NA 60ml 23,680원(11%), 5위 에스쁘아 워터 스플래쉬 선크림 60ml 2개+추가 24,200원(45%·48)입니다. 어제 1~5위(헤라·리코셀·애터미·에스트라·이자녹스)가 전부 빠지고 <b>저가 대용량 썬크림(퍼스트픽)과 프리미엄·수입 선케어</b>가 섞여 새로 채워졌습니다. 2위 피지오겔 크림 세트는 선케어 카테고리에 올라온 비선케어 상품입니다."
+    },
+    "gmarket": {
+      "brands": "제나벨 3 · 닥터지 · 디에이이팩트",
+      "point": "<b>제나벨이 1·2·4위를 차지했습니다</b>(더마 쉴드 선쿠션 39,060원·7%·상품평 245, PDRN 듀이 톤업 선스크린 40ml 18,510원·6%·548, 더마 수딩 선스크린 70ml 23,630원·6%·581 — 모두 배송비 3,000원). 3위 닥터지 브라이트닝 업 선 플러스 2개+샘플 24,770원(29%·상품평 689·구매 2,317), 5위 디에이이팩트 하이드로 선스크린 29,580원(6%·상품평 8·구매 249). 어제 3위 닥터지·4위 제나벨 수딩이 3위·4위로 자리를 바꿔 <b>제나벨 3칸 구도는 유지</b>됐고, 닥터지 브라이트닝 업은 35,370→24,770원(24%→29% 할인)으로 내려 3위에 올랐습니다."
+    },
+    "musinsa": {
+      "brands": "이니스프리 · 네리티아 · 두잉왓 · 닥터엘시아 · 브이티코스메틱",
+      "point": "<b>1위 이니스프리 히알루론 수분 선크림 50mL 2개 27,720원(51%·판매 1.6천)</b>가 새로 올랐고, 2위 네리티아 기미 선세럼 쿠션 34,900원(33%), 3위 두잉왓 스킨톤 선파우더 14,900원(32%), 4위 닥터엘시아 그린티 프레쉬 선스크린 16,880원(32%), 5위 브이티코스메틱 에어 클라우드 선쿠션 2SET 45,900원(15%)입니다. 어제 1~5위(디오프러스·아떼·닥터지·프롬리에·보호)가 전부 빠지고 <b>이니스프리·네리티아·선파우더 등 전부 새 얼굴</b>로 바뀌었습니다."
+    },
+    "zigzag": {
+      "brands": "아이레시피 · 아비브 · 누즈 · 더샘 · 헤라",
+      "point": "<b>1위 아이레시피 아쿠아 피토플렉스 크림 인 젤 100ml 15,000원(할인 표기 없음·리뷰 184)</b>가 새로 올랐고, 2위 아비브 수분초 히알루론 선세럼 50ml+증정 20,700원(17%·387), 3위 누즈 리쥬 토닝 선쿠션+퍼프 26,900원(27%·254), 4위 더샘 에코 어스 핑크 선크림 14,000원(할인 표기 없음·44), 5위 헤라 UV프로텍터 멀티디펜스 프레쉬 50ml 44,180원(6%·112)입니다. 어제 1위 어바웃톤·2위 메디힐·3위 누즈 세트·4위 토리든·5위 비플레인이 빠지고 <b>선세럼·선쿠션·선젤</b> 위주로 재편됐습니다."
+    },
+    "ably": {
+      "brands": "체이싱래빗 2 · 에이오유 · 코스노리 · 메디힐",
+      "point": "<b>1위 체이싱래빗 올어바웃 글로우 톤업크림 7,230원(54%·13.3만개)</b>이 어제 1위를 지켰고, 2위 에이오유 톤업 뽀용 크림 100ml 14,900원(21%·1.8만), 3위 코스노리 화이트닝 드레스 톤업크림 17,500원(32%·5.4만), 4위 메디힐 마데카소사이드 수분 선세럼 50g 13,430원(38%·2,804), 5위 체이싱래빗 1+1 올어바웃 글로우 톤업크림 14,880원(48%·2.9만)이 새로 들어왔습니다. 어제 4위 에딧비·5위 라운드랩이 빠지고 <b>체이싱래빗 단품·1+1 세트</b>가 동시에 상단에 올랐습니다."
+    }
+  },
+  "men": {
+    "eleven": {
+      "brands": "싸이닉 · 꽃을든남자 · 라운드랩 · 오릭스 · 퓨어마린",
+      "point": "<b>1위 싸이닉 파워 옴므 올인원 플루이드 150ml 2개 27,000원(61%·리뷰 9.5만)</b>이 새로 올랐고, 2위 꽃을든남자 옴므 스킨·로션 3개 9,620원(10%·18), 3위 라운드랩 포 맨 1025 독도 올인원 플루이드 2개 16,060원(7%·리뷰 2), 4위 오릭스 엘레강스 로션 365ml 2,130원(할인 표기 없음), 5위 퓨어마린 스킨·로션 2종 19,790원(할인 표기 없음·4,816)입니다. 어제 1위 오딧세이·2위 우르오스·3위 라끄베르·4위 라미가 빠지고, 꽃을든남자가 5위→2위로 올라 <b>올인원 플루이드 대용량 기획</b>이 1·3·5위를 채웠습니다."
+    },
+    "gmarket": {
+      "brands": "올드스파이스 · 우르오스 · 니오베 · 헤라 2",
+      "point": "<b>1위 올드스파이스 애프터 쉐이브 클래식 스킨 188ml 18,910원(4%)</b>이 새로 올랐고, 2위 우르오스 올인원 모이스처라이저 스킨 밀크 200ml 21,750원(25%), 3위 니오베 옴므 스킨 2개+로션 1개 17,960원(4%), 4위 헤라 옴므 에센스 인 세트 2종 45,680원(12%), 5위 헤라 NEW 옴므 블랙 인텐스 2종 83,960원(12%)입니다. 어제 1위 시카 그린티·3위 보닌 마제스타·4위 남자 콜라겐·5위 보닌 더 스타일이 빠지고, 헤라 옴므 에센스 인이 2위→4위로 이어지며 <b>헤라 2칸과 애프터쉐이브·올인원</b>이 상단을 채웠습니다."
+    },
+    "musinsa": {
+      "brands": "피캄 · 메종마르지엘라퍼퓸 · 아쿠아델엘바 · 엑스텐드 · 지미추 퍼퓸",
+      "point": "<b>1위 피캄 클리어 프로 179,000원(46%)</b>, 2위 메종마르지엘라 레이지 선데이 모닝 EDT 100ml 183,600원(24%·4.3천), 3위 아쿠아델엘바 스텔라 EDP 50ml 149,250원(25%), 4위 엑스텐드 BCAA 7000mg 29,900원(60%·급상승), 5위 지미추 우먼 EDT 40ml 87,000원(할인 표기 없음·2.8천). 어제 1·2위 하이뮨·3위 테이크핏·5위 우르오스가 빠지고 <b>명품 향수 3칸과 피캄·BCAA</b>만 남았습니다."
+    }
+  },
+  "skin": {
+    "eleven": {
+      "brands": "토리든 · 스킨푸드 · 이니스프리 2 · 도미나스 · 아로셀",
+      "point": "<b>1위 토리든 다이브인 저분자 히알루론산 토너 2개+증정 31,900원(24%·3,961)</b>이 새로 올랐고, 2위 스킨푸드 당근패드 60매+증정 16,920원(14%·1.1만), 3위 이니스프리 모음전 13,000원(50%·12.3만), 4위 도미나스 크림 시즌7 5통+증정 139,920원(12%), 5위 아로셀 슈퍼 콜라겐 마스크 12매 39,190원(4%·리뷰 4)입니다. 어제 1위 미샤 타임딜·2위 에스트라 더블기획·4위 이니스프리 그린티 크림·5위 에스트라 크림+로션이 빠지고 <b>토리든·스킨푸드 패드와 도미나스·아로셀 마스크</b>가 새로 들어왔습니다."
+    },
+    "gmarket": {
+      "brands": "TG · 바엘 파로 · 토니모리 · 김정문 · 설화수",
+      "point": "<b>1위 TG 도미나스 크림 7X 시즌7 50g 26,440원(13%)</b>이 새로 올랐고, 2위 바엘 파로 광채 글로우 크림 앰플 2개 29,680원(12%), 3위 토니모리 연말특가 모음전 20,180원(62%), 4위 김정문 퓨어알로에 모음전 18,190원(12%·배송비 3,000원), 5위 설화수 NEW 자음 2종+여윤팩 111,000원(26%)입니다. 어제 1위 마데카크림·2위 닥터지·3위 리더스·4위 에스트라가 빠지고, TG 도미나스가 5위→1위로 올라 <b>기미크림·크림앰플·모음전·프리미엄 세트</b>로 전부 바뀌었습니다."
+    },
+    "musinsa": {
+      "brands": "에스트라 2 · 코스알엑스 · 디오프러스 · 헉슬리",
+      "point": "<b>1위 에스트라 아토베리어365 크림 2개 47,520원(28%·3.8만)</b>이 어제 2위에서 올랐고, 2위 에스트라 3개 69,300원(30%·1.4만), 3위 코스알엑스 세라마이드 모이스처라이저 16,880원(32%), 4위 디오프러스 메타 PDRN 캡슐 크림+앰플 SET 35,200원(35%), 5위 헉슬리 스킨 글로우 에센스 15,230원(47%)입니다. 어제 1위 세포랩·3위 토리든·5위 더마팩토리가 빠지고 <b>에스트라 2칸과 세라마이드·PDRN·비타 에센스</b>가 새로 들어왔습니다."
+    },
+    "zigzag": {
+      "brands": "라로슈포제 2 · 키엘 · 토리든 · 아이레놀",
+      "point": "<b>1위 라로슈포제 시카플라스트 밤 B5+ 100ml 35,150원(14%·2.5만)</b>이 어제 3위에서 올랐고, 2위 키엘 울트라 훼이셜 모이스처라이저 250ml 74,150원(4%·4,970), 3위 토리든 다이브인 세럼 50+40ml 31,200원(25%·1.5만), 4위 라로슈포제 시카밤 40ml 23,630원(12%·1,329), 5위 아이레놀 다크서클 크림 19,800원~(50%·4,834)입니다. 어제 1위 클라랑스·2위 디마프·4·5위 에스트라가 빠지고 <b>라로슈포제 2칸과 키엘·토리든</b>이 새로 올랐습니다."
+    },
+    "ably": {
+      "brands": "포백 3 · 체이싱래빗 · 스킨푸드",
+      "point": "<b>1위 포백 소프트 PHA 버블토너 100ml 14,400원(40%·8,723개)</b>가 어제 2위에서 올랐고, 2위 체이싱래빗 올어바웃 글로우 톤업크림 7,230원(54%·13.3만), 3위 포백 버블토너+수분크림 세트 30,900원(36%·3,127), 4위 포백 멀티 레이어링 수분크림 14,900원(40%·9,890), 5위 스킨푸드 클리어런스 특가 7,500원(76%·247)입니다. 어제 1위 포백 1주년 특가 버블토너가 빠지고 5위였던 체이싱래빗이 2위로 올랐으며, <b>포백이 3칸</b>으로 줄었지만 여전히 상단을 채웠습니다."
+    }
+  },
+  "makeup": {
+    "eleven": {
+      "brands": "에스쁘아 · 클리오 · 에이지투웨니스 · 홀리카홀리카 · 로쎄앙",
+      "point": "<b>1위 에스쁘아 연말 결산 혜택전 9,000원(55%·3.3만)</b>이 어제 1위를 지켰고, 2위 클리오 윈터 원쁠딜 모음전 5,400원(55%·1.1만), 3위 에이지투웨니스 시그니처 커버팩트 본품+리필 25,900원(할인 표기 없음·2,533), 4위 홀리카홀리카 연말결산 빅세일 8,550원(55%·2.8만), 5위 로쎄앙 틴트스틱 립스틱 13종 7,900원(10%·2,215)입니다. 어제 3위 에뛰드·4위 도미나스 쿠션·5위 유리아쥬 립밤이 빠지고 <b>에이지투웨니스 커버팩트와 홀리카홀리카·로쎄앙</b>이 새로 들어왔습니다."
+    },
+    "gmarket": {
+      "brands": "헤라 · AGE20S · 이자녹스 · 에이지투웨니스 · 블랑로더",
+      "point": "<b>1위 헤라 블랙 쿠션 본품+리필 21N1 41,680원(12%)</b>이 새로 올랐고, 2위 AGE20S 스파클 화이트 커버팩트+리필3 27,900원(38%), 3위 이자녹스 듀얼커버 쿠션+리필3 31,390원(28%), 4위 에이지투웨니스 뉴오리지널 샤이닝드롭 커버팩트+리필3 30,220원(10%), 5위 블랑로더 판타지 글로우 스킨 쿠션 본품+리필 22,190원(34%)입니다. 어제 1위 웨이트리스 쿠션·2위 바세린 립·3위 AGE20S 샤이닝드롭 퍼플·4위 립앤치크 듀오가 빠지고 AGE20S 스파클 화이트가 5위→2위로 올라 <b>쿠션·커버팩트 5칸</b>으로 전부 재편됐습니다."
+    },
+    "musinsa": {
+      "brands": "로라메르시에 · 헤라 · 글로우 · 베이시아 · 루나",
+      "point": "<b>1위 로라메르시에 트랜스루센트 세팅 파우더 80,100원(10%)</b>이 새로 올랐고, 2위 헤라 블랙쿠션 리필 15g 30,940원(19%·4.1만), 3위 글로우 낫 드라이 컨실러 25,600원(12%·1.1만), 4위 베이시아 리얼콜라겐 스틱 파운데이션 39,000원(19%), 5위 루나 롱래스팅 팁 컨실러 12,000원(29%·1.5만)입니다. 어제 1위 센슬·3위 리스키·4위 헤라 실키스테이·5위 어바웃톤이 빠지고 <b>파우더·컨실러·스틱 파운데이션</b>이 새로 들어왔습니다."
+    },
+    "zigzag": {
+      "brands": "어바웃톤 · 디어에이 · 힌스 · 에스쁘아 · 자빈드서울",
+      "point": "<b>1위 어바웃톤 스킨 레이어 핏 파운데이션(8colors) 24,000원(14%·2만)</b>이 새로 올랐고, 2위 디어에이 봉봉 글로우 치크 15,000원(할인 표기 없음·19), 3위 힌스 누 글로우 화이트 쿠션 리필 18,000원(10%·164), 4위 에스쁘아 비글로우 파운데이션 36,750원(12%·1,979), 5위 자빈드서울 윙크 파운데이션 팩트 리필 16,380원(9%·4,040)입니다. 어제 1위 어뮤즈·2·4위 정샘물·3위 에스티로더·5위 네이밍이 빠지고 <b>파운데이션·치크·쿠션 리필</b>로 바뀌었습니다."
+    },
+    "ably": {
+      "brands": "뷰티피플 · 자빈드서울 · 누그레이 · 넘버즈인 · 어뮤즈",
+      "point": "<b>1위 뷰티피플 철벽녀 시즌17 커버 쿠션 26,900원(49%·2,112개)</b>가 어제 2위에서 올랐고, 2위 자빈드서울 윙크 파운데이션 팩트 18,890원(32%·6만개·어제 5위→2위), 3위 누그레이 세모 탭 치크 12,920원(19%·12,868), 4위 넘버즈인 블러파우더 7g 13,600원(38%·13,675), 5위 어뮤즈 듀 세럼 리퀴드 블러쉬 14,880원(17%·8,341·어제 1위→5위)입니다. 어제 3위 어바웃톤·4위 에스쁘아가 빠지고 <b>치크·블러파우더</b>가 새로 들어왔습니다."
+    }
+  },
+  "cleanser": {
+    "eleven": {
+      "brands": "이니스프리 · 뉴트로지나 2 · 스킨푸드 · 알뜨랑",
+      "point": "<b>1위 이니스프리 화산송이 클렌징 폼 150g 2개 13,000원(50%·1,552)</b>가 새로 올랐고, <b>2·4위는 뉴트로지나</b>(딥클린 클렌징 로션 200ml 3개+증정 18,900원·51%·8,787, NEW 딥클린 포밍 클렌저 150g 3개+증정 18,700원·55%·8,787), 3위 스킨푸드 밀크 쉐이크 포인트 리무버 1+1 10,200원(15%·1.1만), 5위 알뜨랑 화이트 비누 130g 10개 8,680원(6%·144)입니다. 어제 1위 토리든·2위 클린앤클리어·3위 닥터지·4위 아쿠아 휩·5위 닥터벨머가 전부 빠지고 <b>이니스프리·뉴트로지나 3개입 대용량</b>이 상단을 차지했습니다."
+    },
+    "gmarket": {
+      "brands": "아쿠아 휩 · 닥터지 · 미상 · 센카 · 도브",
+      "point": "<b>1위 아쿠아 휩 폼클렌징 225ml 4개 11,900원(24%)</b>이 새로 올랐고, 2위 닥터지 레드 블레미쉬 클리어 수딩 폼 2개+증정 17,940원(29%), 3위 고농축 앰플 마스크팩 60매 15,750원(25%), 4위 센카 퍼펙트 휩 120g 4개+카밍 시카 15g 2개 22,770원(16%), 5위 도브 센서티브 바 106g 6개 15,020원(17%)입니다. 어제 1위 비플레인·2위 아쿠아 휩 비누·4위 클린앤클리어·5위 리코셀이 빠지고, 도브 센서티브 바가 3위→5위로 내려가며 <b>아쿠아 휩·닥터지·센카 대용량 폼</b>과 마스크팩 1칸이 상단을 차지했습니다."
+    },
+    "musinsa": {
+      "brands": "일리윤 · 비플레인 · 이니스프리 · 유세린 · 주닥",
+      "point": "<b>1위 일리윤 젠틀 딥 페이셜 클렌저 250ml 2입+증정 32,600원(22%·1.7천)</b>이 새로 올랐고, 2위 비플레인 녹두 약산성 클렌징 폼 2개+증정 33,800원(35%·5.9만), 3위 이니스프리 화산송이 폼 2개 12,880원(50%·6.5만), 4위 유세린 더모리페어 클렌징 젤 200ml 22,400원(20%), 5위 주닥 로즈 젠틀 클렌징 밀크 250ml 29,600원(22%)입니다. 어제 1위 바이오더마 클렌징워터·3위 에스네이처·4위 아임프롬·5위 마녀공장이 빠지고 <b>젤·밀크·폼 등 전부 새 얼굴</b>로 바뀌었습니다."
+    },
+    "zigzag": {
+      "brands": "1.618 · 가쉬 2 · 바이오더마 · 라라레서피",
+      "point": "<b>1위 1.618 티트리 클리어링 폼클렌저 150ml 18,000원~(할인 표기 없음·리뷰 10)</b>이 새로 올랐고, <b>2·3위는 가쉬</b>(멜팅 클렌징 밤 패드 50매 20,800원·25%·30, 뮤신베라 버블 폼 클렌저 210ml 19,800원·40%·75), 4위 바이오더마 센시비오/크레알린 클렌징워터 500ml 2개 37,000원(31%·1,929), 5위 라라레서피 말차 PDRN 셀프포밍 팩 클렌저 200ml 18,900원(37%)입니다. 어제 1위 오키뷰티·2위 라곰·3위 토리든·5위 바이오더마 세비엄이 빠지고 <b>가쉬 2칸과 밤패드·팩 클렌저</b>가 들어왔습니다."
+    },
+    "ably": {
+      "brands": "풀리 · 라운드랩 · 셀리맥스 · 일소 · 키스미",
+      "point": "<b>1위 풀리 펩타이드 피지 멜팅 크림 투 오일 50ml 16,070원(26%·2,818개)</b>가 어제 2위에서 올랐고, 2위 라운드랩 1025 독도 클렌징 밤 50ml 9,900원(64%·4,594·어제 1위→2위), 3위 셀리맥스 딥 클렌징폼 150ml 2개 8,930원(50%·3.4만), 4위 일소 슈퍼 멜팅 세범 소프트너 세트 25,900원(35%·2.7만), 5위 키스미 스피디 마스카라 리무버 10,400원(20%·3.4만)입니다. 어제 3위 스트라이덱스·4위 듀이트리·5위 이즈앤트리가 빠지고 <b>셀리맥스·일소·키스미</b>가 새로 들어왔습니다."
+    }
+  },
+  "hairbody": {
+    "eleven": {
+      "brands": "미쟝센 · 댄트롤 · 라보에이치 · 모모 · 과일나라",
+      "point": "<b>1위 미쟝센 컬링에센스2X 150ml 2개 11,700원(41%·7,454)</b>가 새로 올랐고, 2위 댄트롤 비듬 샴푸 820ml 4개 21,500원(29%·874), 3위 라보에이치 탈모 샴푸+리필+증정 29,680원(23%·1,360), 4위 모모 2.0 흑채 순간증모제 23g 13,920원(6%·4,348), 5위 과일나라 컨퓸 워터 스프레이 252ml 5개 19,740원(9%·50)입니다. 어제 1위 케라시스·2위 케라마이드·3위 스핀다이·4위 플로라·5위 비바스가 전부 빠지고 <b>스타일링·두피 샴푸·증모제</b>로 새로 채워졌습니다."
+    },
+    "gmarket": {
+      "brands": "뷰카 · 도브 · 라보에이치 · 스킨케어 · 콜게이트",
+      "point": "<b>1위 뷰카 구취케어 치약·칫솔 모음 9,980원(24%)</b>이 새로 올랐고, 2위 도브 바디워시 1L 2개 12,680원(24%), 3위 라보에이치 탈모 샴푸+리필 29,610원(30%), 4위 스킨케어 퍼퓸 샴푸 900ml 2개 18,670원(38%), 5위 콜게이트 치약 250g 5개 21,050원(12%)입니다. <b>뷰티 전체 1~3위와 같은 3칸</b>(뷰카·도브·라보에이치)에 퍼퓸 샴푸·콜게이트가 더해졌고, 어제 1위 쿤달 칫솔·2위 미쟝센·3위 닥터브로너스·4위 우르오스가 빠졌습니다."
+    },
+    "musinsa": {
+      "brands": "모에브 4 · 라보에이치",
+      "point": "<b>모에브가 1~4위를 차지했습니다</b> — 아누카틴 헤어 오일 80ml 14,330원(63%), 퍼퓸 본딩 리페어 헤어마스크 팩 200g 13,520원(65%), 퍼퓸 본딩 리페어 헤어 오일 세럼 50ml 13,520원(65%), 아누카틴 샴푸 525ml 21,530원(64%). 5위 라보에이치 탈모 샴푸 두피강화 400ml 2입 기획 28,800원(40%·1.1만). 어제 1위 어네이즈·2위 라우쉬·3위 라보에이치·5위 아로마티카가 빠지고 <b>모에브 4칸</b>이 상단을 싹쓸이했습니다."
+    },
+    "zigzag": {
+      "brands": "라페름 · 모로칸오일 · 클로란 · 미쟝센 · 딥티크",
+      "point": "<b>1위 라페름 에스 디파이닝 컬 크림 120ml 14,900원~(할인 표기 없음)</b>이 새로 올랐고, 2위 모로칸오일 오리지널 트리트먼트 100ml+펌프 58,630원(12%·121), 3위 클로란 퀴닌 에델바이스 두피 세럼 100ml 2개 47,000원(27%·100), 4위 미쟝센 살롱10 노워시 앰플 트리트먼트 200ml 2입 37,800원(13%·9), 5위 딥티크 플레르 드 뽀 헤어 미스트 30ml 103,250원(5%·41)입니다. 어제 1위 아베다 브러쉬·2위 려 두피에센스·3위 달리프 왁스·5위 힐링버드가 빠지고 <b>컬 크림·트리트먼트·두피 세럼</b>으로 바뀌었습니다."
+    },
+    "ably": {
+      "brands": "투에이엔 2 · 바이오레시피 · 달리프 · 그로우어스",
+      "point": "<b>1위 투에이엔 블러 핏 이지 브러쉬(치크) 6,710원(32%·6,454개)</b>로 어제 2위에서 올라 메이크업 브러쉬가 1·3위(메이크업 브러쉬 3종 키트 11,900원·40%·866)를 차지했습니다. 2위 바이오레시피 마블 헤어팩 32,900원(39%·3.5만·어제 1위→2위), 4위 달리프 글램 피니쉬 하드스프레이 150ml 10,710원(40%·3.4만), 5위 그로우어스 노워시 트리트먼트 EX 250ml 12,000원(64%·1만·어제 3위→5위)입니다. 어제 4위 엘리메르 탈모앰플·5위 오디드 샴푸가 빠지고 <b>투에이엔 2칸과 스프레이</b>가 들어왔습니다."
+    }
+  }
+};
+
+  var DATA = {
+  "all": {
+    "title": "뷰티 전체",
+    "word": "뷰티",
+    "note": "11번가는 토리든 대용량 토너 기획이 1위, G마켓은 TG 도미나스 1위, 무신사는 보다나 봉고데기 1위·에스트라 크림 2칸, 지그재그는 명품 향수 4칸(톰포드 1위), 에이블리는 투쿨포스쿨 마스카라 1위, 올리브영은 아누아 세럼 1위입니다.",
+    "eleven": {
+      "basis": "베스트500 › 뷰티 전체 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "다이브인 저분자 히알루론산 토너 300ml 2개 (+다이브인토너 50ml + 수딩크림 20ml)",
+          "type": "토너 2개+증정",
+          "by": "토리든",
+          "price": "31,900원",
+          "off": "24%",
+          "ship": "무료배송 · 토리든본사공식몰",
+          "url": "https://www.11st.co.kr/products/8649508109",
+          "form": "기획",
+          "was": "42,000원"
+        },
+        {
+          "rank": "02",
+          "name": "[에스쁘아] 26년 연말 결산 마지막 혜택전+본품용량 사은행사(선크림/비비크림/쿠션/프라이머/아이브로우/립스틱/립틴트/픽서/파우더 외)",
+          "type": "연말 결산 기획전",
+          "by": "에스쁘아",
+          "price": "9,000원",
+          "off": "55%",
+          "ship": "무료배송 · 에스쁘아_본사직영샵",
+          "url": "https://www.11st.co.kr/products/2628715246",
+          "form": "기획",
+          "was": "20,000원"
+        },
+        {
+          "rank": "03",
+          "name": "[스킨푸드][택1]패드 60매+(증정)당근패드2매입5개+당근마스크팩2매",
+          "type": "패드 60매+증정",
+          "by": "스킨푸드",
+          "price": "16,920원",
+          "off": "14%",
+          "ship": "무료배송 · 스킨푸드_본사공식스토어",
+          "url": "https://www.11st.co.kr/products/3299015439",
+          "form": "기획",
+          "was": "19,900원"
+        },
+        {
+          "rank": "04",
+          "name": "[2개]이니스프리 화산송이 모공 바하 클렌징 폼 150g",
+          "type": "클렌징 폼 2개",
+          "by": "이니스프리",
+          "price": "13,000원",
+          "off": "50%",
+          "ship": "이니스프리_본사직영SHOP",
+          "url": "https://www.11st.co.kr/products/6460971321",
+          "form": "기획",
+          "was": "26,000원"
+        },
+        {
+          "rank": "05",
+          "name": "이니스프리 밀크/그린티/레티놀/PDRN/비타C/블랙티/클렌징/선크림/노세범/화산송이/헤어",
+          "type": "모음전",
+          "by": "이니스프리",
+          "price": "13,000원",
+          "off": "50%",
+          "ship": "이니스프리_본사직영SHOP",
+          "url": "https://www.11st.co.kr/products/97490606",
+          "form": "기획",
+          "was": "26,000원"
+        }
+      ]
+    },
+    "gmarket": {
+      "basis": "베스트 › 뷰티 전체 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "TG 도미나스 크림 7X 시즌7 기미크림 50g /An",
+          "type": "기미크림 50g",
+          "by": "TG",
+          "price": "26,440원",
+          "off": "13%",
+          "ship": "무료배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4820305036",
+          "form": "단품",
+          "was": "30,500원"
+        },
+        {
+          "rank": "02",
+          "name": "(4+2 구성) 뷰.카 VU.CA 구취케어 치약 고불소 미백 칫솔 어린이 치약 모음",
+          "type": "치약+칫솔 모음",
+          "by": "뷰카",
+          "price": "9,980원",
+          "off": "24%",
+          "ship": "무료배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=3426099800",
+          "form": "기획",
+          "was": "13,300원"
+        },
+        {
+          "rank": "03",
+          "name": "도브 바디워시 1L 2개",
+          "type": "바디워시 1L 2개",
+          "by": "도브",
+          "price": "12,680원",
+          "off": "24%",
+          "ship": "무료배송 · 스타배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003",
+          "form": "기획",
+          "was": "16,900원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "바엘 파로 광채 글로우 크림 앰플 50ml 2개",
+          "type": "크림 앰플 2개",
+          "by": "바엘 파로",
+          "price": "29,680원",
+          "off": "12%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003",
+          "form": "기획",
+          "was": "34,110원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "라보에이치 탈모증상완화 샴푸 두피강화 400ml+리필 400ml",
+          "type": "샴푸+리필",
+          "by": "라보에이치",
+          "price": "29,610원",
+          "off": "30%",
+          "ship": "무료배송 · 스타배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003",
+          "form": "기획",
+          "was": "42,900원",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "musinsa": {
+      "basis": "실시간 뷰티 랭킹 · 전체 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "글램웨이브 봉고데기 40mm 스트로베리크림",
+          "type": "봉고데기 40mm",
+          "by": "보다나",
+          "price": "76,900원",
+          "off": "19%",
+          "ship": "무료배송 · 판매 3천개",
+          "url": "https://www.musinsa.com/products/5618035",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "아토베리어365 크림 80ml 2개",
+          "type": "아토베리어365 2개",
+          "by": "에스트라",
+          "price": "47,520원",
+          "off": "28%",
+          "ship": "무료배송 · 판매 3.8만개",
+          "url": "https://www.musinsa.com/products/3992824",
+          "form": "기획"
+        },
+        {
+          "rank": "03",
+          "name": "클리어 프로",
+          "type": "클리어 프로 단품",
+          "by": "피캄",
+          "price": "179,000원",
+          "off": "46%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "아토베리어365 크림 80ml 3개",
+          "type": "아토베리어365 3개",
+          "by": "에스트라",
+          "price": "69,300원",
+          "off": "30%",
+          "ship": "무료배송 · 판매 1.4만개",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "[파우치 증정] 볼티 프리볼트 소형 트래블 BLDC 헤어 드라이기 (100-240V 호환)",
+          "type": "BLDC 헤어 드라이기",
+          "by": "제이엠더블유",
+          "price": "79,000원",
+          "off": "50%",
+          "ship": "무료배송 · 판매 4.1천개",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "zigzag": {
+      "basis": "실시간 뷰티 랭킹 · 전체 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "💄뷰티크위크💄 [톰포드] 톰포드 화이트 스웨이드 EDP 50ml (+뷰티크 쇼핑백 증정)",
+          "type": "향수 단품",
+          "by": "톰포드",
+          "price": "384,290원",
+          "off": "8%",
+          "ship": "무료배송 · 리뷰 6",
+          "url": "https://zigzag.kr/catalog/products/169905696",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "🔥클리어런스🔥 3개이상 구매 필수! [7포] 얌얌프로띵 단백질 쉐이크 40g 4종 택1 ( 딥초코, 곡물, 요구르트, 딸기 ) (유통기한: 27년 3월/8월)",
+          "type": "단백질 쉐이크 7포",
+          "by": "얌얌프로띵",
+          "price": "3,900원~",
+          "off": "88%",
+          "ship": "무료배송 · 리뷰 1,248",
+          "url": "https://zigzag.kr/catalog/products/159580130",
+          "form": "기획"
+        },
+        {
+          "rank": "03",
+          "name": "🎄이브특가🎄 [메종마르지엘라] 스프링타임 인 어 파크 오 드 뚜왈렛 플로럴향 100ml",
+          "type": "향수 단품",
+          "by": "메종마르지엘라퍼퓸",
+          "price": "185,580원",
+          "off": "22%",
+          "ship": "무료배송",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "🎄이브특가🎄 [딥티크] 도손 오드퍼퓸 EDP 75ml (프루티&플로럴) (+쇼핑백 증정)",
+          "type": "향수 단품",
+          "by": "딥티크",
+          "price": "287,380원",
+          "off": "8%",
+          "ship": "무료배송 · 리뷰 58",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "🎄이브특가🎄[메종마르지엘라] 레이지 선데이 모닝 오 드 뚜왈렛 화이트머스크향 100ml (+뷰티크 쇼핑백 증정)",
+          "type": "향수 단품",
+          "by": "메종마르지엘라퍼퓸",
+          "price": "145,580원",
+          "off": "39%",
+          "ship": "무료배송 · 리뷰 1,541",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "ably": {
+      "basis": "실시간 뷰티 랭킹 · 전체 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "🏆2026 어워즈 선정🏆 디테일링 메탈 마스카라",
+          "type": "메탈 마스카라 단품",
+          "by": "투쿨포스쿨",
+          "price": "10,500원",
+          "off": "34%",
+          "ship": "무료배송 · 16,096개 구매중",
+          "url": "https://m.a-bly.com/goods/67586518",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "[블러리 립 메이커+오버 립 브러쉬 증정/청담샵공동개발✨] 하이 듀 립 글레이즈",
+          "type": "립 글레이즈 단품",
+          "by": "네이밍",
+          "price": "12,500원",
+          "off": "26%",
+          "ship": "무료배송 · 6,804개 구매중",
+          "url": "https://m.a-bly.com/goods/68768141",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "프로타주 팔레트 (2colors)",
+          "type": "팔레트 단품",
+          "by": "투쿨포스쿨",
+          "price": "9,900원",
+          "off": "70%",
+          "ship": "무료배송 · 27,249개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "철벽녀 시즌17 FW 에이징 리커버리 커버 쿠션 파운데이션 본품 18g",
+          "type": "커버 쿠션 단품",
+          "by": "뷰티피플",
+          "price": "26,900원",
+          "off": "49%",
+          "ship": "무료배송 · 2,112개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "[BEST] 윙크 파운데이션 팩트 15g",
+          "type": "파운데이션 팩트",
+          "by": "자빈드서울",
+          "price": "18,890원",
+          "off": "32%",
+          "ship": "무료배송 · 60,404개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    }
+  },
+  "sun": {
+    "title": "선케어",
+    "word": "선케어",
+    "note": "11번가는 퍼스트픽 썬크림 1위(피지오겔 크림 세트 2위), G마켓은 제나벨 1·2·4위, 무신사는 이니스프리 선크림 2개 1위, 지그재그는 아이레시피 선젤 1위, 에이블리는 체이싱래빗 톤업크림 1위입니다.",
+    "eleven": {
+      "basis": "베스트500 › 선케어 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "[만족도100%]No끈적임/입소문 썬크림(SPF50+/PA+++)",
+          "type": "썬크림 단품",
+          "by": "퍼스트픽",
+          "price": "8,900원",
+          "off": "10%",
+          "ship": "무료배송 · 판매1위공식브랜드",
+          "url": "https://www.11st.co.kr/products/59234110",
+          "form": "단품",
+          "was": "9,900원"
+        },
+        {
+          "rank": "02",
+          "name": "피지오겔 DMT 크림 150ml + DMT 클렌징젤 30ml",
+          "type": "DMT 크림+클렌징젤",
+          "by": "피지오겔",
+          "price": "24,900원",
+          "off": "",
+          "ship": "무료배송 · LG생활건강직영2",
+          "url": "https://www.11st.co.kr/products/8994615261",
+          "form": "기획"
+        },
+        {
+          "rank": "03",
+          "name": "한율 흰감국 광채 선크림 70ml(SPF50+)",
+          "type": "선크림 70ml",
+          "by": "한율",
+          "price": "23,830원",
+          "off": "7%",
+          "ship": "달디단뷰티",
+          "url": "https://www.11st.co.kr/products/7940529575",
+          "form": "단품",
+          "was": "25,900원"
+        },
+        {
+          "rank": "04",
+          "name": "[공식수입] ANESSA 아넷사 퍼펙트 UV 선스크린 스킨케어 밀크NA 60ml",
+          "type": "선스크린 60ml",
+          "by": "아넷사",
+          "price": "23,680원",
+          "off": "11%",
+          "ship": "무료배송 · GSSHOP",
+          "url": "https://www.11st.co.kr/products/9726729814",
+          "form": "단품",
+          "was": "26,900원"
+        },
+        {
+          "rank": "05",
+          "name": "[2개/본품용량 추가 제공] 에스쁘아 워터 스플래쉬 선크림 세라마이드 선크림 60mL 2개 + 본품용량 추가",
+          "type": "선크림 2개+추가",
+          "by": "에스쁘아",
+          "price": "24,200원",
+          "off": "45%",
+          "ship": "무료배송 · 에스쁘아_본사직영샵",
+          "url": "https://www.11st.co.kr/products/9709619887",
+          "form": "기획",
+          "was": "44,000원"
+        }
+      ]
+    },
+    "gmarket": {
+      "basis": "선케어 카테고리 인기순 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "제나벨 더마 쉴드 쿠션 자극 없는 선쿠션",
+          "type": "선쿠션 단품",
+          "by": "제나벨",
+          "price": "39,060원",
+          "off": "7%",
+          "ship": "배송비 3,000원 · 상품평 245 · 구매 132",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4388418060",
+          "form": "단품",
+          "was": "42,000원"
+        },
+        {
+          "rank": "02",
+          "name": "제나벨 PDRN 듀이 톤업 선 스크린 40ml 혼합자차 촉촉하게 톤업",
+          "type": "톤업 선스크린 단품",
+          "by": "제나벨",
+          "price": "18,510원",
+          "off": "6%",
+          "ship": "배송비 3,000원 · 상품평 548 · 구매 332",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=3352393592",
+          "form": "단품",
+          "was": "19,900원"
+        },
+        {
+          "rank": "03",
+          "name": "닥터지 브라이트닝 업 선 플러스 50ml 2개 +블랙스네일 2열 샘플",
+          "type": "선크림 2개+샘플",
+          "by": "닥터지",
+          "price": "24,770원",
+          "off": "29%",
+          "ship": "무료배송 · 상품평 689 · 구매 2,317",
+          "url": "https://www.gmarket.co.kr/n/list?category=200001544&s=8",
+          "form": "기획",
+          "was": "35,370원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "제나벨 더마 수딩 선 스크린 70ml 저자극 촉촉 백탁 없는 선크림",
+          "type": "선스크린 단품",
+          "by": "제나벨",
+          "price": "23,630원",
+          "off": "6%",
+          "ship": "배송비 3,000원 · 상품평 581 · 구매 553",
+          "url": "https://www.gmarket.co.kr/n/list?category=200001544&s=8",
+          "form": "단품",
+          "was": "25,400원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "디에이이팩트 하이드로 선스크린 30ml 1개 스킨케어선크림",
+          "type": "선스크린 단품",
+          "by": "디에이이팩트",
+          "price": "29,580원",
+          "off": "6%",
+          "ship": "배송비 3,000원 · 상품평 8 · 구매 249",
+          "url": "https://www.gmarket.co.kr/n/list?category=200001544&s=8",
+          "form": "단품",
+          "was": "31,800원",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "musinsa": {
+      "basis": "실시간 뷰티 랭킹 · 선케어 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "히알루론 수분 선크림 SPF50+ PA4+ 50mL 2개",
+          "type": "수분 선크림 2개",
+          "by": "이니스프리",
+          "price": "27,720원",
+          "off": "51%",
+          "ship": "무료배송 · 판매 1.6천개",
+          "url": "https://www.musinsa.com/products/3262898",
+          "form": "기획"
+        },
+        {
+          "rank": "02",
+          "name": "기미 선세럼 쿠션 15g",
+          "type": "선세럼 쿠션",
+          "by": "네리티아",
+          "price": "34,900원",
+          "off": "33%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/products/7675855",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "스킨톤 선파우더 (SPF 50+ / PA++++)",
+          "type": "선파우더",
+          "by": "두잉왓",
+          "price": "14,900원",
+          "off": "32%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "그린티 프레쉬 선 스크린 50ml",
+          "type": "선스크린 단품",
+          "by": "닥터엘시아",
+          "price": "16,880원",
+          "off": "32%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "[2SET]VT 에어 클라우드 워터 파우더 선 쿠션 블루 (+구름 파우치,피디알엔 베리어 클렌저 50ml)",
+          "type": "선쿠션 2SET+증정",
+          "by": "브이티코스메틱",
+          "price": "45,900원",
+          "off": "15%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "zigzag": {
+      "basis": "실시간 뷰티 랭킹 · 선케어 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "[대용량/클리어런스] 아쿠아 피토플렉스 크림 인 젤 100ml",
+          "type": "선젤 100ml",
+          "by": "아이레시피",
+          "price": "15,000원",
+          "off": "",
+          "ship": "무료배송 · 리뷰 184",
+          "url": "https://zigzag.kr/catalog/products/116392501",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "[화잘먹수분🩵] 수분초 히알루론 선세럼 워터리 튜브 SPF50+ PA++++ 50ml (+수분 선세럼 3매)",
+          "type": "선세럼 단품",
+          "by": "아비브",
+          "price": "20,700원",
+          "off": "17%",
+          "ship": "무료배송 · 리뷰 387",
+          "url": "https://zigzag.kr/catalog/products/159268611",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "[호호뷰티PICK/NEW] 누즈 리쥬 토닝 선쿠션 (+ 리쥬 퍼프 2P 증정)",
+          "type": "토닝 선쿠션",
+          "by": "누즈",
+          "price": "26,900원",
+          "off": "27%",
+          "ship": "무료배송 · 리뷰 254",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "[2개입/톤업선💗]에코 어스 핑크 선 크림",
+          "type": "톤업 선크림",
+          "by": "더샘",
+          "price": "14,000원",
+          "off": "",
+          "ship": "무료배송 · 리뷰 44",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "헤라 UV프로텍터 멀티디펜스 프레쉬 SPF50+PA4+ 50ml",
+          "type": "선크림 단품",
+          "by": "헤라",
+          "price": "44,180원",
+          "off": "6%",
+          "ship": "무료배송 · 리뷰 112",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "ably": {
+      "basis": "실시간 뷰티 랭킹 · 선케어 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "[미니추가증정]💗화장뜨면사세요💗1위 톤업🏆 뷰티 유튜버 pick ! 올어바웃 글로우 톤업크림",
+          "type": "톤업크림 단품",
+          "by": "체이싱래빗",
+          "price": "7,230원",
+          "off": "54%",
+          "ship": "무료배송 · 132,563개 구매중",
+          "url": "https://m.a-bly.com/goods/11603341",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "[🎖️톤업크림 대상] 톤업 뽀용 크림(100ml 대용량)",
+          "type": "톤업크림 100ml",
+          "by": "에이오유",
+          "price": "14,900원",
+          "off": "21%",
+          "ship": "무료배송 · 18,185개 구매중",
+          "url": "https://m.a-bly.com/goods/50734395",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "[10주년 기획세트🎀] 화이트닝 드레스 미백 톤업크림",
+          "type": "톤업크림 단품",
+          "by": "코스노리",
+          "price": "17,500원",
+          "off": "32%",
+          "ship": "무료배송 · 53,738개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "[☀️선세럼 8g 추가 증정]🔆수분선세럼🔆 마데카소사이드 수분 선세럼 흔적 리페어 50g",
+          "type": "선세럼 50g",
+          "by": "메디힐",
+          "price": "13,430원",
+          "off": "38%",
+          "ship": "무료배송 · 2,804개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "[미니추가증정] 💗에이블리1등💗[1+1] 화잘먹 톤업크림 ! / 올어바웃 글로우 톤업크림",
+          "type": "톤업크림 1+1",
+          "by": "체이싱래빗",
+          "price": "14,880원",
+          "off": "48%",
+          "ship": "무료배송 · 28,581개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        }
+      ]
+    }
+  },
+  "men": {
+    "title": "남성화장품",
+    "word": "남성",
+    "note": "11번가는 싸이닉 올인원 플루이드 2개 1위, G마켓은 올드스파이스 애프터쉐이브 1위(헤라 2칸), 무신사는 피캄 1위·명품 향수 3칸(지그재그·에이블리는 남성화장품 미운영)입니다.",
+    "eleven": {
+      "basis": "베스트500 › 남성화장품 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "싸이닉 파워 옴므 올인원 플루이드 EX 남자로션 150ml 2개 / 스킨+로션+에센스",
+          "type": "올인원 플루이드 2개",
+          "by": "싸이닉",
+          "price": "27,000원",
+          "off": "61%",
+          "ship": "무료배송",
+          "url": "https://www.11st.co.kr/products/5209210431",
+          "form": "기획",
+          "was": "70,000원"
+        },
+        {
+          "rank": "02",
+          "name": "꽃을든남자 옴므 스킨/로션/140ml/선택3개",
+          "type": "스킨·로션 3개",
+          "by": "꽃을든남자",
+          "price": "9,620원",
+          "off": "10%",
+          "ship": "Blossoms",
+          "url": "https://www.11st.co.kr/products/3138679788",
+          "form": "기획",
+          "was": "10,800원"
+        },
+        {
+          "rank": "03",
+          "name": "라운드랩 포 맨 1025 독도 올인원 플루이드 펌프형 200ml 1개 + 튜브형 200ml 1개",
+          "type": "올인원 플루이드 2개",
+          "by": "라운드랩",
+          "price": "16,060원",
+          "off": "7%",
+          "ship": "무료배송 · 이쁨가득",
+          "url": "https://www.11st.co.kr/products/9793093648",
+          "form": "기획",
+          "was": "17,450원"
+        },
+        {
+          "rank": "04",
+          "name": "오릭스 엘레강스 로션 365ml x 1개 / 에멀젼 목욕",
+          "type": "로션 365ml",
+          "by": "오릭스",
+          "price": "2,130원",
+          "off": "",
+          "ship": "알뜰세상",
+          "url": "https://www.11st.co.kr/products/6552821406",
+          "form": "단품"
+        },
+        {
+          "rank": "05",
+          "name": "퓨어마린 남성화장품 스킨300ml+로션300ml 2종 히알루론산 6천배 수분보습  수분저장/미백 주름성분 추가",
+          "type": "스킨·로션 2종",
+          "by": "퓨어마린",
+          "price": "19,790원",
+          "off": "",
+          "ship": "무료배송 · BORNTREE",
+          "url": "https://www.11st.co.kr/products/835496329",
+          "form": "기획",
+          "was": "19,900원"
+        }
+      ]
+    },
+    "gmarket": {
+      "basis": "베스트 › 남성화장품 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "올드스파이스 애프터 쉐이브 클래식 스킨 188ml 1개",
+          "type": "애프터쉐이브 스킨",
+          "by": "올드스파이스",
+          "price": "18,910원",
+          "off": "4%",
+          "ship": "무료배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4927917775",
+          "form": "단품",
+          "was": "19,900원"
+        },
+        {
+          "rank": "02",
+          "name": "우르오스 올인원 모이스처라이저 스킨 밀크 200ml 1개",
+          "type": "올인원 스킨 밀크",
+          "by": "우르오스",
+          "price": "21,750원",
+          "off": "25%",
+          "ship": "무료배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=1475873433",
+          "form": "단품",
+          "was": "29,000원"
+        },
+        {
+          "rank": "03",
+          "name": "니오베 옴므 스킨 2개+로션 1개/애프터쉐이브/화장품",
+          "type": "스킨 2+로션 1",
+          "by": "니오베",
+          "price": "17,960원",
+          "off": "4%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200000023",
+          "form": "기획",
+          "was": "18,900원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "헤라 옴므 에센스 인 세트 2종 스킨+에멀전_MZ",
+          "type": "2종 세트",
+          "by": "헤라",
+          "price": "45,680원",
+          "off": "12%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200000023",
+          "form": "기획",
+          "was": "52,500원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "헤라 NEW 옴므 블랙 인텐스 기획세트 2종 남성 남자 기초 스킨 로션 세트 최신제조 쇼핑백 선택 가능",
+          "type": "블랙 인텐스 2종",
+          "by": "헤라",
+          "price": "83,960원",
+          "off": "12%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200000023",
+          "form": "기획",
+          "was": "96,500원",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "musinsa": {
+      "basis": "실시간 뷰티 랭킹 · 남성 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "클리어 프로",
+          "type": "클리어 프로 단품",
+          "by": "피캄",
+          "price": "179,000원",
+          "off": "46%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/products/4985445",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "레플리카 레이지 선데이 모닝 EDT 100ML",
+          "type": "향수 단품",
+          "by": "메종마르지엘라퍼퓸",
+          "price": "183,600원",
+          "off": "24%",
+          "ship": "무료배송 · 판매 4.3천개",
+          "url": "https://www.musinsa.com/products/2027860",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "스텔라 오드퍼퓸 50ml",
+          "type": "향수 단품",
+          "by": "아쿠아델엘바",
+          "price": "149,250원",
+          "off": "25%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "[신제품+휴대용2포증정] 고함량 bcaa 7000mg 엑스텐드 제로슈가 레몬맛 50회분+2포증정",
+          "type": "BCAA 7000mg",
+          "by": "엑스텐드",
+          "price": "29,900원",
+          "off": "60%",
+          "ship": "무료배송 · 급상승",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "지미추 퍼퓸 우먼 EDT 40ML(+샘플 1종 증정)",
+          "type": "향수 단품",
+          "by": "지미추 퍼퓸",
+          "price": "87,000원",
+          "off": "",
+          "ship": "무료배송 · 판매 2.8천개",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "zigzag": {
+      "missing": true,
+      "noCat": true,
+      "why": "지그재그 뷰티 랭킹에는 남성화장품 카테고리가 없습니다."
+    },
+    "ably": {
+      "missing": true,
+      "noCat": true,
+      "why": "에이블리 뷰티 랭킹에는 남성화장품 카테고리가 없습니다."
+    }
+  },
+  "skin": {
+    "title": "스킨케어",
+    "word": "스킨케어",
+    "note": "11번가는 토리든 대용량 토너 1위, G마켓은 TG 도미나스 1위, 무신사는 에스트라 아토베리어365 1·2위, 지그재그는 라로슈포제 시카밤 1위, 에이블리는 포백 버블토너 1위입니다.",
+    "eleven": {
+      "basis": "베스트500 › 스킨케어 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "다이브인 저분자 히알루론산 토너 300ml 2개 (+다이브인토너 50ml + 수딩크림 20ml)",
+          "type": "토너 2개+증정",
+          "by": "토리든",
+          "price": "31,900원",
+          "off": "24%",
+          "ship": "무료배송 · 토리든본사공식몰",
+          "url": "https://www.11st.co.kr/products/8649508109",
+          "form": "기획",
+          "was": "42,000원"
+        },
+        {
+          "rank": "02",
+          "name": "[스킨푸드][택1]패드 60매+(증정)당근패드2매입5개+당근마스크팩2매",
+          "type": "패드 60매+증정",
+          "by": "스킨푸드",
+          "price": "16,920원",
+          "off": "14%",
+          "ship": "무료배송 · 스킨푸드_본사공식스토어",
+          "url": "https://www.11st.co.kr/products/3299015439",
+          "form": "기획",
+          "was": "19,900원"
+        },
+        {
+          "rank": "03",
+          "name": "이니스프리 밀크/그린티/레티놀/PDRN/비타C/블랙티/클렌징/선크림/노세범/화산송이/헤어",
+          "type": "모음전",
+          "by": "이니스프리",
+          "price": "13,000원",
+          "off": "50%",
+          "ship": "이니스프리_본사직영SHOP",
+          "url": "https://www.11st.co.kr/products/97490606",
+          "form": "기획",
+          "was": "26,000원"
+        },
+        {
+          "rank": "04",
+          "name": "트라넥삼산 크림 [최신상] 도미나스 크림 시즌7(7세대) 5통 + 스팟앰플3통최다+체험분최대용량",
+          "type": "도미나스 5통+증정",
+          "by": "도미나스",
+          "price": "139,920원",
+          "off": "12%",
+          "ship": "무료배송 · GSSHOP",
+          "url": "https://www.11st.co.kr/products/9824588842",
+          "form": "기획",
+          "was": "159,000원"
+        },
+        {
+          "rank": "05",
+          "name": "아로셀 슈퍼 콜라겐 마스크 2.0 ECM 액티브 12매입 1박스",
+          "type": "콜라겐 마스크 12매",
+          "by": "아로셀",
+          "price": "39,190원",
+          "off": "4%",
+          "ship": "정_샵",
+          "url": "https://www.11st.co.kr/products/9566147136",
+          "form": "단품",
+          "was": "40,900원"
+        }
+      ]
+    },
+    "gmarket": {
+      "basis": "베스트 › 스킨케어 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "TG 도미나스 크림 7X 시즌7 기미크림 50g /An",
+          "type": "기미크림 50g",
+          "by": "TG",
+          "price": "26,440원",
+          "off": "13%",
+          "ship": "무료배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4820305036",
+          "form": "단품",
+          "was": "30,500원"
+        },
+        {
+          "rank": "02",
+          "name": "바엘 파로 광채 글로우 크림 앰플 50ml 2개",
+          "type": "크림 앰플 2개",
+          "by": "바엘 파로",
+          "price": "29,680원",
+          "off": "12%",
+          "ship": "무료배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4929795314",
+          "form": "기획",
+          "was": "34,110원"
+        },
+        {
+          "rank": "03",
+          "name": "(+20%쿠폰) 토니모리 연말특가 메이크업 반값할인/세럼 11900원 UP TO 83%",
+          "type": "연말특가 모음전",
+          "by": "토니모리",
+          "price": "20,180원",
+          "off": "62%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200000017",
+          "form": "기획",
+          "was": "53,800원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "김정문 퓨어알로에/스킨/로션/크림/젤리/에센스-선택1",
+          "type": "알로에 모음전",
+          "by": "김정문",
+          "price": "18,190원",
+          "off": "12%",
+          "ship": "배송비 3,000원",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200000017",
+          "form": "기획",
+          "was": "20,900원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "설화수 NEW 자음 2종(+여윤팩 추가) +쇼핑백+증정",
+          "type": "자음 2종 세트",
+          "by": "설화수",
+          "price": "111,000원",
+          "off": "26%",
+          "ship": "무료배송 · 스타배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200000017",
+          "form": "기획",
+          "was": "150,000원",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "musinsa": {
+      "basis": "실시간 뷰티 랭킹 · 스킨케어 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "아토베리어365 크림 80ml 2개",
+          "type": "아토베리어365 2개",
+          "by": "에스트라",
+          "price": "47,520원",
+          "off": "28%",
+          "ship": "무료배송 · 판매 3.8만개",
+          "url": "https://www.musinsa.com/products/3992824",
+          "form": "기획"
+        },
+        {
+          "rank": "02",
+          "name": "아토베리어365 크림 80ml 3개",
+          "type": "아토베리어365 3개",
+          "by": "에스트라",
+          "price": "69,300원",
+          "off": "30%",
+          "ship": "무료배송 · 판매 1.4만개",
+          "url": "https://www.musinsa.com/products/4656181",
+          "form": "기획"
+        },
+        {
+          "rank": "03",
+          "name": "더 세라마이드 스킨 베리어 모이스처라이저 80ml",
+          "type": "베리어 모이스처라이저",
+          "by": "코스알엑스",
+          "price": "16,880원",
+          "off": "32%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "[SET] 메타 PDRN 얼티밋 리커버리 캡슐 크림 60ml+앰플60ml (+토너 150ml +선크림 5g)",
+          "type": "PDRN 크림+앰플 SET",
+          "by": "디오프러스",
+          "price": "35,200원",
+          "off": "35%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "스킨 글로우 에센스 비타 래디언스 50ml",
+          "type": "에센스 50ml",
+          "by": "헉슬리",
+          "price": "15,230원",
+          "off": "47%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "zigzag": {
+      "basis": "실시간 뷰티 랭킹 · 스킨케어 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "💄뷰티크위크💄 [라로슈포제] 시카플라스트 밤 B5+ 100ml",
+          "type": "시카밤 단품",
+          "by": "라로슈포제",
+          "price": "35,150원",
+          "off": "14%",
+          "ship": "무료배송 · 리뷰 25,473",
+          "url": "https://zigzag.kr/catalog/products/145661347",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "💛신규입고특가💛 [키엘] 울트라 훼이셜 모이스처라이저 250ml (+쇼핑백 증정)",
+          "type": "모이스처라이저 250ml",
+          "by": "키엘",
+          "price": "74,150원",
+          "off": "4%",
+          "ship": "무료배송 · 리뷰 4,970",
+          "url": "https://zigzag.kr/catalog/products/173935863",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "✨NEW/2개 세트✨ 토리든 다이브인 저분자 히알루론산 세럼 50ml+40ml (+다이브인 수딩크림 2ml*3매+모공마스크 1매)",
+          "type": "세럼 50+40ml",
+          "by": "토리든",
+          "price": "31,200원",
+          "off": "25%",
+          "ship": "무료배송 · 리뷰 14,847",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "💄뷰티크위크💄 [라로슈포제] 시카플라스트 밤 B5+ 40ml",
+          "type": "시카밤 40ml",
+          "by": "라로슈포제",
+          "price": "23,630원",
+          "off": "12%",
+          "ship": "무료배송 · 리뷰 1,329",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "아이레놀 다크서클 크림",
+          "type": "다크서클 크림",
+          "by": "아이레놀",
+          "price": "19,800원~",
+          "off": "50%",
+          "ship": "무료배송 · 리뷰 4,834",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "ably": {
+      "basis": "실시간 뷰티 랭킹 · 스킨케어 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "💧쫀쫀촉촉💧 포백 소프트 PHA 버블토너 100ml",
+          "type": "버블토너 단품",
+          "by": "포백",
+          "price": "14,400원",
+          "off": "40%",
+          "ship": "무료배송 · 8,723개 구매중",
+          "url": "https://m.a-bly.com/goods/67913846",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "[미니추가증정]💗화장뜨면사세요💗1위 톤업🏆 뷰티 유튜버 pick ! 올어바웃 글로우 톤업크림",
+          "type": "톤업크림 단품",
+          "by": "체이싱래빗",
+          "price": "7,230원",
+          "off": "54%",
+          "ship": "무료배송 · 132,563개 구매중",
+          "url": "https://m.a-bly.com/goods/11603341",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "화잘먹 세트💕 포백 버블토너 + 수분크림 세트",
+          "type": "버블토너+크림 세트",
+          "by": "포백",
+          "price": "30,900원",
+          "off": "36%",
+          "ship": "무료배송 · 3,127개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "🩷화잘먹🩷 포백 멀티 레이어링 수분크림 100ml",
+          "type": "수분크림 단품",
+          "by": "포백",
+          "price": "14,900원",
+          "off": "40%",
+          "ship": "무료배송 · 9,890개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "[한정수량]🥕스킨푸드 클리어런스 특가🥕",
+          "type": "클리어런스 특가",
+          "by": "스킨푸드",
+          "price": "7,500원",
+          "off": "76%",
+          "ship": "무료배송 · 247개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        }
+      ]
+    }
+  },
+  "makeup": {
+    "title": "메이크업",
+    "word": "메이크업",
+    "note": "11번가는 에스쁘아 연말 결산 기획전 1위, G마켓은 헤라 블랙 쿠션 1위(쿠션·커버팩트 5칸), 무신사는 로라메르시에 파우더 1위, 지그재그는 어바웃톤 파운데이션 1위, 에이블리는 뷰티피플 커버 쿠션 1위입니다.",
+    "eleven": {
+      "basis": "베스트500 › 메이크업 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "[에스쁘아] 26년 연말 결산 마지막 혜택전+본품용량 사은행사(선크림/비비크림/쿠션/프라이머/아이브로우/립스틱/립틴트/픽서/파우더 외)",
+          "type": "연말 결산 기획전",
+          "by": "에스쁘아",
+          "price": "9,000원",
+          "off": "55%",
+          "ship": "무료배송 · 에스쁘아_본사직영샵",
+          "url": "https://www.11st.co.kr/products/2628715246",
+          "form": "기획",
+          "was": "20,000원"
+        },
+        {
+          "rank": "02",
+          "name": "[UPTO82%+스묶20%] 클리오 윈터 원쁠딜 / 클리오 쿠션 / 페리페라 틴트 / 구달 겔마스크 외 BEST",
+          "type": "윈터 원쁠딜 모음전",
+          "by": "클리오",
+          "price": "5,400원",
+          "off": "55%",
+          "ship": "클럽클리오본사",
+          "url": "https://www.11st.co.kr/products/1730891888",
+          "form": "기획",
+          "was": "12,000원"
+        },
+        {
+          "rank": "03",
+          "name": "(기한임박 27년2월/15,900원) 에이지투웨니스 시그니처 에센스 커버팩트 마스터 벨벳 본품+리필",
+          "type": "커버팩트 본품+리필",
+          "by": "에이지투웨니스",
+          "price": "25,900원",
+          "off": "",
+          "ship": "무료배송 · 애경뷰티공식인증점",
+          "url": "https://www.11st.co.kr/products/3627620296",
+          "form": "기획"
+        },
+        {
+          "rank": "04",
+          "name": "[뷰플10%+금액별추가쿠폰+T11%] 홀리카홀리카X11번가 2026 연말결산 빅세일 (NEW신상,FW메이크업,보습케어)",
+          "type": "연말결산 빅세일",
+          "by": "홀리카홀리카",
+          "price": "8,550원",
+          "off": "55%",
+          "ship": "홀리카온라인스토어",
+          "url": "https://www.11st.co.kr/products/1539198021",
+          "form": "기획",
+          "was": "19,000원"
+        },
+        {
+          "rank": "05",
+          "name": "[로쎄앙 본사] 지워지지 않는 틴트스틱 립스틱 13종",
+          "type": "틴트스틱 13종",
+          "by": "로쎄앙",
+          "price": "7,900원",
+          "off": "10%",
+          "ship": "무료배송 · 로쎄앙샵",
+          "url": "https://www.11st.co.kr/products/2817492882",
+          "form": "단품",
+          "was": "8,800원"
+        }
+      ]
+    },
+    "gmarket": {
+      "basis": "베스트 › 메이크업 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "헤라 블랙 쿠션 파운데이션 본품+리필(SPF34) 21N1 30g MG",
+          "type": "블랙쿠션 본품+리필",
+          "by": "헤라",
+          "price": "41,680원",
+          "off": "12%",
+          "ship": "무료배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4322664425",
+          "form": "기획",
+          "was": "47,900원"
+        },
+        {
+          "rank": "02",
+          "name": "AGE20S 스파클 화이트 뉴에센스 커버팩트 13호/21호/23호 (케이스1+리필3)",
+          "type": "커버팩트+리필3",
+          "by": "AGE20S",
+          "price": "27,900원",
+          "off": "38%",
+          "ship": "무료배송 · 스타배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4759694507",
+          "form": "기획",
+          "was": "45,000원"
+        },
+        {
+          "rank": "03",
+          "name": "이자녹스 듀얼커버 쿠션 최신상 (본품1+리필3)",
+          "type": "쿠션+리필3",
+          "by": "이자녹스",
+          "price": "31,390원",
+          "off": "28%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200000019",
+          "form": "기획",
+          "was": "44,000원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "에이지투웨니스 뉴오리지널 에센스 커버팩트 샤이닝드롭에디션(퍼플케이스1+리필3)",
+          "type": "커버팩트+리필3",
+          "by": "에이지투웨니스",
+          "price": "30,220원",
+          "off": "10%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200000019",
+          "form": "기획",
+          "was": "33,900원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "본사 공식 판매처 블랑로더 판타지 글로우 스킨 쿠션 본품+리필",
+          "type": "스킨 쿠션 본품+리필",
+          "by": "블랑로더",
+          "price": "22,190원",
+          "off": "34%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200000019",
+          "form": "기획",
+          "was": "34,000원",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "musinsa": {
+      "basis": "실시간 뷰티 랭킹 · 메이크업 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "트랜스루센트 프레스드 세팅 파우더 울트라 블러",
+          "type": "세팅 파우더",
+          "by": "로라메르시에",
+          "price": "80,100원",
+          "off": "10%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/products/5130398",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "블랙쿠션 리필 15g (옵션)",
+          "type": "블랙쿠션 리필",
+          "by": "헤라",
+          "price": "30,940원",
+          "off": "19%",
+          "ship": "무료배송 · 판매 4.1만개",
+          "url": "https://www.musinsa.com/products/1867543",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "낫 드라이 컨실러",
+          "type": "컨실러",
+          "by": "글로우",
+          "price": "25,600원",
+          "off": "12%",
+          "ship": "무료배송 · 판매 1.1만개",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "에어포뮬러 리얼콜라겐 스틱 파운데이션 11g",
+          "type": "스틱 파운데이션",
+          "by": "베이시아",
+          "price": "39,000원",
+          "off": "19%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "롱래스팅 팁 컨실러 커버핏 EX",
+          "type": "팁 컨실러",
+          "by": "루나",
+          "price": "12,000원",
+          "off": "29%",
+          "ship": "무료배송 · 판매 1.5만개",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "zigzag": {
+      "basis": "실시간 뷰티 랭킹 · 베이스메이크업 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "스킨 레이어 핏 파운데이션 (8colors)",
+          "type": "파운데이션 8colors",
+          "by": "어바웃톤",
+          "price": "24,000원",
+          "off": "14%",
+          "ship": "무료배송 · 리뷰 20,417",
+          "url": "https://zigzag.kr/catalog/products/149419525",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "🩷리퀴드 치크 브러쉬 증정🩷봉봉 글로우 치크 10 Colors",
+          "type": "글로우 치크 10종",
+          "by": "디어에이",
+          "price": "15,000원",
+          "off": "",
+          "ship": "무료배송 · 리뷰 19",
+          "url": "https://zigzag.kr/catalog/products/169786255",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "누 글로우 화이트 쿠션 리필",
+          "type": "쿠션 리필",
+          "by": "힌스",
+          "price": "18,000원",
+          "off": "10%",
+          "ship": "무료배송 · 리뷰 164",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "[1위파데🥇] 비글로우 파운데이션",
+          "type": "파운데이션 단품",
+          "by": "에스쁘아",
+          "price": "36,750원",
+          "off": "12%",
+          "ship": "무료배송 · 리뷰 1,979",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "[리필] 윙크 파운데이션 팩트 15g",
+          "type": "파운데이션 리필",
+          "by": "자빈드서울",
+          "price": "16,380원",
+          "off": "9%",
+          "ship": "무료배송 · 리뷰 4,040",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "ably": {
+      "basis": "실시간 뷰티 랭킹 · 메이크업 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "철벽녀 시즌17 FW 에이징 리커버리 커버 쿠션 파운데이션 본품 18g",
+          "type": "커버 쿠션 단품",
+          "by": "뷰티피플",
+          "price": "26,900원",
+          "off": "49%",
+          "ship": "무료배송 · 2,112개 구매중",
+          "url": "https://m.a-bly.com/goods/77649364",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "[BEST] 윙크 파운데이션 팩트 15g",
+          "type": "파운데이션 팩트",
+          "by": "자빈드서울",
+          "price": "18,890원",
+          "off": "32%",
+          "ship": "무료배송 · 60,405개 구매중",
+          "url": "https://m.a-bly.com/goods/36111732",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "[🏆어워즈 수상] 세모 탭 치크 12종💗",
+          "type": "탭 치크 12종",
+          "by": "누그레이",
+          "price": "12,920원",
+          "off": "19%",
+          "ship": "무료배송 · 12,868개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "⏰품절대란⏰1번 판토텐산 스킨케어100 블러파우더 7g",
+          "type": "블러파우더 7g",
+          "by": "넘버즈인",
+          "price": "13,600원",
+          "off": "38%",
+          "ship": "무료배송 · 13,675개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "[NEW/세럼광블러셔] 듀 세럼 리퀴드 블러쉬 7종",
+          "type": "리퀴드 블러쉬 7종",
+          "by": "어뮤즈",
+          "price": "14,880원",
+          "off": "17%",
+          "ship": "무료배송 · 8,341개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    }
+  },
+  "cleanser": {
+    "title": "클렌징",
+    "word": "클렌징",
+    "note": "11번가는 이니스프리 화산송이 폼 2개 1위(뉴트로지나 2·4위), G마켓은 아쿠아 휩 폼 4개 1위, 무신사는 일리윤 클렌저 2입 1위, 지그재그는 1.618 폼클렌저 1위, 에이블리는 풀리 멜팅크림 1위입니다.",
+    "eleven": {
+      "basis": "베스트500 › 클렌징 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "[2개]이니스프리 화산송이 모공 바하 클렌징 폼 150g",
+          "type": "클렌징 폼 2개",
+          "by": "이니스프리",
+          "price": "13,000원",
+          "off": "50%",
+          "ship": "이니스프리_본사직영SHOP",
+          "url": "https://www.11st.co.kr/products/6460971321",
+          "form": "기획",
+          "was": "26,000원"
+        },
+        {
+          "rank": "02",
+          "name": "뉴트로지나 딥클린 클렌징 로션 200ml, 3개+증정(딥클린 젠틀폼 클렌저 10g, 2개)",
+          "type": "클렌징 로션 3개+증정",
+          "by": "뉴트로지나",
+          "price": "18,900원",
+          "off": "51%",
+          "ship": "무료배송 · 슈팅배송",
+          "url": "https://www.11st.co.kr/products/5680247082",
+          "form": "기획",
+          "was": "38,700원"
+        },
+        {
+          "rank": "03",
+          "name": "[스킨푸드][1+1]밀크 쉐이크 포인트 메이크업 리무버",
+          "type": "포인트 리무버 1+1",
+          "by": "스킨푸드",
+          "price": "10,200원",
+          "off": "15%",
+          "ship": "무료배송 · 스킨푸드_본사공식스토어",
+          "url": "https://www.11st.co.kr/products/2953259743",
+          "form": "기획",
+          "was": "12,000원"
+        },
+        {
+          "rank": "04",
+          "name": "뉴트로지나 NEW 딥클린 포밍 클렌저, 150g, 3개+증정(딥클린 젠틀폼 클렌저 10g, 2개)",
+          "type": "포밍 클렌저 3개+증정",
+          "by": "뉴트로지나",
+          "price": "18,700원",
+          "off": "55%",
+          "ship": "무료배송 · 슈팅배송",
+          "url": "https://www.11st.co.kr/products/5679904182",
+          "form": "기획",
+          "was": "41,700원"
+        },
+        {
+          "rank": "05",
+          "name": "알뜨랑 화이트 비누 130g 10개",
+          "type": "화이트 비누 10개",
+          "by": "알뜨랑",
+          "price": "8,680원",
+          "off": "6%",
+          "ship": "무료배송 · 베이비또",
+          "url": "https://www.11st.co.kr/products/5648678171",
+          "form": "기획",
+          "was": "9,300원"
+        }
+      ]
+    },
+    "gmarket": {
+      "basis": "베스트 › 클렌징 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "(단독특가) 아쿠아 휩 폼클렌징 225ml 4개 클렌징폼 대용량 세안제 휩폼",
+          "type": "폼클렌징 4개",
+          "by": "아쿠아 휩",
+          "price": "11,900원",
+          "off": "24%",
+          "ship": "무료배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=542263037",
+          "form": "기획",
+          "was": "15,860원"
+        },
+        {
+          "rank": "02",
+          "name": "닥터지 약산성 레드 블레미쉬 클리어 수딩 폼클렌징 150ml 2개 +블랙스네일 크림 20ml",
+          "type": "폼클렌징 2개+증정",
+          "by": "닥터지",
+          "price": "17,940원",
+          "off": "29%",
+          "ship": "무료배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=4472219765",
+          "form": "기획",
+          "was": "25,620원"
+        },
+        {
+          "rank": "03",
+          "name": "고농축 앰플 마스크팩 6종 60매 PDRN 콜라겐 팩 시트팩 1일 1팩",
+          "type": "마스크팩 60매",
+          "by": "미상",
+          "price": "15,750원",
+          "off": "25%",
+          "ship": "무료배송 · 스타배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200003008",
+          "form": "기획",
+          "was": "21,000원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "센카 퍼펙트 휩 120g 4개 + 카밍 시카 15g 2개",
+          "type": "퍼펙트 휩 4개+증정",
+          "by": "센카",
+          "price": "22,770원",
+          "off": "16%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200003008",
+          "form": "기획",
+          "was": "27,200원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "도브 센서티브 바 미국 비누 106g 6개",
+          "type": "비누 6개",
+          "by": "도브",
+          "price": "15,020원",
+          "off": "17%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200003008",
+          "form": "기획",
+          "was": "18,300원",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "musinsa": {
+      "basis": "실시간 뷰티 랭킹 · 클렌징 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "젠틀 딥 페이셜 클렌저 250ml 2입+클렌저 30ml 증정",
+          "type": "클렌저 2입+증정",
+          "by": "일리윤",
+          "price": "32,600원",
+          "off": "22%",
+          "ship": "무료배송 · 판매 1.7천개",
+          "url": "https://www.musinsa.com/products/4860385",
+          "form": "기획"
+        },
+        {
+          "rank": "02",
+          "name": "녹두 약산성 클렌징 폼 160ml X 2개 (증정:블레미쉬 패드 10매)",
+          "type": "클렌징 폼 2개+증정",
+          "by": "비플레인",
+          "price": "33,800원",
+          "off": "35%",
+          "ship": "무료배송 · 판매 5.9만개",
+          "url": "https://www.musinsa.com/products/3138771",
+          "form": "기획"
+        },
+        {
+          "rank": "03",
+          "name": "화산송이 모공 바하 클렌징 폼 150g 2개",
+          "type": "클렌징 폼 2개",
+          "by": "이니스프리",
+          "price": "12,880원",
+          "off": "50%",
+          "ship": "무료배송 · 판매 6.5만개",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "더모리페어 솔루션 클렌징 젤 200ml",
+          "type": "클렌징 젤 200ml",
+          "by": "유세린",
+          "price": "22,400원",
+          "off": "20%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "로즈 젠틀 클렌징 밀크 250ml",
+          "type": "클렌징 밀크 250ml",
+          "by": "주닥",
+          "price": "29,600원",
+          "off": "22%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "zigzag": {
+      "basis": "실시간 뷰티 랭킹 · 클렌징 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "1.618 티트리 클리어링 폼클렌저 150ml",
+          "type": "폼클렌저 150ml",
+          "by": "1.618",
+          "price": "18,000원~",
+          "off": "",
+          "ship": "무료배송 · 리뷰 10",
+          "url": "https://zigzag.kr/catalog/products/170591439",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "딥 클린 멜팅 저자극 보습 수분 모공 클렌징 밤 패드 50매🔥에센스패드10매증정🔥",
+          "type": "클렌징 밤 패드 50매",
+          "by": "가쉬",
+          "price": "20,800원",
+          "off": "25%",
+          "ship": "무료배송 · 리뷰 30",
+          "url": "https://zigzag.kr/catalog/products/171481458",
+          "form": "기획"
+        },
+        {
+          "rank": "03",
+          "name": "무자극 뮤신베라 저자극 비건 수분 진정 쫀쫀버블 폼 클렌저 210ml🔥에센스패드10매증정🔥",
+          "type": "폼 클렌저 210ml",
+          "by": "가쉬",
+          "price": "19,800원",
+          "off": "40%",
+          "ship": "무료배송 · 리뷰 75",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "💄뷰티크위크💄 [바이오더마] 센시비오/크레알린 클렌징워터 500ml * 2개",
+          "type": "클렌징워터 500ml 2개",
+          "by": "바이오더마",
+          "price": "37,000원",
+          "off": "31%",
+          "ship": "무료배송 · 리뷰 1,929",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "말차 PDRN 셀프포밍 팩 클렌저 200ml",
+          "type": "팩 클렌저 200ml",
+          "by": "라라레서피",
+          "price": "18,900원",
+          "off": "37%",
+          "ship": "무료배송",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "ably": {
+      "basis": "실시간 뷰티 랭킹 · 클렌징 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "펩타이드 피지 멜팅 크림 투 오일 50ml",
+          "type": "멜팅 크림 투 오일",
+          "by": "풀리",
+          "price": "16,070원",
+          "off": "26%",
+          "ship": "무료배송 · 2,818개 구매중",
+          "url": "https://m.a-bly.com/goods/67056907",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "[🍧그라인딩] 1025 독도 클렌징 밤 50ml",
+          "type": "클렌징 밤 50ml",
+          "by": "라운드랩",
+          "price": "9,900원",
+          "off": "64%",
+          "ship": "무료배송 · 4,594개 구매중",
+          "url": "https://m.a-bly.com/goods/23745587",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "[ABLY 클폼 1위🏆] 딥 클렌징폼 150ml 2개",
+          "type": "클렌징폼 2개",
+          "by": "셀리맥스",
+          "price": "8,930원",
+          "off": "50%",
+          "ship": "무료배송 · 33,837개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "[🥇1등 피지클리너 SET] 슈퍼 멜팅 세범 소프트너 150ml+블랙헤드제거기+착붙솜40매",
+          "type": "세범 소프트너 세트",
+          "by": "일소",
+          "price": "25,900원",
+          "off": "35%",
+          "ship": "무료배송 · 27,246개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "[용량UP/신규옵션추가]원조1등🥇 스피디 마스카라 리무버",
+          "type": "마스카라 리무버",
+          "by": "키스미",
+          "price": "10,400원",
+          "off": "20%",
+          "ship": "무료배송 · 34,237개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    }
+  },
+  "hairbody": {
+    "title": "헤어바디",
+    "word": "헤어바디",
+    "note": "11번가는 미쟝센 컬링에센스 2개 1위, G마켓은 뷰카 치약 모음 1위, 무신사는 모에브 1~4위, 지그재그는 라페름 컬 크림 1위, 에이블리는 투에이엔 브러쉬 1위입니다.",
+    "eleven": {
+      "basis": "베스트500 › 헤어바디 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "미쟝센 컬링에센스2X, 150ml, 볼륨컬, 2개",
+          "type": "컬링에센스 2개",
+          "by": "미쟝센",
+          "price": "11,700원",
+          "off": "41%",
+          "ship": "무료배송 · 슈팅배송",
+          "url": "https://www.11st.co.kr/products/5004758124",
+          "form": "기획",
+          "was": "20,000원"
+        },
+        {
+          "rank": "02",
+          "name": "댄트롤 비듬두피 샴푸, 820ml, 딥클린박하솔트, 4개",
+          "type": "비듬 샴푸 4개",
+          "by": "댄트롤",
+          "price": "21,500원",
+          "off": "29%",
+          "ship": "무료배송 · 슈팅배송",
+          "url": "https://www.11st.co.kr/products/5544674579",
+          "form": "기획",
+          "was": "30,710원"
+        },
+        {
+          "rank": "03",
+          "name": "라보에이치 탈모케어 두피강화 샴푸 400ml, 1개+리필 400ml ,1개+증정(두피강화클리닉 샴푸 100ml, 1개)",
+          "type": "샴푸+리필+증정",
+          "by": "라보에이치",
+          "price": "29,680원",
+          "off": "23%",
+          "ship": "무료배송 · 슈팅배송",
+          "url": "https://www.11st.co.kr/products/7644803067",
+          "form": "기획",
+          "was": "39,050원"
+        },
+        {
+          "rank": "04",
+          "name": "모모 2.0 흑채 순간증모제 23g",
+          "type": "순간증모제 23g",
+          "by": "모모",
+          "price": "13,920원",
+          "off": "6%",
+          "ship": "아이두젠",
+          "url": "https://www.11st.co.kr/products/14947590",
+          "form": "단품",
+          "was": "14,900원"
+        },
+        {
+          "rank": "05",
+          "name": "과일나라 컨퓸 슈퍼하드 워터 스프레이 252ml 5개",
+          "type": "워터 스프레이 5개",
+          "by": "과일나라",
+          "price": "19,740원",
+          "off": "9%",
+          "ship": "무료배송 · 리코셀_뷰티공식몰",
+          "url": "https://www.11st.co.kr/products/3126053797",
+          "form": "기획",
+          "was": "21,930원"
+        }
+      ]
+    },
+    "gmarket": {
+      "basis": "베스트 › 헤어바디 (최근 2시간 판매) · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "(4+2 구성) 뷰.카 VU.CA 구취케어 치약 고불소 미백 칫솔 어린이 치약 모음",
+          "type": "치약+칫솔 모음",
+          "by": "뷰카",
+          "price": "9,980원",
+          "off": "24%",
+          "ship": "무료배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=3426099800",
+          "form": "기획",
+          "was": "13,300원"
+        },
+        {
+          "rank": "02",
+          "name": "도브 바디워시 1L 2개",
+          "type": "바디워시 1L 2개",
+          "by": "도브",
+          "price": "12,680원",
+          "off": "24%",
+          "ship": "무료배송 · 스타배송",
+          "url": "https://item.gmarket.co.kr/Item?goodscode=1677460336",
+          "form": "기획",
+          "was": "16,900원"
+        },
+        {
+          "rank": "03",
+          "name": "라보에이치 탈모증상완화 샴푸 두피강화 400ml+리필 400ml",
+          "type": "샴푸+리필",
+          "by": "라보에이치",
+          "price": "29,610원",
+          "off": "30%",
+          "ship": "무료배송 · 스타배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200014001",
+          "form": "기획",
+          "was": "42,900원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "스킨케어 퍼퓸 샴푸 페어엔프리지아향 900ml x 2개",
+          "type": "퍼퓸 샴푸 900ml 2개",
+          "by": "스킨케어",
+          "price": "18,670원",
+          "off": "38%",
+          "ship": "무료배송 · 스타배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200014001",
+          "form": "기획",
+          "was": "30,600원",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "콜게이트 치약 250g x 5 개 - 그레이트 레귤러 플레이버",
+          "type": "치약 250g 5개",
+          "by": "콜게이트",
+          "price": "21,050원",
+          "off": "12%",
+          "ship": "무료배송",
+          "url": "https://www.gmarket.co.kr/n/best?groupCode=100000003&subGroupCode=200014001",
+          "form": "기획",
+          "was": "24,190원",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "musinsa": {
+      "basis": "실시간 뷰티 랭킹 · 헤어바디 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "아누카틴 헤어 오일 80ml",
+          "type": "헤어 오일 80ml",
+          "by": "모에브",
+          "price": "14,330원",
+          "off": "63%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/products/6229579",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "퍼퓸 본딩 리페어 헤어마스크 팩 200g",
+          "type": "헤어마스크 200g",
+          "by": "모에브",
+          "price": "13,520원",
+          "off": "65%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/products/7859874",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "퍼퓸 본딩 리페어 헤어 오일 세럼 50ml",
+          "type": "헤어 오일 세럼",
+          "by": "모에브",
+          "price": "13,520원",
+          "off": "65%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "아누카틴 샴푸 525ml",
+          "type": "샴푸 525ml",
+          "by": "모에브",
+          "price": "21,530원",
+          "off": "64%",
+          "ship": "무료배송",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "[증정] 탈모증상완화 샴푸 두피강화 (본품+리필) 400ml 2입 기획",
+          "type": "샴푸+리필 2입",
+          "by": "라보에이치",
+          "price": "28,800원",
+          "off": "40%",
+          "ship": "무료배송 · 판매 1.1만개",
+          "url": "https://www.musinsa.com/main/beauty/ranking",
+          "form": "기획",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "zigzag": {
+      "basis": "실시간 뷰티 랭킹 · 헤어 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "라페름 에스 디파이닝 컬 크림 120ml",
+          "type": "컬 크림 120ml",
+          "by": "라페름",
+          "price": "14,900원~",
+          "off": "",
+          "ship": "무료배송",
+          "url": "https://zigzag.kr/catalog/products/166276229",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "💄뷰티크위크💄 [모로칸오일] 오리지널 트리트먼트 아르간오일향 100ml (+펌프 포함)",
+          "type": "트리트먼트 100ml",
+          "by": "모로칸오일",
+          "price": "58,630원",
+          "off": "12%",
+          "ship": "무료배송 · 리뷰 121",
+          "url": "https://zigzag.kr/catalog/products/171058646",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "퀴닌 에델바이스 두피 세럼(우디향) 100ml * 2개",
+          "type": "두피 세럼 100ml 2개",
+          "by": "클로란",
+          "price": "47,000원",
+          "off": "27%",
+          "ship": "무료배송 · 리뷰 100",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "[직잭온리] 미쟝센 살롱10 펩타이드 리페어 노워시 앰플 트리트먼트 200ml 2입",
+          "type": "노워시 트리트먼트 2입",
+          "by": "미쟝센",
+          "price": "37,800원",
+          "off": "13%",
+          "ship": "무료배송 · 리뷰 9",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "기획",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "💄뷰티크위크💄 딥티크 플레르 드 뽀 헤어 미스트 파우더리플로럴향 30ml (+쇼핑백)",
+          "type": "헤어 미스트 30ml",
+          "by": "딥티크",
+          "price": "103,250원",
+          "off": "5%",
+          "ship": "무료배송 · 리뷰 41",
+          "url": "https://zigzag.kr/pages/srp-clp-category?category_id=1098",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    },
+    "ably": {
+      "basis": "실시간 뷰티 랭킹 · 헤어 · 2026.12.25 (금) 10:00 기준",
+      "items": [
+        {
+          "rank": "01",
+          "name": "블러 핏 이지 브러쉬 (치크)",
+          "type": "브러쉬(치크)",
+          "by": "투에이엔",
+          "price": "6,710원",
+          "off": "32%",
+          "ship": "무료배송 · 6,454개 구매중",
+          "url": "https://m.a-bly.com/goods/5180564",
+          "form": "단품"
+        },
+        {
+          "rank": "02",
+          "name": "품절대란🔥바이오레시피❤️단백질폭탄 마블 헤어팩 / SNS핫템 1초 극손상모 복구 트리트먼트 LPP 클리닉 트리트먼트",
+          "type": "헤어팩 단품",
+          "by": "바이오레시피",
+          "price": "32,900원",
+          "off": "39%",
+          "ship": "무료배송 · 34,905개 구매중",
+          "url": "https://m.a-bly.com/goods/2858979",
+          "form": "단품"
+        },
+        {
+          "rank": "03",
+          "name": "메이크업 브러쉬 3종 키트 (섀도우+치크+하이라이터)",
+          "type": "브러쉬 3종 키트",
+          "by": "투에이엔",
+          "price": "11,900원",
+          "off": "40%",
+          "ship": "무료배송 · 866개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "04",
+          "name": "[주문폭주][🏆헤어스프레이 3관왕/강력고정🔥] 💜달리프 글램 피니쉬 하드스프레이 150ml",
+          "type": "하드 스프레이 150ml",
+          "by": "달리프",
+          "price": "10,710원",
+          "off": "40%",
+          "ship": "무료배송 · 33,917개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        },
+        {
+          "rank": "05",
+          "name": "데미지 테라피 노워시 트리트먼트 EX 250ml",
+          "type": "노워시 트리트먼트",
+          "by": "그로우어스",
+          "price": "12,000원",
+          "off": "64%",
+          "ship": "무료배송 · 10,117개 구매중",
+          "url": "https://mobile.a-bly.com/ranking",
+          "form": "단품",
+          "lbl": "랭킹"
+        }
+      ]
+    }
+  }
+};
+
+  var REV = {};
+  var STATE_KEY = "beauty5-state";
+
+  function fmt(n){ return n.toLocaleString("ko-KR"); }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+
+  function itemsOf(cat, mall){
+    var m = DATA[cat][mall];
+    return (m && m.items) ? m.items : null;
+  }
+
+  var FORM_KEYS = [["기획","k1"],["박스","k2"],["단품","k3"]];
+
+  function formCounts(cat, mall){
+    var arr = (FORM[cat] && FORM[cat][mall]) || [];
+    var c = {};
+    arr.forEach(function(f){ c[f] = (c[f] || 0) + 1; });
+    return {counts:c, total:arr.length};
+  }
+
+  function formText(cat, mall){
+    var fc = formCounts(cat, mall);
+    if (!fc.total) return "미운영";
+    var parts = [];
+    FORM_KEYS.forEach(function(p){ if (fc.counts[p[0]]) parts.push(p[0] + " " + fc.counts[p[0]]); });
+    return parts.join(" · ");
+  }
+
+  function shapeHTML(cat, mall){
+    var fc = formCounts(cat, mall);
+    if (!fc.total) return "";
+    var segs = "", leg = "";
+    FORM_KEYS.forEach(function(p){
+      var n = fc.counts[p[0]] || 0;
+      if (!n) return;
+      segs += '<i class="' + p[1] + '" style="width:' + (n / fc.total * 100) + '%"></i>';
+      leg += '<span><i class="' + p[1] + '"></i>' + p[0] + ' <b>' + n + '</b></span>';
+    });
+    return '<div class="shape">' + segs + '</div><div class="legend">' + leg + '</div>';
+  }
+
+  function cardOf(cat, mall){
+    return (CARDS[cat] && CARDS[cat][mall]) || null;
+  }
+
+  function short(name){
+    var s = name.replace(/^\[[^\]]*\]\s*/g, "").replace(/\s*\(.*$/, "");
+    return s.length > 26 ? s.slice(0, 26) + "…" : s;
+  }
+
+  function renderStats(cat){
+    var d = DATA[cat];
+    var html = "";
+    ORDER.forEach(function(k){
+      var meta = MALL_META[k], m = d[k], c = cardOf(cat, k);
+      var mine = (k === "eleven");
+      var hasForm = formCounts(cat, k).total > 0;
+      var isEmpty = (m && m.missing) || !c || !hasForm;
+      html += '<div class="mall' + (mine ? " mine" : "") + (isEmpty ? " empty" : "") + '">' +
+        '<div class="hd"><span class="dot" style="background:' + meta.color + '"></span><span class="nm">' + meta.label + '</span>' +
+        (mine ? '<span class="badge">MY MALL</span>' : '') + '</div>';
+      if (isEmpty) {
+        var _why = (m && m.why) ? m.why : (c && c.point ? c.point : '이번 수집에서 이 몰의 랭킹 화면이 열리지 않아 순위를 비웠습니다.');
+        var _lbl = (m && m.noCat) ? '카테고리 미운영' : '랭킹 미수집';
+        html += '<div class="lab">강세 브랜드</div><p class="brands">' + _lbl + '</p>' +
+          '<p class="pt">' + _why + '</p></div>';
+        return;
+      }
+      html += '<div class="lab">강세 브랜드</div><p class="brands">' + c.brands + '</p>' +
+        '<div class="lab">상품 형태</div>' + shapeHTML(cat, k) +
+        '<div class="lab">MD 주목 포인트</div><p class="pt">' + c.point + '</p></div>';
+    });
+    document.getElementById("stats").innerHTML = html;
+  }
+
+  function listHTML(cat, mallKey){
+    var d = DATA[cat], m = d[mallKey];
+    if (!m || m.missing) {
+      return '<h2><span class="n">NO CATEGORY</span>' + MALL_META[mallKey].label + ' · ' + d.title + '</h2>' +
+        '<p class="lede">이 몰에는 해당 카테고리가 없습니다.</p>' +
+        '<div class="missing"><h3>카테고리 미운영</h3><p>' + (m ? m.why : "") + '</p>' +
+        '<p><b>순위를 추측해 채우지 않았습니다.</b> 확인되지 않은 상태 그대로 둡니다.</p></div>';
+    }
+    var html = '<h2><span class="n">RANKING</span>' + MALL_META[mallKey].label + ' ' + d.title + ' 베스트 5</h2>' +
+      '<p class="lede">' + m.basis + ' · 2026.12.25 (금) 10:00 기준</p><ol class="rank">';
+    m.items.forEach(function(i){
+      html += '<li' + (i.rank <= 2 ? ' class="top"' : '') + '>' +
+        '<div class="rk">' + pad(i.rank) + '</div><div>' +
+          '<p class="nm">' + i.name + '</p>' +
+          '<div class="chips"><span class="chip t">' + i.type + '</span><span class="chip">' + i.by + '</span>' +
+            (i.flag ? '<span class="chip">카테고리 오분류</span>' : '') + '</div>' +
+          '<div class="pl">' +
+            (i.orig ? '<span class="was">' + fmt(i.orig) + '원</span>' : '') +
+            '<span class="now">' + fmt(i.price) + '원' + (i.range ? '~' : '') + '</span>' +
+            (i.off ? '<span class="off">' + i.off + '%</span>' : '<span class="plain">할인 표기 없음</span>') +
+          '</div>' +
+          '<div class="foot"><span class="ship">' + i.ship + '</span><a class="go" href="' + i.url + '">상품 보기 →</a></div>' +
+          revHTML(cat, mallKey, i.rank) +
+        '</div></li>';
+    });
+    html += '</ol>';
+    if (cat === "sun" && mallKey === "gmarket") html += '';
+    if (cat === "sun" && mallKey === "eleven") html += '';
+    if (cat === "sun" && mallKey === "ably") html += '';
+    if (cat === "men" && mallKey === "musinsa") html += '';
+    if (mallKey === "eleven") html += '';
+    return html;
+  }
+
+  function revCoverage(cat){
+    var total = 0, full = 0, num = 0, unknown = 0;
+    ORDER.forEach(function(k){
+      var its = itemsOf(cat, k);
+      if (!its) return;
+      its.forEach(function(i){
+        total++;
+        var o = REV[cat] && REV[cat][k] && REV[cat][k][i.rank];
+        if (!o) { unknown++; return; }
+        if (o.ok || o.bad) full++;
+        else if (o.r || o.n) num++;
+        else unknown++;
+      });
+    });
+    return {total:total, full:full, num:num, unknown:unknown};
+  }
+
+  function compareHTML(cat){
+    var d = DATA[cat];
+    var html = '<h2><span class="n">BRANDS</span>몰별 브랜드·구성 지형</h2>' +
+      '<p class="lede">' + d.note + '</p><div class="matrix">';
+
+    ORDER.forEach(function(k){
+      var meta = MALL_META[k], m = d[k], c = cardOf(cat, k);
+      html += '<div class="rw"><div class="top"><span class="n">' + meta.label + (k === "eleven" ? '<span class="mine">MY</span>' : '') + '</span>' +
+        '<span class="f">' + formText(cat, k) + '</span></div>';
+      if (!m || m.missing || !c) {
+        html += '<span class="b" style="color:var(--muted)">앱에 남성 탭 없음</span><span class="x">카테고리 트리에 남성관이 없어 순위를 비워 두었습니다.</span></div>';
+        return;
+      }
+      html += '<span class="b">' + c.brands + '</span><span class="x">' + c.point + '</span></div>';
+    });
+    html += '</div>';
+
+    html += '<h2><span class="n">MD CHECK</span>11번가 MD 체크포인트</h2>' +
+      '<p class="lede">같은 랭킹을 내 몰 기준으로 다시 읽었습니다.</p><ol class="takes">';
+    d.checks.forEach(function(it){ html += '<li><div class="tx"><b>' + it.h + '</b> ' + it.t + '</div></li>'; });
+    html += '</ol><div class="kw">' + d.keywords.map(function(k){ return '<span>' + k + '</span>'; }).join("") + '</div>';
+
+    var cv = revCoverage(cat);
+    html += '';
+
+    html += '<h2><span class="n">NO.1</span>몰별 1위 상품</h2><p class="lede">각 몰이 지금 맨 앞에 세운 상품과 브랜드.</p><div class="champ">';
+    ORDER.forEach(function(k){
+      var its = itemsOf(cat,k);
+      if (!its) {
+        html += '<div class="row"><span class="p">–</span><span class="t"><b>' + MALL_META[k].short + '</b>카테고리 미운영</span><span class="v">–</span></div>';
+        return;
+      }
+      var top = its[0];
+      html += '<div class="row"><span class="p">1</span><span class="t"><b>' + MALL_META[k].short + ' · ' + top.by + '</b>' + short(top.name) + '</span>' +
+        '<span class="v">' + fmt(top.price) + '원' + (top.range ? "~" : "") + '</span></div>';
+    });
+    html += '</div>';
+
+    return html;
+  }
+
+  function oliveHTML(cat){
+    var tabs = cat === "sun" ? "선케어" : (cat === "men" ? "맨즈케어" : "뷰티 전체");
+    return '<h2><span class="n">OLIVE YOUNG</span>올리브영 랭킹 바로가기</h2>' +
+      '<p class="lede">순위·가격은 수집하지 않고, 공식 랭킹 화면으로만 연결합니다.</p>' +
+      '<div class="oylink">' +
+        '<a class="oyl" href="' + OY + '"><span class="l"><b>올리브영 랭킹 열기</b><span>' + tabs + ' 탭을 골라 확인</span></span><span class="ar">→</span></a>' +
+      '</div>' +
+      '<div class="missing" style="margin-top:12px">' +
+        '<h3>이번 리포트에서 올리브영을 뺀 이유</h3>' +
+        '<p>홈(main.do)은 열리지만, 랭킹(getBestList.do)과 카테고리 목록(getMCategoryList.do)은 <b>“잠시만 기다려 주세요 · 접속 정보를 확인 중이에요”</b> 화면에서 멈췄습니다. 60초를 기다려도 넘어가지 않았습니다.</p>' +
+        '<p>접속 차단을 우회하거나 확인 절차를 대신 풀지 않았고, 순위를 추측해 채우지도 않았습니다. 올리브영 랭킹 화면에서는 상단에서 <b>뷰티 전체 · 선케어 · 맨즈케어</b> 탭을 직접 고를 수 있습니다.</p>' +
+        '<p><a href="' + OY + '">랭킹 화면에서 직접 확인하기 →</a></p>' +
+      '</div>';
+  }
+
+  var panel = document.getElementById("panel");
+  var tabs = document.getElementById("tabs");
+  var catswitch = document.getElementById("catswitch");
+
+  var state = { cat:"all", tab:"eleven" };
+  try {
+    var raw = sessionStorage.getItem(STATE_KEY);
+    if (raw) { var p = JSON.parse(raw); if (p.cat && DATA[p.cat]) state.cat = p.cat; if (p.tab && p.tab !== "all") state.tab = p.tab; }
+  } catch(e){}
+
+  function render(){
+    var d = DATA[state.cat];
+    document.body.setAttribute("data-cat", state.cat);
+    document.getElementById("h1cat").textContent = d.word;
+
+    Array.prototype.forEach.call(catswitch.querySelectorAll("button"), function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-cat") === state.cat ? "true" : "false");
+    });
+    Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-tab") === state.tab ? "true" : "false");
+    });
+
+    renderStats(state.cat);
+
+    Array.prototype.forEach.call(panel.querySelectorAll(".panel-pane"), function(el){
+      var match = (el.getAttribute("data-panel-cat") === state.cat && el.getAttribute("data-panel-tab") === state.tab);
+      el.hidden = !match;
+    });
+    try { sessionStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+
+  catswitch.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-cat]");
+    if (b) { state.cat = b.getAttribute("data-cat"); render(); window.scrollTo({top:0}); }
+  });
+  tabs.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-tab]");
+    if (b) { state.tab = b.getAttribute("data-tab"); render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

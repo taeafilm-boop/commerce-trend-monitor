@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#1C1B18" />
+<title>1020 메타 유행 트렌드</title>
+<style>
+  :root{
+    --paper:#FAF9F6;
+    --card:#FFFFFF;
+    --ink:#1C1B18;
+    --ink2:#4B463E;
+    --muted:#787166;
+    --rule:#E4DFD4;
+    --rule-soft:#EFEAE0;
+    --header:#1C1B18;
+    --header-ink:#FAF6EC;
+    --header-sub:#BDB5A6;
+    --coral:#C84B31;
+    --coral-ink:#A63A26;
+    --coral-soft:#F7E4DE;
+    --plum:#7C3F6B;
+    --plum-ink:#6C335D;
+    --plum-soft:#F1E3EC;
+    --sage:#3D6B58;
+    --sage-ink:#315948;
+    --sage-soft:#E0EBE5;
+    --amber:#8A5A2B;
+    --amber-ink:#744A21;
+    --amber-soft:#F4E8D8;
+    --dash:#1C1B18;
+    --dash-ink:#F7F2E7;
+    --dash-sub:#D6CFC1;
+    --scrim:rgba(28,27,24,.52);
+    --sheet:#FFFFFF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#141311;
+      --card:#1D1B18;
+      --ink:#F3EFE6;
+      --ink2:#D3CCBE;
+      --muted:#9E9688;
+      --rule:#332F2A;
+      --rule-soft:#292521;
+      --header:#0D0C0B;
+      --header-ink:#FAF6EC;
+      --header-sub:#A59D8E;
+      --coral:#E0715B;
+      --coral-ink:#F09480;
+      --coral-soft:#3B241E;
+      --plum:#C088AE;
+      --plum-ink:#D8A7C6;
+      --plum-soft:#352531;
+      --sage:#86B39E;
+      --sage-ink:#9CC5B2;
+      --sage-soft:#213029;
+      --amber:#CF9C5F;
+      --amber-ink:#E0B37D;
+      --amber-soft:#34291C;
+      --dash:#24211D;
+      --dash-ink:#F7F2E7;
+      --dash-sub:#D0C8B9;
+      --scrim:rgba(0,0,0,.66);
+      --sheet:#1D1B18;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{overflow-x:clip}
+  body.lock{overflow:hidden}
+  [hidden]{display:none !important}
+  button{font-family:inherit;touch-action:manipulation}
+  .num{font-family:"Barlow Condensed","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+  /* ── sticky header + tabs ─────────────────────────── */
+  .sticky{position:sticky;top:0;z-index:30}
+  .mast{background:var(--header);color:var(--header-ink);padding-top:env(safe-area-inset-top)}
+  .mast-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:13px;padding-bottom:11px}
+  .mast h1{margin:0;font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.03em;color:var(--header-ink)}
+  .mast-sub{margin:3px 0 0;font-size:11.5px;color:var(--header-sub);letter-spacing:-.005em}
+  .updated{text-align:right;flex:0 0 auto;line-height:1.25}
+  .updated span{display:block;font-size:10.5px;color:var(--header-sub)}
+  .updated b{display:block;font-size:19px;font-weight:700;color:var(--header-ink)}
+  .mast-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .upd-note{display:block;font-style:normal;font-size:10px;color:var(--header-sub);line-height:1.2;margin-top:1px}
+  .refresh-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:44px;padding:0 12px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.09);
+    color:var(--header-ink);font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+    cursor:pointer;white-space:nowrap;line-height:1;
+  }
+  .refresh-btn:active{background:rgba(255,255,255,.2);transform:scale(.97)}
+  .refresh-btn[disabled]{opacity:.72;cursor:default}
+  .refresh-btn .ico{display:inline-block;font-size:14px;line-height:1}
+  .refresh-btn .ico.spin{animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .tabs{background:var(--header);border-top:1px solid rgba(255,255,255,.09)}
+  .tabs-row{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;-webkit-overflow-scrolling:touch}
+  .tabs-row::-webkit-scrollbar{display:none}
+  .tabs button{
+    flex:0 0 auto;background:none;border:0;margin:0;cursor:pointer;
+    padding:0 13px;min-height:44px;font-size:13.5px;font-weight:500;
+    color:var(--header-sub);position:relative;line-height:1.2;white-space:nowrap;
+  }
+  .tabs button small{font-size:11px;opacity:.7;margin-left:2px}
+  .tabs button[aria-selected="true"]{color:var(--header-ink);font-weight:700}
+  .tabs button[aria-selected="true"]::after{
+    content:"";position:absolute;left:11px;right:11px;bottom:0;height:3px;
+    background:var(--coral);border-radius:3px 3px 0 0;
+  }
+  .tabs button:active{opacity:.75}
+
+  /* ── dashboard ────────────────────────────────────── */
+  .dash{padding-top:16px}
+  .dash-card{
+    background:var(--dash);color:var(--dash-ink);border-radius:18px;
+    padding:15px 0 6px;overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){
+    .dash-card{border:1px solid var(--rule)}
+  }
+  .dash-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:0 16px 9px;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .dash-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--dash-ink)}
+  .dash-head span{font-size:11.5px;color:var(--header-sub);white-space:nowrap}
+  #dashList{list-style:none;margin:0;padding:0}
+  #dashList li + li{border-top:1px solid rgba(255,255,255,.08)}
+  .dash-item{
+    display:flex;align-items:flex-start;gap:11px;width:100%;min-height:52px;
+    padding:11px 16px;background:none;border:0;margin:0;text-align:left;cursor:pointer;
+    color:var(--dash-ink);font:inherit;
+  }
+  .dash-item:active{background:rgba(255,255,255,.07)}
+  .dash-item .n{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--coral);color:#fff;font-size:16px;font-weight:700;line-height:1;margin-top:1px;
+  }
+  .dash-text{flex:1 1 auto;min-width:0;font-size:13.5px;line-height:1.5;color:var(--dash-sub);word-break:keep-all}
+  .dash-text b{color:var(--dash-ink);font-weight:700;letter-spacing:-.01em}
+  .dash-go{flex:0 0 auto;color:var(--header-sub);font-size:18px;line-height:1.2;margin-top:1px}
+
+  /* ── live signals (refresh) ───────────────────────── */
+  .live{padding-top:12px}
+  .live-card{background:var(--card);border:1px solid var(--rule-soft);border-radius:16px;overflow:hidden}
+  .live-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 14px 9px;border-bottom:1px solid var(--rule-soft)}
+  .live-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .live-head span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+  #liveList{list-style:none;margin:0;padding:0}
+  #liveList li + li{border-top:1px solid var(--rule-soft)}
+  .live-row{display:flex;align-items:flex-start;gap:8px;width:100%;border:0;background:none;text-align:left;min-height:44px;padding:10px 14px;font-size:13px;line-height:1.42;color:var(--ink);text-decoration:none;cursor:pointer;font-family:inherit}
+  .live-row:active{background:var(--rule-soft)}
+  .live-go{flex:0 0 auto;color:var(--muted);font-size:15px;line-height:1.2;margin-left:2px}
+  .live-tag{flex:0 0 auto;margin-top:1px;font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--rule);border-radius:6px;padding:1px 5px;white-space:nowrap}
+  .live-title{flex:1 1 auto;min-width:0;word-break:keep-all}
+  .live-new{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#fff;background:var(--coral);border-radius:5px;padding:1px 4px;letter-spacing:.02em;margin-top:2px}
+  .live-date{flex:0 0 auto;font-size:12px;color:var(--muted);margin-top:1px}
+  .live-keywords{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 12px;border-top:1px solid var(--rule-soft)}
+  .kw-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.2;padding:5px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--rule-soft);color:var(--ink2)}
+  .kw-chip b{font-weight:700;color:var(--ink)}
+  .kw-chip em{font-style:normal;font-weight:700;color:var(--coral-ink)}
+
+  /* ── list ─────────────────────────────────────────── */
+  .list-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:19px 0 10px}
+  .list-head h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+  .list-head span{font-size:12.5px;color:var(--muted)}
+  .list{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+  @media (min-width:760px){
+    .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  .card{
+    background:var(--card);border:1px solid var(--rule-soft);border-radius:16px;
+    display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  }
+  .card-open{
+    display:block;width:100%;text-align:left;background:none;border:0;margin:0;
+    padding:14px 14px 8px;color:inherit;font:inherit;cursor:pointer;flex:1 1 auto;
+  }
+  .card-open:active{background:var(--rule-soft)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .chip{
+    display:inline-block;font-size:11px;font-weight:700;line-height:1.2;
+    padding:4px 9px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap;
+  }
+  .c-food{background:var(--amber-soft);color:var(--amber-ink)}
+  .c-beauty{background:var(--coral-soft);color:var(--coral-ink)}
+  .c-living{background:var(--sage-soft);color:var(--sage-ink)}
+  .c-play{background:var(--plum-soft);color:var(--plum-ink)}
+  .c-life{background:var(--rule-soft);color:var(--ink2)}
+  .date{font-size:12px;color:var(--muted);white-space:nowrap}
+  .card-title{margin:0;font-size:16.5px;line-height:1.36;font-weight:700;letter-spacing:-.02em;word-break:keep-all}
+  .card-excerpt{
+    margin:6px 0 0;font-size:13.5px;line-height:1.52;color:var(--ink2);word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 4px 14px}
+  .src{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .bm{
+    flex:0 0 auto;width:44px;height:44px;border:0;background:none;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+    color:var(--muted);font-size:20px;line-height:1;
+  }
+  .bm:active{background:var(--rule-soft)}
+  .bm.on{color:var(--coral)}
+  .bm.on .star{color:var(--coral)}
+
+  .empty{
+    margin-top:12px;padding:34px 18px;text-align:center;border:1px dashed var(--rule);
+    border-radius:16px;color:var(--muted);font-size:13.5px;line-height:1.65;
+  }
+  .empty p{margin:0}
+  .empty b{color:var(--ink2)}
+
+  /* ── footer / prompt link ─────────────────────────── */
+  .foot{padding-top:22px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  .prompt-link{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;
+    padding:10px 16px;border-radius:16px;background:var(--coral);color:#fff;
+    font-size:15px;font-weight:700;letter-spacing:-.01em;text-decoration:none;text-align:center;
+  }
+  .prompt-link:active{transform:scale(.99);filter:brightness(.94)}
+  .prompt-link.secondary{margin-top:10px;background:var(--ink);color:var(--paper)}
+  .foot-note{margin:12px 0 0;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.5}
+
+  /* ── bottom sheet ─────────────────────────────────── */
+  .scrim{
+    position:fixed;inset:0;z-index:50;background:var(--scrim);
+    opacity:0;transition:opacity .22s ease;
+  }
+  .scrim.show{opacity:1}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0 auto;
+    width:100%;max-width:620px;max-height:88vh;max-height:88dvh;overflow-y:auto;
+    overscroll-behavior:contain;
+    background:var(--sheet);border-radius:20px 20px 0 0;
+    box-shadow:0 -18px 44px rgba(0,0,0,.28);
+    transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+    padding-bottom:calc(18px + env(safe-area-inset-bottom));
+  }
+  .sheet.show{transform:translateY(0)}
+  .sheet-grab{width:40px;height:4px;border-radius:999px;background:var(--rule);margin:9px auto 0}
+  .sheet-close{
+    position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;
+    background:none;color:var(--ink2);font-size:18px;line-height:1;cursor:pointer;
+  }
+  .sheet-close:active{background:var(--rule-soft)}
+  .sheet-inner{padding:4px 20px 0}
+  .sheet-meta{display:flex;align-items:center;gap:8px;margin-bottom:9px;padding-right:44px}
+  .sheet h2{margin:0 0 10px;font-size:21px;line-height:1.32;font-weight:800;letter-spacing:-.03em;word-break:keep-all}
+  .sheet-label{
+    display:block;margin:0 0 5px;font-size:11.5px;font-weight:700;color:var(--muted);
+    letter-spacing:.02em;
+  }
+  .sheet-summary{margin:0;font-size:15px;line-height:1.68;color:var(--ink2);word-break:keep-all}
+  .action-box{
+    margin:16px 0 14px;padding:14px 14px 13px;border-radius:14px;
+    background:var(--paper);border:1px solid var(--rule-soft);
+  }
+  .action-box h3{
+    display:flex;align-items:center;gap:7px;margin:0 0 7px;
+    font-size:13px;font-weight:800;color:var(--coral-ink);letter-spacing:-.01em;
+  }
+  .action-box h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral);flex:0 0 auto}
+  .action-box p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink);word-break:keep-all}
+  .sheet-source{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .sheet-source b{color:var(--ink2);font-weight:600}
+  .sheet-source .sep{opacity:.5}
+  .modal-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;
+    margin:12px 0 0;border-radius:14px;background:var(--ink);color:var(--paper);
+    font-size:14.5px;font-weight:700;text-decoration:none;letter-spacing:-.01em;
+  }
+  .modal-link::after{content:"↗";font-size:15px;line-height:1}
+  .modal-link:active{opacity:.85}
+  .sheet-bm{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;
+    margin:9px 0 0;border-radius:14px;border:1px solid var(--rule);background:var(--card);
+    color:var(--ink);font-size:14.5px;font-weight:700;cursor:pointer;
+  }
+  .sheet-bm:active{background:var(--rule-soft)}
+  .sheet-bm[aria-pressed="true"]{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-ink)}
+  .sheet-bm .star{font-size:18px;line-height:1}
+
+  /* ── toast ────────────────────────────────────────── */
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:80;
+    transform:translate(-50%,8px);max-width:calc(100vw - 32px);
+    background:var(--ink);color:var(--paper);border-radius:999px;
+    padding:11px 16px;font-size:13px;font-weight:600;line-height:1.3;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-color-scheme: dark){ .toast{background:#F3EFE6;color:#1C1B18} }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="sticky">
+    <header class="mast">
+      <div class="wrap mast-row">
+        <div>
+          <h1>1020 메타 유행 트렌드</h1>
+          <p class="mast-sub">인스타·릴스 · 스레드에서 지금 먹히는 푸드·뷰티·리빙·놀이·생활방식</p>
+        </div>
+        <div class="mast-side">
+          <div class="updated">
+            <span>최근 업데이트</span>
+            <b class="num" id="updatedAt">2026.12.22</b>
+            <em class="upd-note" id="refreshedAt" hidden></em>
+          </div>
+          <button type="button" id="refreshBtn" class="refresh-btn" aria-label="최신 트렌드로 업데이트">
+            <span class="ico" id="refreshIco" aria-hidden="true">🔄</span><span id="refreshTxt">업데이트</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="카테고리 필터">
+      <div class="wrap tabs-row" role="tablist">
+        <button type="button" role="tab" data-tab="all" aria-selected="true">전체 <small class="num" id="cntAll">25</small></button>
+        <button type="button" role="tab" data-tab="food" aria-selected="false">푸드 <small class="num" id="cntFood">5</small></button>
+        <button type="button" role="tab" data-tab="beauty" aria-selected="false">뷰티 <small class="num" id="cntBeauty">5</small></button>
+        <button type="button" role="tab" data-tab="living" aria-selected="false">리빙·굿즈 <small class="num" id="cntLiving">6</small></button>
+        <button type="button" role="tab" data-tab="play" aria-selected="false">놀이·밈 <small class="num" id="cntPlay">5</small></button>
+        <button type="button" role="tab" data-tab="life" aria-selected="false">생활방식 <small class="num" id="cntLife">4</small></button>
+        <button type="button" role="tab" data-tab="bm" aria-selected="false">북마크 ★ <small class="num" id="cntBm">0</small></button>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <section class="wrap dash" aria-label="최근 1020 메타 핵심 키워드 3줄">
+      <div class="dash-card">
+        <div class="dash-head">
+          <h2>최근 1020 메타 핵심 키워드 3줄</h2>
+          <span class="num" id="dashDate">2026.12.22 기준 · 25건</span>
+        </div>
+        <ol id="dashList"></ol>
+      </div>
+    </section>
+
+    <section class="wrap live" id="liveSection" hidden aria-label="실시간 소스 새 소식">
+      <div class="live-card">
+        <div class="live-head">
+          <h2>지금 막 들어온 소식</h2>
+          <span class="num" id="liveMeta"></span>
+        </div>
+        <ul id="liveList"></ul>
+        <div class="live-keywords" id="liveKeywords" hidden></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="list-head">
+        <h2 id="listTitle">전체 유행 트렌드</h2>
+        <span class="num" id="listCount">25건</span>
+      </div>
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty" hidden>
+        <p><b>아직 북마크한 항목이 없어요.</b></p>
+        <p>카드의 ★를 누르면 여기에 모여요.</p>
+      </div>
+    </section>
+
+    <footer class="wrap foot">
+      <p class="foot-note">2026년 10~12월 국내 마케팅·트렌드 매체·하입나우 릴스 분석 기준 · 업데이트 버튼은 캐릿·용데브·하입나우·카카오스타일·케이밈을 실시간 확인 · 원문 링크는 카드 상세에서 확인</p>
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
+  <div class="sheet-inner">
+    <div class="sheet-meta">
+      <span id="sheetChip" class="chip"></span>
+      <span id="sheetDate" class="date num"></span>
+    </div>
+    <h2 id="sheetTitle"></h2>
+    <span class="sheet-label">어디서 어떻게 유행 중</span>
+    <p class="sheet-summary" id="sheetSummary"></p>
+    <div class="action-box">
+      <h3>왜 먹히나 · MD/커머스 인사이트</h3>
+      <p id="sheetAction"></p>
+    </div>
+    <div class="sheet-source">
+      <span>출처</span>
+      <b id="sheetSource"></b>
+      <span class="sep">·</span>
+      <span id="sheetDate2" class="num"></span>
+    </div>
+    <div id="staticLinks">
+      <a class="modal-link static-art" data-id="food-dongji-pat" href="https://www.donga.com/news/Economy/article/all/20261222/135246275/1" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="food-meringue-roll" href="https://www.segye.com/newsView/20261220501730" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="food-tteok-openrun" href="https://biz.heraldcorp.com/article/10973805" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="food-wisoyu-cup" href="https://www.careet.net/2061" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="food-sung-ramen" href="https://www.mt.co.kr/living/2026/12/10/2026121015505993535" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="beauty-ssangte-dm" href="https://www.hypenow.io/contents/2026-12-12_2026-12-15/analysis-report" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="beauty-jp-groupbuy" href="https://www.hypenow.io/contents/2026-09-01_2026-12-15-japan-groupbuy-skincare-sets/analysis-report" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="beauty-oly-awards" href="https://corp.oliveyoung.com/ko/newsroom/press/386" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="beauty-skincare-makeup" href="https://www.fnnews.com/news/202612101819095948" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="beauty-color-ground" href="https://corp.oliveyoung.com/ko/newsroom/editorial/390" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="living-hanpa" href="https://tnnews.co.kr/archives/302806" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="living-granola-core" href="https://fashionseoul.com/277975" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="living-christmas-popup" href="https://tnnews.co.kr/archives/302682" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="living-gacha-ichibankuji" href="https://www.asiae.co.kr/article/2026121514014239821" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="living-luckymaxing" href="https://www.mk.co.kr/news/economy/12237693" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="living-keyring-baekku" href="https://ecri-korea.org/keyring-craze-kidult-character-goods-report" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="play-village-chief" href="https://youtuberworld.co.kr/View.aspx?No=4369331" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="play-santa-karina" href="https://m.seoul.co.kr/news/life/2026/12/08/20261208500103?cp=seoul" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="play-year-end-meme" href="https://www.etoday.co.kr/news/view/2664143" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="play-deep-sea-diver" href="https://www.kmeme.co.kr/week" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="play-christmas-date" href="https://yongdev.dev/post/2026%EB%85%84-12%EC%9B%94-%EC%85%8B%EC%A7%B8-%EC%A3%BC-sns-%ED%8A%B8%EB%A0%8C%EB%93%9C%EB%B0%88-top-10" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="life-isaac-toast" href="https://www.careet.net/2062" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="life-vocab" href="https://www.careet.net/2060" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="life-crossgen-2027" href="https://www.g-enews.com/article/Life-Culture/2026/12/202612211352219712a96f092d0c_1" hidden>원문 보기</a>
+      <a class="modal-link static-art" data-id="life-jecheol-core" href="https://www.careet.net/NewsClipping" hidden>원문 보기</a>
+      <a class="modal-link static-src" data-src="캐릿" href="https://www.careet.net/" hidden>캐릿에서 보기</a>
+      <a class="modal-link static-src" data-src="용데브" href="https://yongdev.dev/trends" hidden>용데브에서 보기</a>
+      <a class="modal-link static-src" data-src="하입나우" href="https://www.hypenow.io/" hidden>하입나우에서 보기</a>
+      <a class="modal-link static-src" data-src="카카오스타일" href="https://partnerlounge.kakaostyle.com/top-searched" hidden>카카오스타일에서 보기</a>
+      <a class="modal-link static-src" data-src="케이밈" href="https://www.kmeme.co.kr/week" hidden>케이밈에서 보기</a>
+    </div>
+    <button type="button" class="sheet-bm" id="sheetBm" aria-pressed="false"><span class="star" aria-hidden="true">☆</span><span id="sheetBmText">북마크</span></button>
+  </div>
+</section>
+
+<script type="application/json" id="fallbackData">
+{
+  "updated_at": "2026-12-22",
+  "period": "2026.10.01 ~ 2026.12.22",
+  "version": 3,
+  "highlights": [
+    {
+      "n": 1,
+      "id": "food-dongji-pat",
+      "lead": "동지엔 팥빵, 크리스마스엔 머랭롤",
+      "text": "동지에 이마트 팥빵 매출 +222%, 단팥빵이 단팥죽을 앞질렀다. 편의점 머랭롤·초코꿀떡이 오픈런 디저트를 대신한다."
+    },
+    {
+      "n": 2,
+      "id": "play-santa-karina",
+      "lead": "이장님에서 산타 카리나까지",
+      "text": "이장님 밈은 HD현대 1,500만 뷰·브랜드 합류로 번졌고, '여보, 산타 카리나 봤어?'가 연말 커플 테스트가 됐다."
+    },
+    {
+      "n": 3,
+      "id": "living-hanpa",
+      "lead": "한파엔 롱패딩, 겨울엔 그래놀라 코어",
+      "text": "영하권 한파에 무신사 아우터 +20%, 롱패딩 검색 2.4배. 플리스·노르딕 가디건 '그래놀라 코어' 거래액은 5배."
+    }
+  ],
+  "items": [
+    {
+      "id": "food-dongji-pat",
+      "cat": "food",
+      "date": "2026-12-22",
+      "title": "동지엔 팥죽 대신 붕어빵 — 이마트 팥빵 +222%, GS25 단팥빵이 단팥죽을 앞질렀다",
+      "summary": "22일 동지 직전 일주일(12월 15~21일) 팥죽 간편식 매출은 이마트에서 전년 대비 115%, 컬리에서 81% 늘었지만, 더 빠르게 뛴 건 팥이 든 디저트다. 이마트 붕어빵 등 팥빵류는 222% 늘어 팥죽 증가율의 두 배 가까웠고, GS25에서는 단팥빵(29.8%)·팥호빵(16.5%)이 단팥죽(12.7%)을 앞질렀다. 여름 별미인 팥빙수 매출도 111.9% 뛰었다. '붉은 음식이 액운을 쫓는다'는 동지 액땜을 자기 방식으로 즐기는 2030이 늘면서, 국립민속박물관은 '팥알 키링' 만들기 체험을 열었고 한국조폐공사는 15일 액막이 명태 '더 큰 돈명태' 마그넷을 내놨다. 컬리의 팥 판매는 178% 늘었다.",
+      "action": "절기마저 '내 취향·액땜 아이템'으로 바뀐다. 팥죽 한 그릇으로 끝내지 말고 팥빵·팥호빵·팥빙수·팥 찹쌀떡을 '동지 팥 디저트' 세트로 묶고, '붉은색 = 액운 퇴치' 카피와 함께 팥알 키링·행운 굿즈를 사은품으로 붙이자. 11번가 MD는 동지·연말 시즌 한정 기획전에 팥 디저트와 액막이 명태·소금단지 같은 '개운 굿즈'를 교차 배치하고, '올해 액땜 완료' 인증 리뷰 이벤트로 참여를 부르면 좋다.",
+      "source": "동아일보 · 경기일보",
+      "url": "https://www.donga.com/news/Economy/article/all/20261222/135246275/1"
+    },
+    {
+      "id": "food-meringue-roll",
+      "cat": "food",
+      "date": "2026-12-22",
+      "title": "편의점 머랭롤 — CU 피스타치오 12/17 출시, 세븐일레븐 딸기 머랭롤 12/22 밤 선판매",
+      "summary": "백화점·성수동에서 오픈런하던 '머랭롤'이 편의점으로 내려왔다. CU는 편의점 업계 최초로 17일 피스타치오 머랭롤(4,900원)을 출시하고 이달 말 라즈베리요거트 맛을 낸다. 머랭롤은 10월 말 동대문구 한 디저트 전문점 영상이 SNS에서 퍼지며 뜨기 시작했고, CU의 1~11월 디저트 매출은 전년 대비 43.2% 늘었다(2024년 25.1%, 2025년 62.3%). 세븐일레븐은 22일 밤부터 일부 매장에서 딸기 머랭롤(4,900원)을 한정 선판매하고 30일 정식 판매한다. CU는 17일 겹겹이 초코찹쌀떡도 내놨고, 대흥떡집은 누텔라를 넣은 '초코꿀떡'과 18일부터 말차 초코꿀떡을 시즌 한정으로 판다.",
+      "action": "오픈런 디저트가 4,900원 편의점 상품이 되는 순간 대기·품절은 사라지고 '식감'만 남는다. 바삭한 머랭+쫀득한 떡+꾸덕한 크림처럼 겹식감(레이어드 푸드)을 한 줄로 설명하고, 15초 단면·바삭 소리 영상으로 보여 주자. 11번가 MD는 편의점·홈베이킹 인기 디저트를 '집에서 오픈런' 기획전으로 묶고, 머랭롤·초코꿀떡 같은 검색어에 맞춘 상세·키워드를 선점할 것.",
+      "source": "연합뉴스 · 세계일보",
+      "url": "https://www.segye.com/newsView/20261220501730"
+    },
+    {
+      "id": "food-tteok-openrun",
+      "cat": "food",
+      "date": "2026-12-18",
+      "title": "떡픈런 — 한정선 과일 찹쌀떡부터 고디바 모찌까지, '줄 서는 과정'이 놀이가 됐다",
+      "summary": "과일 찹쌀떡 브랜드 '한정선' 매장은 구매까지 평균 2시간이 걸리고, 대기번호 750번대를 받고 3시간을 기다리다 품절로 돌아간 20대 사례까지 보도됐다. 두쫀쿠→버터떡→피자설기→한정선→창억떡→초코찹쌀떡(올기 성수점, 일평균 예약 2,704명)→머랭롤까지 '디저트 릴레이'가 이어졌고, 고디바 초콜릿 젤라또 모찌는 하루 150개 한정 판매에 새벽부터 줄이 섰다. 2030은 기다림과 품절을 인증 콘텐츠로 소비하고, 올해 1~11월 신규 제과점은 4,142곳(+18%) 늘었다. 12월 넷째 주에는 이 흐름이 편의점 머랭롤·겹겹이 초코찹쌀떡·대흥떡집 초코꿀떡으로 이어지며 대기 없는 '집에서 오픈런'으로 옮겨가는 중이다.",
+      "action": "'1만 원 미만의 작은 과시'인 립스틱 효과와 '나만 못 먹었다'는 소외 불안이 함께 작동한다. 디저트는 호불호가 적고 단면이 예뻐 SNS 인증에 유리하므로, 한정 수량·시간대별 물량·오픈 알림을 설계하고 대기·품절 자체를 콘텐츠로 만들 것. 11번가 MD는 한정판·시즌 한정(딸기·크리스마스) 떡·디저트를 예약·알림 상품으로 묶고, 유명 떡집 협업 냉동 디저트와 '오픈런 후기' 리뷰 이벤트를 기획해 보자.",
+      "source": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10973805"
+    },
+    {
+      "id": "food-wisoyu-cup",
+      "cat": "food",
+      "date": "2026-12-18",
+      "title": "성수동 카페 '위소유' — 갓·기와 지붕 모양 컵 뚜껑이 랜덤으로",
+      "summary": "12월 7일 서울 성수동에 문을 연 카페 '위소유'는 음료를 주문하면 다회용 컵을 주는데, 갓과 기와 지붕 모양의 컵 뚜껑이 랜덤으로 나온다. 이 컵을 소개한 릴스는 4일 만에 40만 조회를 넘었고, 댓글에 '아이디어가 너무 좋다', '너무 예뻐서 매장에 방문하고 싶다'는 반응이 쏟아졌다. 관심이 커지자 위소유는 컵을 판매하는 온라인 채널을 열었다.",
+      "action": "음료 한 잔이 '랜덤 수집형 굿즈 + 인증샷' 경험으로 바뀐 사례다. K힙(한옥·기와) 감성을 컵·뚜껑·슬리브 같은 저가 굿즈에 얹으면 방문 이유와 공유 이유가 동시에 생긴다. MD는 카페·식음료·전통주 기획전에 랜덤 컵·뚜껑 굿즈를 붙이고, 다회용 컵을 단독 상품으로 팔거나 리뷰 인증 이벤트의 경품으로 쓸 만하다.",
+      "source": "캐릿(Careet)",
+      "url": "https://www.careet.net/2061"
+    },
+    {
+      "id": "food-sung-ramen",
+      "cat": "food",
+      "date": "2026-12-16",
+      "title": "'시경 pick' 라면 — 출시 3주 만에 20만 개, 세븐일레븐 라면 매출 1위",
+      "summary": "세븐일레븐이 가수 성시경과 함께 만든 '시경 pick 놀면리얼바지락짬뽕'이 출시 2주 만에 15만 개, 3주 만에 20만 개 팔려 육개장사발면·까르보불닭볶음면을 제치고 라면 카테고리 매출 1위에 올랐다. 16일에는 후속 '시경 pick 놀면리얼소고기육개장칼면'이 나왔다. 큼직한 소고기와 숙주·대파 블록, 두툼한 칼국수 면에 채소 건더기를 일반 라면의 2배로 담았다. 성시경은 기획부터 원재료 배합, 10여 차례 블라인드 테스트까지 참여했다. 구매자는 40대가 33%로 가장 많았고 30대 24%·50대 22%였으며, 외국인 컵라면 매출 순위에서도 9위에 올랐다. 세븐일레븐의 1~11월 차별화 라면 매출은 전년 대비 110% 늘었다. 24일까지 '놀면' 시리즈 2종 구매 시 하림 더미식 백미밥을 증정한다.",
+      "action": "'유명인 이름만 빌리는 협업'이 아니라 '진짜 맛을 만든 셰프형 협업'이 먹혔다. 3,900원대 '작은 외식'으로 프리미엄을 느끼게 하는 가격대가 핵심. 11번가 MD는 연예인·셰프가 개발에 참여한 편의점·프리미엄 라면을 '미식 라면' 기획전으로 묶고, 구매자 데이터(40대 남녀 33%)에 맞춘 타깃 메시지와 '사은품 증정' 기간 한정 프로모션을 따라 하자.",
+      "source": "머니투데이 · 뉴시스",
+      "url": "https://www.mt.co.kr/living/2026/12/10/2026121015505993535"
+    },
+    {
+      "id": "beauty-ssangte-dm",
+      "cat": "beauty",
+      "date": "2026-12-18",
+      "date_label": "12.12~15 분석",
+      "title": "'0.1mm 거리에서도 절대 모르는 쌍테' — 7초 쌍꺼풀 테이프 릴스 11.7만 회",
+      "summary": "하입나우 12월 12~15일 뷰티 1위는 팔로워 1,135명 계정의 7.4초 쌍꺼풀 테이프 영상(117,419회, 팔로워 대비 103배)이다. 눈을 감은 얼굴 클로즈업에 '남자친구가 0.1mm 거리에서 봐도 절대 모르는 쌍테추천' 자막을 얹고, 캡션·고정 댓글로 '정보·쌍커풀 댓글을 달면 자동 DM'을 안내해 댓글 1,628개가 좋아요 237개보다 많았다. 같은 기간 3위는 클리오·투쿨포스쿨 라이너로 뒷트임·애교살을 그리는 114초 튜토리얼(104,298회, '광고❌', 시리즈 예고)이다.",
+      "action": "'단정 훅 + 키워드 댓글 자동 DM'은 소형 계정에서도 10만 회를 만든다. 쌍꺼풀 테이프·뒷트임·애교살 라이너처럼 '부분 메이크업' 키워드가 검색·저장을 부르므로, 11번가 MD는 쌍테·트임 세트 기획전을 만들고 상세에 단계별 튜토리얼을 붙이며 댓글 키워드에 상품 링크를 자동응답으로 연결하자. 단, 영상에 제품이 안 보이면 신뢰가 약하고 댓글 수가 곧 구매는 아니므로 제품 컷을 함께 넣을 것.",
+      "source": "하입나우(hypenow)",
+      "url": "https://www.hypenow.io/contents/2026-12-12_2026-12-15/analysis-report"
+    },
+    {
+      "id": "beauty-jp-groupbuy",
+      "cat": "beauty",
+      "date": "2026-12-20",
+      "title": "일본 공구형 스킨케어 릴스 — 한국 브랜드 461편, 3종 이상 세트는 5,500엔·할인율 63.6%",
+      "summary": "하입나우가 9월 1일~12월 15일 일본어 뷰티 릴스 가운데 쿠폰·세트·사은품·기간 한정 같은 판매 신호가 있는 공구형 1,194편을 추려 분석했다(12월 20일 게시). 이 중 한국 브랜드 스킨케어 공구형은 461편으로, 3종 이상 세트가 134편·단품이 141편이었고 캡션에 적힌 판매가 중앙값은 5,500엔, 할인율 중앙값은 63.6%였다. 평소 대비 조회 중앙값은 세트 0.50배·단품 0.47배로 비슷해, 세트 구성만으로 더 잘 되지는 않았다. 조회 상위 3편은 75만·53만·26만 회를 기록했다.",
+      "action": "일본 시장에서는 '세트에 더 많이 담기'보다 '왜 이 조합이면 사야 하는지'를 릴스 한 편에 담아야 통한다. 11번가 MD는 일본어 공구용 상세·썸네일에 ①3종 이상 조합의 사용 순서 ②중앙값 5,500엔대 가격 구간 ③할인율·기간 한정 문구를 첫 화면에 배치하고, 크리에이터에게는 단품 비교형 15초 릴스 템플릿을 주자. 수출·역직구 기획전에서 '일본에서 통한 조합'을 그대로 카피하면 좋다.",
+      "source": "하입나우(hypenow)",
+      "url": "https://www.hypenow.io/contents/2026-09-01_2026-12-15-japan-groupbuy-skincare-sets/analysis-report"
+    },
+    {
+      "id": "beauty-oly-awards",
+      "cat": "beauty",
+      "date": "2026-12-22",
+      "title": "2026 올리브영 어워즈 WEEK (12/18~24) — 158개 수상 상품 전체 할인, '베러 웰니스' 신설",
+      "summary": "12월 18~24일 '2026 올리브영 어워즈 WEEK'가 열린다. 2025년 7월~2026년 6월 구매 데이터 1억 9,000만 건으로 38개 부문 158개 상품을 뽑았고(정통 32·트렌드 5·글로벌 1), 수상 상품 전체를 할인 혜택으로 선보인다. 멤버십 회원 2,300만 명 중 1,000만 명 이상이 수상 상품을 산 적이 있다. 올해는 웰니스 흐름을 반영해 '베러 웰니스'를 신설하고 '서바이벌 뷰티'·'어드밴스드 더마'를 추가했으며 글로벌 부문을 독립 시상했다. 한정기획은 단순 증량이 아니라 루틴 묶음으로 나왔다. 아이오페 레티놀(낮 슈퍼 바운스·밤 레티젝션), 쏘내추럴 픽서+페이스 프렙, 릴리바이레드 러브빔 치크밤에 미출시 '체리 초코빔' 미니를 더한 구성, 브링그린·콜레올로지 PRO의 랜덤 구성까지다. 12월 21~25일은 신상 할인전 '12월 올영신상위크'도 함께 열린다.",
+      "action": "올리브영 어워즈는 1년 구매 데이터로 '무엇이 팔렸는가'를 공개하는 사실상의 뷰티 트렌드 지표다. 11번가 MD는 어워즈 수상 라인(세라마이드·PDRN·레티놀·진정)을 중심으로 '올영 1위' 검색 키워드와 비교표를 만든 기획전을 열고, 한정기획의 '루틴 묶음' 구성을 세트 상품으로 재구성해 보자. 어워즈 WEEK(12/24까지)와 연휴(12/25~27)를 겨냥해 한정기획·쿠폰을 함께 제안하면 구매 전환이 좋다.",
+      "source": "CJ올리브영 뉴스룸",
+      "url": "https://corp.oliveyoung.com/ko/newsroom/press/386"
+    },
+    {
+      "id": "beauty-skincare-makeup",
+      "cat": "beauty",
+      "date": "2026-12-11",
+      "title": "'스킨케어링 메이크업' — 세럼 담은 쿠션·안티 블러셔가 완판",
+      "summary": "건조한 겨울, 세럼·앰플 성분을 색조에 담은 '스킨케어링 메이크업'이 뜨고 있다. 어뮤즈 '누 세럼 볼륨 글로우업 쿠션'은 수분 에센스 79% 함유로 출시 직후 올리브영 전체 판매 1위, '듀 세럼 리퀴드 블러쉬'는 '안티 블러셔'를 내세워 출시 첫날 전 색상 품절에 '오트 모카'는 한 달 만에 13차 재입고됐다. 에스쁘아 '더마 커버 블레미쉬 밤'은 스킨케어 성분 86.9%, 연작 '베이스 프렙'은 올리브영 어워즈 베이스 2위, 라네즈 립 세럼은 스킨케어 성분 95%를 담았다. 21일에는 티르티르가 발색·플럼핑·SPF30 자외선 차단을 합친 '선 바운시 글로우 립밤'을 31일 올리브영에 먼저 판매한다고 밝혔다.",
+      "action": "색조 구매 기준이 '발색'에서 '성분·보습'으로 넓어졌다. 겨울철에는 '화장하면서 관리'라는 프레이밍이 먹히므로 상품 상세 첫 화면에 세럼·PDRN·세라마이드·판테놀 함량을 전면 배치하고, '안티 블러셔'처럼 역설적인 룩 네이밍을 붙여 보자. 11번가 MD는 쿠션·블러셔·립밤을 '스킨케어링' 세트로 묶고, 13차 재입고 색처럼 수요가 몰리는 컬러는 예약·재입고 알림 상품으로 운영할 만하다.",
+      "source": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202612101819095948"
+    },
+    {
+      "id": "beauty-color-ground",
+      "cat": "beauty",
+      "date": "2026-12-01",
+      "title": "홍대 색조 격전지 — 올리브영 '컬러 그라운드' vs 무신사 뷰티, 브랜드보다 제형으로 고른다",
+      "summary": "올리브영이 11월 20일 홍대에 첫 색조 특화 매장 '컬러 그라운드 홍대'를 열었다. 브랜드별이 아니라 쿠션·립·블러셔를 제형과 기능으로 나눈 '세그먼트 진열'이 핵심으로, 입점 브랜드의 약 80%가 색조이고 26%는 리스키·러브플레르 등 신규 입점 브랜드다. 3층 '하입 브랜드'에는 리스키·시츄에아가 오프라인 첫 독립 매대로 섰고, 향수 '무드 페어링'과 키링·말랑이 '팬시 앤 굿즈', 미니 뷰티 매대도 함께 둔다. 바로 옆 무신사 뷰티 홍대점은 인디 브랜드 70% 이상에 중·일 브랜드와 약국으로 차별화했다.",
+      "action": "색조 소비가 '브랜드 충성'에서 '제형·룩 검색 → 여러 브랜드 비교'로 옮겨갔다. 11번가 색조 기획전도 브랜드 나열이 아니라 글로우 틴트·세미매트 쿠션·크림 블러셔·트임 라이너 같은 세그먼트별 비교 진열로 짜고, 신생 인디 브랜드에 'NOW IN STORE'식 신규 입점 슬롯을 줘 발견을 돕자. 키링·미니 뷰티를 사은품·끼워팔기로 붙이고 리스키·시츄에아 같은 라이징 브랜드를 선점 소싱할 것.",
+      "source": "CJ올리브영 뉴스룸 · 동아일보",
+      "url": "https://corp.oliveyoung.com/ko/newsroom/editorial/390"
+    },
+    {
+      "id": "living-hanpa",
+      "cat": "living",
+      "date": "2026-12-22",
+      "title": "한파 특수 — 무신사 아우터 판매 +20%·롱패딩 검색 2.4배, '기모핀턱와이드팬츠' 검색 ▲50,100%",
+      "summary": "서울 평균기온이 12월 1~17일 6.7도에서 18~20일 영하 1.3도로 사흘 만에 8도 급락하자 방한 수요가 터졌다. 무신사는 18~20일 아우터 판매가 전년 동기 대비 약 20% 증가했고, 같은 기간 하루 평균 판매량은 머플러 16%·장갑 27%·롱패딩 39% 늘었으며 '롱패딩' 검색량은 전주 동요일 대비 2.4배가 됐다. 메가스토어 용산·성수 등 오프라인 13개점의 머플러·장갑 판매는 전주 같은 요일 대비 1.9배, 아우터는 30% 늘었다. 21일 오전 주간 랭킹 상위 10개 중 8개가 아우터이고 노스페이스·코오롱스포츠·아크테릭스 등 정통 아웃도어가 5개다. 카카오스타일 12월 4주 차 검색어 리포트(12월 22일)에서도 한파아우터(▲125%)·롱패딩(▲114%)·기모핀턱와이드코튼팬츠(▲50,100%)가 급상승하고 산타모자·크리스마스속옷·연말룩상의가 뒤를 이었다.",
+      "action": "'갑자기 추워지면 바로 산다'는 즉시 수요라 한파 예보 3일 전부터 준비해야 한다. 11번가 MD는 한파 특집 '오늘 -10도면 바로 도착' 기획으로 롱패딩·기모팬츠·머플러·장갑·핫팩을 세트로 묶고, 검색어(한파아우터·롱패딩·기모핀턱와이드코튼팬츠)를 제목·상세에 그대로 반영하자. 아웃도어·디자이너 브랜드의 '출근룩 롱패딩'과 성탄 주말 연말룩(산타모자·레드 니트)을 함께 엮으면 좋다.",
+      "source": "테넌트뉴스 · 카카오스타일",
+      "url": "https://tnnews.co.kr/archives/302806"
+    },
+    {
+      "id": "living-granola-core",
+      "cat": "living",
+      "date": "2026-12-22",
+      "title": "'그래놀라 코어' — 플리스 셋업 거래액 16배, 노르딕 가디건 5배, 에이블리·4910 겨울 키워드",
+      "summary": "기능성 고프코어 다음은 '그래놀라 코어'다. 자연을 닮은 어스 톤 색감과 포근한 플리스, 빈티지한 북유럽 패턴으로 겨울을 입는 스타일이다. 에이블리·4910의 최근 한 달(11월 9일~12월 8일) 데이터에서 그래놀라 코어 관련 상품 거래액은 전년 동기 대비 약 5배(405%) 늘었다. 에이블리에서 플리스 셋업 거래액은 약 16배(1,495%), 플리스 조끼 11배(950%), 플리스 아노락 5배 가까이(386%), 노르딕 가디건 5배(389%), 클로그 38% 늘었고, 4910에서는 플리스 카테고리 거래액이 70%, 니트 비니가 5배(404%) 늘었다.",
+      "action": "'따뜻한 색감과 질감'이 겨울의 감성 포인트다. 11번가 MD는 '그래놀라 코어' 키워드로 플리스 조끼·아노락·셋업, 노르딕 가디건, 니트 비니, 클로그를 묶고, '코트 안에 플리스 조끼 레이어드', '크림·아이보리 팬츠 매치' 같은 입문 공식을 콘텐츠로 제안하자. 아웃도어 정품보다 부담 없는 가격대의 대체 상품을 '고프코어→그래놀라 코어' 검색어로 선점할 수 있다.",
+      "source": "패션서울",
+      "url": "https://fashionseoul.com/277975"
+    },
+    {
+      "id": "living-christmas-popup",
+      "cat": "living",
+      "date": "2026-12-20",
+      "title": "크리스마스 주간 팝업 — 산리오 물음표 상점 일평균 1,300명 구매, 네컷에 1.7만 명",
+      "summary": "12월 21~27일 서울·부산 유통가 곳곳이 짧게 여는 팝업으로 채워졌다. 아이파크몰 용산점 리빙파크 6층 '산리오캐릭터즈 물음표 상점: Christmas Gift Shop'은 시간당 입장 인원을 제한하고도 일평균 1,300여 명이 상품을 샀고, 17일 기준 누적 실구매 고객은 3만여 명, 같은 몰의 산리오 테마 네컷사진에는 1만 7천여 명이 참여했다. 신세계 강남점은 '빵고미 홀리데이 빵집'(31일까지)과 10초 타이머 게임을, 성수에서는 향수 브랜드와 리센느 협업 팝업(27일까지), 부산 서면 삼정타워 5층 '크리스마스 디저트 마켓'(25일까지)은 머랭롤·과일모찌 브랜드 7곳을 한데 모았다. 연말 소비가 '사는 것'에서 '즐기고 남기는 것'으로 옮겨간다.",
+      "action": "팝업의 승부는 '체험 시간'과 '인증샷'이다. 11번가 MD는 크리스마스 주간 기획전을 온라인 팝업처럼 꾸며 캐릭터 굿즈·네컷 프레임·디저트 7종처럼 '한 곳에서 고르는' 큐레이션을 선보이고, 10초 미니게임·포토 프레임 다운로드 같은 참여 요소를 붙이자. 산리오·머랭롤처럼 검증된 IP·디저트 키워드로 유입을 만들고, 성수·용산 팝업 방문 리뷰를 연계하면 좋다.",
+      "source": "테넌트뉴스",
+      "url": "https://tnnews.co.kr/archives/302682"
+    },
+    {
+      "id": "living-gacha-ichibankuji",
+      "cat": "living",
+      "date": "2026-12-15",
+      "title": "가챠·이치방쿠지 — 장난감 가게 카드결제 9월 500억, 1년 새 66% 급증",
+      "summary": "국세청 '2026년 9월 월간 지역경제지표'에서 전국 장난감 가게 신용카드 결제액은 499억 7,365만 원으로 전년 동월(300억 1,702만 원)보다 66.48% 늘어 전체 업종 중 증가율 1위였다. 결제 건수는 592만→1,083만 건, 사업자 수는 4,202명(+17.17%)이다. 5,000~8,000원대 가챠와 꽝 없는 제비뽑기 '이치방쿠지', 먼작귀(치이카와)·귀멸의 칼날·장송의 프리렌 IP가 이끈다. 12월 10일 맥도날드 치이카와 해피밀은 새벽부터 줄이 서며 품절됐고, 장난감은 중고로 2~6배 가격에 올라왔다. 12월 17일 2차 판매 날에는 신촌 매장에 새벽 4시부터 100명 넘게 줄을 섰고, GS25에는 치이카와 얼굴 말랑이 키링 '스트레스볼'(12,000원)이 나왔다.",
+      "action": "'랜덤 + IP + 저가'의 3박자. 작은 돈으로 반복 구매하게 하고, 뽑기 결과를 SNS에 공유하는 인증 문화가 확산을 만든다. 11번가 MD는 랜덤박스·블라인드 굿즈·이치방쿠지형 '꽝 없음' 상품, IP 컬래버 한정판과 풀세트를 기획하고, 리뷰·해시태그 인증 이벤트와 레어 등급 설계로 재구매를 붙이자. 해피밀처럼 음식물 낭비 논란을 부르는 방식은 피하고 수량·소진 안내를 분명히 할 것.",
+      "source": "아시아경제",
+      "url": "https://www.asiae.co.kr/article/2026121514014239821"
+    },
+    {
+      "id": "living-luckymaxing",
+      "cat": "living",
+      "date": "2026-12-18",
+      "title": "개운 소비·럭키맥싱 — 29CM '행운' 검색 +74%, 액막이 상품 판매 29배",
+      "summary": "패션·라이프스타일 플랫폼 29CM에서 올해 1~10월 '행운' 관련 키워드 검색량이 전년 동기 대비 74% 이상 늘고 액막이 상품 판매량은 29배가 됐다. 네잎클로버·명태·청사초롱 같은 행운 상징이 키링·인형·문구로 다시 태어나 '개운(開運) 소비'라는 말을 만들었다. 투썸플레이스 '행운의 가나디' 한정 굿즈 5종은 3주 만에 판매율 80%, 대학가 '행운 카페' 이벤트 경쟁률은 36대 1이었고, 맘스터치는 불빛이 켜지는 청사초롱 키링을 냈다. 경기일보 보도에서는 소금단지 거래액이 18배 늘었고, 한국조폐공사가 15일 액막이 명태를 결합한 '더 큰 돈명태' 마그넷을 내놓은 것도 동지·연말 '개운 소비' 흐름으로 꼽혔다.",
+      "action": "취업·경제 불안을 '행운을 소장한다'는 가벼운 행동으로 바꾼 소비다. 11번가 MD는 신년·수험·새학기 시즌에 네잎클로버·복주머니·액막이·청사초롱 모티프의 키링·문구·초콜릿을 '럭키맥싱' 기획전으로 묶고, 1만 원 이하 선물 세트로 제안하자. 캐릭터 굿즈와 카페·외식 콜라보, '행운 카페' 같은 오프라인 체험 이벤트도 응용할 만하다.",
+      "source": "매일경제",
+      "url": "https://www.mk.co.kr/news/economy/12237693"
+    },
+    {
+      "id": "living-keyring-baekku",
+      "cat": "living",
+      "date": "2026-11-05",
+      "title": "백꾸·인형 키링 — GS25 키링 매출 +133%, 아트박스 매출 70%가 2030",
+      "summary": "엠브레인 트렌드모니터 조사(13~69세 1,200명)에서 '키링을 여러 개 단 사람을 자주 본다' 72.9%, 키링을 단다고 답한 비율은 10대 56.0%·20대 45.0%, 가장 많이 다는 종류는 인형 키링(65.9%)이었다. GS25 키링 매출은 올해 1~8월 전년 대비 133.1% 늘고 아트박스 매출의 70%가 2030에서 나왔다. '가방보다 키링이 더 눈에 띌 때가 있다' 67.8%, '취향에 맞는 키링을 달면 기분이 좋아진다' 60.9%로, 유행은 1020이 만들고 지갑은 2030이 연다.",
+      "action": "키링은 적은 돈으로 위안·취향·느슨한 소속감을 함께 사는 '작은 사치'다. 디자인(80.7%)과 가격(64.7%)이 선택 기준이므로 2,000~10,000원대 굿즈를 백꾸(가방 꾸미기)·폰꾸 세트로 묶고, 서로 다른 사이즈 2~3개를 레이어링하는 착장을 제안하자. 11번가 MD는 캐릭터 IP·랜덤·한정판 키링과 편의점·소품샵 제휴 굿즈를 모은 '가방 꾸미기' 기획전을 열고 리뷰 인증 이벤트로 이어가면 좋다.",
+      "source": "일상문화연구소",
+      "url": "https://ecri-korea.org/keyring-craze-kidult-character-goods-report"
+    },
+    {
+      "id": "play-village-chief",
+      "cat": "play",
+      "date": "2026-12-22",
+      "title": "'이 마을에서는 이장님이 ○○임' — ENHYPEN 16시간 45만 뷰, 브랜드들이 줄줄이 '출마'",
+      "summary": "12월 22일 기준 '이장님 밈'은 유튜브 쇼츠까지 덮었다. 좋아하는 아이돌·캐릭터·브랜드를 가상 마을의 이장으로 세우고 버릇을 '마을 규칙'으로 나열하는 30초 숏폼이다. 뿌리는 11월 13일 틱톡 @larpniverse의 'In this town' 영상(엿새 만에 3,600만 회)이고, 국내에서는 11월 하순 릴스 → 12월 초 X '이장님' 호칭 순으로 퍼졌다. ENHYPEN 공식 채널의 '양정원' 영상은 16시간 만에 45만 뷰, 티빙·KBS 라디오·페리페라('김페페')·캐리어·아마스빈·테이스티뉴스까지 합류했고, HD현대 '큰일합니다'는 21일 1,500만 뷰를 넘었다. AI로 이 틀의 영상을 뽑아 주는 도구도 확산 중이다.",
+      "action": "이제는 '누가 이장인가'보다 '규칙이 얼마나 웃픈가'의 싸움이다. 11번가 MD는 판매·혜택을 마을 규칙으로 쓰는 템플릿(예: '이 마을에서는 이장님이 ○○ 기획전임. 12시마다 선착순 쿠폰이 내리고…')을 배포해 UGC를 모으고, 브랜드 캐릭터·상품을 이장으로 세워 상세·릴스에 활용하자. 실존 인물은 명예훼손·초상권 선을 지키고, 원본 음원·게임 화면은 사용 범위를 확인할 것.",
+      "source": "유튜버월드",
+      "url": "https://youtuberworld.co.kr/View.aspx?No=4369331"
+    },
+    {
+      "id": "play-santa-karina",
+      "cat": "play",
+      "date": "2026-12-22",
+      "title": "'여보, 산타 카리나 봤어?' — 카리나 직캠 950만 뷰가 만든 연말 커플 테스트",
+      "summary": "에스파 카리나가 지난달 28~29일 팬미팅에서 입은 붉은 벨벳 산타 드레스 직캠이 950만 회를 넘기며 '산타 카리나'가 연말 대표 밈이 됐다. '산타 카리나 테스트'는 연인에게 '산타 카리나 봤어?'라고 슬쩍 물어보고 '누군데?' '안 봤어' '예쁘더라' 같은 대답을 지켜보는 놀이로, 12월 22일까지 X에서 '산타 카리나^^', '남편한테 보여 줬다가 응급실 갔다옴' 같은 글이 이어지고 있다. 드레스를 만든 베트남 브랜드 캐시 아틀리에는 무대용 비매품을 '산타 베이비 벨벳 레드 드레스'(약 17만 원)로 예약 판매했고, 김계란 패러디와 '산타 카리나 봤어요? 왜 김준호가 나와요?' 같은 변형도 나온다.",
+      "action": "'무대 의상 → 커플 놀이 → 구매'로 이어진 입소문 경로다. 11번가 MD는 '산타 카리나 봤어?'를 연말 기획전 카피로 쓰고, 레드 벨벳 미니드레스·산타모자·레드 니트·벨벳 액세서리를 '산타걸 룩'으로 묶자. 커플·부부가 서로에게 보여 주는 쇼트릴스 템플릿이나 '산타 카리나 닮은 상품 찾기' 이벤트를 붙이면 유입이 자연스럽다. 유명인 실명·초상 사용은 공식 이미지·라이선스 범위를 확인할 것.",
+      "source": "서울신문 · 이투데이",
+      "url": "https://m.seoul.co.kr/news/life/2026/12/08/20261208500103?cp=seoul"
+    },
+    {
+      "id": "play-year-end-meme",
+      "cat": "play",
+      "date": "2026-12-22",
+      "title": "2026년 밈 결산 — '영크크'부터 '거제 야호', '체포하겠어'까지, 올해 한국을 감싼 한마디",
+      "summary": "이투데이(12월 22일)가 돌아본 2026년 밈은 '한마디가 유행어가 되는' 한 해였다. 연초 초등학생 릴스에서 퍼진 '윤정아 왜요쌤 왜요쌤'을 시작으로, 리센느 미나미의 '거제 야호!'(거제시 홍보대사 위촉), 기분 좋을 때의 '야르', 코르티스 'YOUNGCREATORCREW'에서 나온 '영크크'(뒤처진 모습은 '늙크크'), '별로'라는 '밤티'의 반대말 '장원영', 아이오아이 '갑자기' 자리에 이름을 넣은 '양의지 응원가', 아일릿 '체포하겠어'를 '취뽀하겠어·승진하겠어'로 개사하는 챌린지, 밥 사진에 붙이는 '먹었음 청년'이 꼽혔다. 하퍼스바자도 '셋로그', 키캡 키링·클리커·액막이 인형, 왁뿌볼을 올해의 소비 키워드로 꼽았다.",
+      "action": "연말 결산은 '올해 우리 브랜드가 어떤 밈과 맞았나'를 되짚는 기회다. 11번가 MD는 2026 밈 총정리 콘텐츠에 상품을 걸어 '체포하겠어' 개사 챌린지(승진·합격·연봉 인상), '먹었음 청년' 밥 인증, '영크크' 아이템(키캡 키링·클리커·왁뿌볼)을 연결하자. 2027 신년 기획전 카피에도 '야르', '거제 야호'처럼 이미 검증된 말맛을 빌리면 젊은 고객의 반응이 빠르다.",
+      "source": "이투데이 · 하퍼스바자",
+      "url": "https://www.etoday.co.kr/news/view/2664143"
+    },
+    {
+      "id": "play-deep-sea-diver",
+      "cat": "play",
+      "date": "2026-12-21",
+      "title": "12월 넷째 주 신상 밈 — 'Deep Sea Diver 댄스'·'무스비 챌린지'·'저격 댄스'",
+      "summary": "케이밈(12월 21일 갱신) 기준 12월 넷째 주(21~27일) 새로 올라온 밈은 Deep Sea Diver 댄스다. 같은 이름의 노래에 맞춰 친구·형제·자매가 여럿이 합을 맞추는 틱톡 댄스 챌린지로 '한창' 단계에 들어갔다. 19일 등록된 '무스비 챌린지'는 아유무 이마즈의 '結び(무스비)'에 맞춰 짧게 춤을 추고 버전을 공유하는 놀이로, 리센느 미나미와 하이라이트(두준·요섭, 기광·동운)가 참여하며 국내에 퍼졌다. 아이브 '룩스 캔 킬' 손총 안무를 따라 하는 '저격 댄스 챌린지', 악당처럼 등장했다가 뒤돌아 이미지가 무너지는 'POV: 빌런인데 ~ 일 때'도 함께 도는 중이다.",
+      "action": "12월 넷째 주 숏폼의 문법은 '여럿이 같은 동작을 맞춰 추기'다. 11번가 MD는 신년회·팀 회식·가족 모임용 'Deep Sea Diver·무스비' 단체 챌린지 촬영 키트(파티 소품·의상·간식)를 제안하고, 브랜드 계정도 같은 음원·동작으로 참여하자. 'POV: 빌런인데'처럼 실패를 자기조롱으로 포장하는 틀은 반품·배송 안내에도 쓸 수 있다.",
+      "source": "케이밈(K-meme)",
+      "url": "https://www.kmeme.co.kr/week"
+    },
+    {
+      "id": "play-christmas-date",
+      "cat": "play",
+      "date": "2026-12-18",
+      "title": "'크리스마스 1일 데이트 구합니다' — 구인 공고처럼 쓰는 크리스마스 솔로 밈",
+      "summary": "12월 초부터 릴스와 스레드에 '크리스마스 1일 남자친구 구합니다', '크리스마스 D-20 급합니다' 영상이 쏟아졌다. '진지합니다. 댓글이나 DM 주세요', '솔크 그만 보내고 싶다'가 단골 문구고, 둘째 주에는 '128개의 릴스에 DM을 보냈는데 답장을 못 받았다'는 자조 글까지 나왔다. 지금은 '대방어 먹으러 갈 사람 구함', '데이트하실 강아지 구합니다'처럼 대상을 바꾸거나 아르바이트 공고 꼴로 비트는 변형이 늘고 있다.",
+      "action": "연말·솔크(솔로 크리스마스) 심리를 구인 공고 형식의 유머로 소비한다. 11번가 MD는 크리스마스 기획전을 '1일 데이트 구인 공고'로 써 보자. 대방어·케이크·와인·선물을 공고문 카피로 소개하고, 커플과 솔로 모두를 위해 혼술·혼영·홈파티 '혼자서도 크리스마스' 특집을 따로 마련하면 좋다. 댓글로 데이트 조건을 쓰는 UGC 이벤트도 자연스럽다.",
+      "source": "용데브 · 밈뉴스",
+      "url": "https://yongdev.dev/post/2026%EB%85%84-12%EC%9B%94-%EC%85%8B%EC%A7%B8-%EC%A3%BC-sns-%ED%8A%B8%EB%A0%8C%EB%93%9C%EB%B0%88-top-10"
+    },
+    {
+      "id": "life-isaac-toast",
+      "cat": "life",
+      "date": "2026-12-21",
+      "title": "이삭토스트 '이순채' — 알바생 시점 영상 2,500만 뷰, 본사가 만든 리듬게임 30만 참여",
+      "summary": "이삭토스트 4년 차 알바생 '이순채'의 유튜브 채널이 SNS에서 화제다. 알바생 시점으로 밀려드는 주문을 처리하는 영상이 조회수 2,500만 회를 넘었고, 이삭토스트 본사는 '일당백 상'과 포상금 500만 원을 줬다. 이어 이 영상을 모티브로 이삭토스트 알바를 체험하는 리듬게임을 만들어 배포했고, 누적 참여 수는 30만 회를 넘었다. 캐릿은 '직원을 잘 챙기는 브랜드'라는 호평과 함께, 화제의 알바생을 포상하고 후속 콘텐츠까지 본사가 직접 나선 점을 이주의 일 잘한 브랜드로 꼽았다.",
+      "action": "'익명의 직원이 만든 콘텐츠'를 브랜드가 뺏지 않고 함께 키운 사례다. 11번가 MD도 입점사·물류·MD의 현장 vlog를 1인칭으로 공개하고, 화제가 되면 포상·공식 리듬게임/필터 같은 가벼운 후속 콘텐츠로 보답하자. 고객은 광고보다 '일하는 사람의 시점'을 믿는다. 인기 알바생·스태프를 '오늘의 주문 영웅'으로 소개하는 쇼츠 시리즈도 응용할 만하다.",
+      "source": "캐릿(Careet)",
+      "url": "https://www.careet.net/2062"
+    },
+    {
+      "id": "life-vocab",
+      "cat": "life",
+      "date": "2026-12-17",
+      "title": "'어휘력 과외' — 문해력 도서 판매 10배, 예스24 2030 구매 비중 4.5%→24.7%",
+      "summary": "텍스트힙·팟캐스트 열풍에 이어 '어휘력'이 1020의 관심사로 떠올랐다. 교보문고에 따르면 올해 1~9월 문해력·어휘력 관련 도서 판매량은 2017년 같은 기간의 약 10배에 달했고, 예스24에서 관련 도서를 구매하는 2030 비중은 2019년 4.5%에서 2024년 24.7%로 커졌다. 캐릿은 40만 유튜버 밍찌와 함께 '킹받네'·'역대급'·'힙하다' 대신 쓸 표현을 정리한 어휘력 콘텐츠를 냈다. 자신의 생각을 말과 글로 섬세하게 표현하는 능력(스피치힙)을 선망하는 분위기가 배경이다.",
+      "action": "'잘 쓰는 카피'보다 '다르게 말하는 카피'가 주목받는 흐름이다. 11번가 MD는 '역대급' 대신 쓸 대체 표현을 상세·배너 카피에 나눠 붙이고, 문구·노트·독서 굿즈를 '어휘력 과외' 세트로 묶자. 브랜드 인스타에서 '이 단어 대신 이 말' 시리즈를 돌리거나, 상품 리뷰에도 '감탄 표현'을 추천하는 작은 콘텐츠를 붙이면 저장·공유를 부른다.",
+      "source": "캐릿(Careet)",
+      "url": "https://www.careet.net/2060"
+    },
+    {
+      "id": "life-crossgen-2027",
+      "cat": "life",
+      "date": "2026-12-21",
+      "title": "지그재그 2027 트렌드 리포트 '크로스젠' — 고효능 홈케어·실속 소비, 레이저 제모기 검색 +96%",
+      "summary": "카카오스타일 지그재그가 12월 16일 발표한 '2027 트렌드 리포트'는 올해 1~10월 빅데이터로 내년 키워드를 '크로스젠'으로 꼽았다. 세대·영역을 넘나드는 소비(Cross-Generation: 10대 옥반지, 20대 사우나, 30대 신발 파츠), 체형·취향별 하의 실루엣(Refined Fit), 고효능 셀프 홈케어(Optimized Beauty), 취향을 드러내는 스타일(Style Expression), 상황별 스타일링, 작은 즐거움의 웰니스(Genuine Wellness), 일상 로맨틱(Everyday Romance), 실속 소비(Nice Value Shopping) 8가지다. 셀프 홈케어에서는 세라마이드·펩타이드 등 기능성 성분 확인 구매가 늘고 '레이저 제모 의료기기' 검색량이 전년 대비 96% 증가했으며, '클리어런스 뷰티' 검색은 1,527%, '직잭팟'은 214% 늘었다.",
+      "action": "내년 키워드는 '세대 구분 없이 취향대로, 비싼 것보다 효능·실속 있게'다. 11번가 MD는 2027 신년 기획전을 세대별이 아니라 8개 키워드별 진열로 짜고(홈케어 디바이스·기능성 성분 세럼·클리어런스 뷰티·가성비 SPA), 10대 옥반지·30대 파츠처럼 세대를 가로지르는 잡화를 끼워팔기로 붙이자. '2027 트렌드 리포트' 콘텐츠를 배너·뉴스레터로 먼저 뿌리면 시즌 키워드 선점에 좋다.",
+      "source": "글로벌이코노믹(지그재그)",
+      "url": "https://www.g-enews.com/article/Life-Culture/2026/12/202612211352219712a96f092d0c_1"
+    },
+    {
+      "id": "life-jecheol-core",
+      "cat": "life",
+      "date": "2026-12-16",
+      "title": "'제철코어' — 2030이 백화점 식품관으로, 현대백화점 2030 매출 +21.8%",
+      "summary": "캐릿 뉴스클리핑(12월 16일)에 따르면 2030세대가 백화점 식품관의 새 핵심 소비층으로 떠올랐다. 건강을 챙기며 맛있는 음식을 즐기는 '헬시플레저'와 제철 식재료를 찾아 먹는 '제철코어'가 맞물린 결과다. 현대백화점의 올해 1~11월 식품관 2030 고객 매출은 전년 동기 대비 21.8% 증가했다. 좋은 식재료에는 돈을 아끼지 않으면서 번거로운 손질은 줄이고 싶어 해, 현대백화점은 과일·채소를 무료 세척·손질·포장해 주는 '프레시 테이블' 운영을 확대한다.",
+      "action": "'제철 + 간편 손질'이 2030의 식탁 기준이다. 11번가 MD는 제철 과일·채소를 손질 완료·컵과일·간편 키트로 내놓고 제철 달력·산지·당도 정보를 앞세우자. 헬시플레저(고단백·저당·제로)와 결합한 제철 밀키트, 1020이 인증하기 좋은 '제철 한 상' 레시피 콘텐츠와 정기구독도 잘 맞는다.",
+      "source": "캐릿 뉴스클리핑(현대백화점)",
+      "url": "https://www.careet.net/NewsClipping"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  var CATS = {
+    food: {name:'푸드', cls:'c-food'},
+    beauty: {name:'뷰티', cls:'c-beauty'},
+    living: {name:'리빙·굿즈', cls:'c-living'},
+    play: {name:'놀이·밈', cls:'c-play'},
+    life: {name:'생활방식', cls:'c-life'}
+  };
+
+  var FALLBACK = JSON.parse(document.getElementById('fallbackData').textContent);
+
+  var DATA = (window.initialData && window.initialData.items && window.initialData.items.length)
+    ? window.initialData : FALLBACK;
+  var ITEMS = (DATA.items || []).slice().sort(function(a, b){
+    return String(b.date || '').localeCompare(String(a.date || ''));
+  });
+
+  var BM_PREFIX = 'mt_bm_';
+  var TAB_KEY = 'mt_tab';
+  var TABS = ['all', 'food', 'beauty', 'living', 'play', 'life', 'bm'];
+  var state = { tab: 'all', current: null };
+
+  function $(id){ return document.getElementById(id); }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
+  }
+
+  function fmtShort(it){
+    if (it.date_label) return it.date_label;
+    return String(it.date || '').slice(5).replace('-', '.');
+  }
+  function fmtFull(it){
+    if (it.date_label) return it.date_label;
+    return String(it.date || '').replace(/-/g, '.');
+  }
+  function fmtUpdated(s){
+    return String(s || '').replace(/-/g, '.');
+  }
+  function timeOf(iso){
+    var m = String(iso || '').match(/T(\d{2}:\d{2})/);
+    return m ? m[1] : '';
+  }
+  function dayOf(iso){
+    var m = String(iso || '').match(/\d{4}-(\d{2})-(\d{2})/);
+    return m ? m[1] + '.' + m[2] : '';
+  }
+  function shortDate(d){
+    return String(d || '').slice(5).replace('-', '.');
+  }
+
+  function isBm(id){
+    try { return localStorage.getItem(BM_PREFIX + id) === '1'; } catch (e) { return false; }
+  }
+  function setBm(id, on){
+    try {
+      if (on) localStorage.setItem(BM_PREFIX + id, '1');
+      else localStorage.removeItem(BM_PREFIX + id);
+    } catch (e) {}
+  }
+  function bmCount(){
+    var n = 0;
+    ITEMS.forEach(function(it){ if (isBm(it.id)) n++; });
+    return n;
+  }
+
+  /* ── render ─────────────────────────────────────── */
+  function renderHeader(){
+    var upd = fmtUpdated(DATA.updated_at || '2026-12-22');
+    $('updatedAt').textContent = upd;
+    var ra = DATA.refreshed_at || (DATA.live && DATA.live.refreshed_at) || '';
+    var rt = timeOf(ra);
+    var note = $('refreshedAt');
+    if (rt){ note.textContent = dayOf(ra) + ' ' + rt + ' 확인'; note.hidden = false; }
+    else { note.textContent = ''; note.hidden = true; }
+    $('dashDate').textContent = upd + ' 기준 · ' + ITEMS.length + '건';
+    var cnt = {food:0, beauty:0, living:0, play:0, life:0};
+    ITEMS.forEach(function(it){ if (cnt[it.cat] != null) cnt[it.cat]++; });
+    $('cntAll').textContent = ITEMS.length;
+    $('cntFood').textContent = cnt.food;
+    $('cntBeauty').textContent = cnt.beauty;
+    $('cntLiving').textContent = cnt.living;
+    $('cntPlay').textContent = cnt.play;
+    $('cntLife').textContent = cnt.life;
+  }
+
+  function renderDash(){
+    var hls = DATA.highlights || [];
+    $('dashList').innerHTML = hls.map(function(h){
+      return '<li><button type="button" class="dash-item" data-open="' + esc(h.id) + '">' +
+        '<span class="n num" aria-hidden="true">' + esc(h.n) + '</span>' +
+        '<span class="dash-text"><b>' + esc(h.lead) + '</b> ' + esc(h.text) + '</span>' +
+        '<span class="dash-go" aria-hidden="true">›</span></button></li>';
+    }).join('');
+  }
+
+  function cardHTML(it){
+    var c = CATS[it.cat] || {name: it.cat || '', cls: ''};
+    var on = isBm(it.id);
+    return '<article class="card" data-id="' + esc(it.id) + '" data-cat="' + esc(it.cat) + '">' +
+      '<button type="button" class="card-open" data-open="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 상세 보기">' +
+        '<span class="card-top"><span class="chip ' + c.cls + '">' + esc(c.name) + '</span>' +
+        '<span class="date num">' + esc(fmtShort(it)) + '</span></span>' +
+        '<span class="card-title" style="display:block">' + esc(it.title) + '</span>' +
+        '<span class="card-excerpt">' + esc(it.summary) + '</span>' +
+      '</button>' +
+      '<div class="card-foot">' +
+        '<span class="src">' + esc(it.source) + '</span>' +
+        '<button type="button" class="bm' + (on ? ' on' : '') + '" data-bm="' + esc(it.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="북마크">' +
+          '<span class="star" aria-hidden="true">' + (on ? '★' : '☆') + '</span></button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderList(){
+    $('list').innerHTML = ITEMS.map(cardHTML).join('');
+  }
+
+  function renderLive(){
+    var live = DATA.live;
+    var sec = $('liveSection');
+    if (!live || !live.signals || !live.signals.length){ sec.hidden = true; return; }
+    sec.hidden = false;
+    var t = timeOf(live.refreshed_at || live.collected_at);
+    var okN = (live.sources || []).filter(function(s){ return s.ok; }).length;
+    $('liveMeta').textContent = (okN ? okN + '곳 확인' : '') + (t ? (okN ? ' · ' : '') + t + ' 기준' : '');
+    var news = {};
+    (live.new_keys || []).forEach(function(k){ news[k] = 1; });
+    $('liveList').innerHTML = live.signals.slice(0, 5).map(function(s, idx){
+      var inner = '<span class="live-tag">' + esc(s.source) + '</span>' +
+        '<span class="live-title">' + esc(s.title) + '</span>' +
+        (news[s.key] ? '<span class="live-new">NEW</span>' : '') +
+        '<span class="live-date num">' + esc(shortDate(s.date)) + '</span>' +
+        '<span class="live-go" aria-hidden="true">›</span>';
+      return '<li><button type="button" class="live-row" data-live="' + idx + '">' + inner + '</button></li>';
+    }).join('');
+    var kws = live.keywords || [];
+    var kwBox = $('liveKeywords');
+    kwBox.innerHTML = kws.slice(0, 6).map(function(k){
+      return '<span class="kw-chip"><b>' + esc(k.word) + '</b>' +
+        (k.change ? '<em>' + esc(k.change) + '</em>' : '') + '</span>';
+    }).join('');
+    kwBox.hidden = kws.length === 0;
+  }
+
+  var refreshing = false;
+  var toastTimer = null;
+
+  function showToast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ t.classList.remove('show'); }, 3200);
+  }
+
+  function applyData(d){
+    if (!d || !d.items || !d.items.length) return;
+    DATA = d;
+    ITEMS = d.items.slice().sort(function(a, b){
+      return String(b.date || '').localeCompare(String(a.date || ''));
+    });
+    renderHeader();
+    renderDash();
+    renderList();
+    applyFilter();
+    renderLive();
+  }
+
+  function doRefresh(){
+    if (refreshing) return;
+    refreshing = true;
+    var btn = $('refreshBtn'), ico = $('refreshIco'), txt = $('refreshTxt');
+    btn.disabled = true;
+    ico.classList.add('spin');
+    txt.textContent = '확인 중';
+    fetch('api/refresh?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){
+        if (!d || !d.items) throw new Error('bad response');
+        applyData(d);
+        var rt = timeOf(d.refreshed_at);
+        var n = d.new_count || 0;
+        var okS = d.sources_ok || 0, tot = d.sources_total || 0;
+        var msg;
+        if (!okS){ msg = '업데이트 실패 — 잠시 후 다시 눌러 주세요'; }
+        else if (n > 0){ msg = '업데이트 완료 · ' + (rt ? rt + ' · ' : '') + '새 소식 ' + n + '건'; }
+        else { msg = '최신 상태예요 · ' + (rt ? rt + ' · ' : '') + okS + '곳 확인'; }
+        if (okS && tot && okS < tot) msg += ' (일부 소스 실패)';
+        showToast(msg);
+        ico.classList.remove('spin');
+        txt.textContent = '업데이트 완료';
+        window.setTimeout(function(){ if (!refreshing) txt.textContent = '업데이트'; }, 2200);
+      })
+      .catch(function(){
+        showToast('업데이트 실패 — 연결을 확인해 주세요');
+        ico.classList.remove('spin');
+        txt.textContent = '업데이트';
+      })
+      .then(function(){
+        refreshing = false;
+        btn.disabled = false;
+        if (txt.textContent === '확인 중'){ ico.classList.remove('spin'); txt.textContent = '업데이트'; }
+      });
+  }
+
+  function syncBmButtons(id){
+    var on = isBm(id);
+    var btns = document.querySelectorAll('[data-bm="' + id + '"]');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      var star = btns[i].querySelector('.star');
+      if (star) star.textContent = on ? '★' : '☆';
+    }
+    if (state.current === id) updateSheetBm();
+  }
+
+  function applyFilter(){
+    var cards = document.querySelectorAll('#list .card');
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++){
+      var id = cards[i].getAttribute('data-id');
+      var cat = cards[i].getAttribute('data-cat');
+      var ok = state.tab === 'all' ? true : (state.tab === 'bm' ? isBm(id) : cat === state.tab);
+      cards[i].hidden = !ok;
+      if (ok) shown++;
+    }
+    var tabs = document.querySelectorAll('.tabs button');
+    for (var j = 0; j < tabs.length; j++){
+      tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-tab') === state.tab ? 'true' : 'false');
+    }
+    var titles = {all:'전체 유행 트렌드', food:'푸드', beauty:'뷰티', living:'리빙·굿즈', play:'놀이·밈', life:'생활방식', bm:'북마크 ★'};
+    $('listTitle').textContent = titles[state.tab] || '전체 유행 트렌드';
+    $('listCount').textContent = shown + '건';
+    $('cntBm').textContent = bmCount();
+    $('empty').hidden = !(state.tab === 'bm' && shown === 0);
+    try { sessionStorage.setItem(TAB_KEY, state.tab); } catch (e) {}
+  }
+
+  function setTab(tab){
+    if (TABS.indexOf(tab) < 0) tab = 'all';
+    state.tab = tab;
+    applyFilter();
+  }
+
+  /* ── bottom sheet ───────────────────────────────── */
+  function updateSheetBm(){
+    var id = state.current;
+    if (!id) return;
+    var on = isBm(id);
+    var btn = $('sheetBm');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.querySelector('.star').textContent = on ? '★' : '☆';
+    $('sheetBmText').textContent = on ? '북마크됨' : '북마크';
+  }
+
+  var currentLiveUrl = '';
+
+  function openLiveSheet(idx){
+    var sigs = (DATA.live && DATA.live.signals) || [];
+    var s = sigs[idx];
+    if (!s) return;
+    state.current = null;
+    currentLiveUrl = s.url || '';
+
+    $('sheetChip').className = 'chip c-play';
+    $('sheetChip').textContent = s.source || '실시간 소식';
+    $('sheetDate').textContent = String(s.date || '').replace(/-/g, '.');
+    $('sheetTitle').textContent = s.title || '';
+    $('sheetSummary').textContent = s.desc || '공개 소스에서 새로 수집된 소식입니다.';
+    $('sheetAction').textContent = s.url ? ('아래 출처 버튼으로 바로 이동하거나 주소를 길게 눌러 복사하세요.\n' + s.url) : '상세 원문 주소가 없습니다.';
+    $('sheetSource').textContent = s.source || '';
+    $('sheetDate2').textContent = String(s.date || '').replace(/-/g, '.');
+    $('sheetBm').hidden = true;
+
+    var links = document.querySelectorAll('.modal-link.static-art');
+    for (var k = 0; k < links.length; k++){ links[k].hidden = true; }
+    var srcLinks = document.querySelectorAll('.modal-link.static-src');
+    var srcName = String(s.source || '');
+    for (var m = 0; m < srcLinks.length; m++){
+      srcLinks[m].hidden = srcName.indexOf(srcLinks[m].getAttribute('data-src')) < 0;
+    }
+
+    var scrim = $('scrim'), sheet = $('sheet');
+    scrim.hidden = false; sheet.hidden = false;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        scrim.classList.add('show');
+        sheet.classList.add('show');
+        $('sheetClose').focus();
+      });
+    });
+    document.body.classList.add('lock');
+    sheet.scrollTop = 0;
+  }
+
+  function openSheet(id){
+    currentLiveUrl = '';
+    var srcLinks = document.querySelectorAll('.modal-link.static-src');
+    for (var m = 0; m < srcLinks.length; m++){ srcLinks[m].hidden = true; }
+    $('sheetBm').hidden = false;
+    var it = null;
+    for (var i = 0; i < ITEMS.length; i++){ if (ITEMS[i].id === id){ it = ITEMS[i]; break; } }
+    if (!it) return;
+    state.current = id;
+
+    var c = CATS[it.cat] || {name: it.cat || '', cls: ''};
+    $('sheetChip').className = 'chip ' + c.cls;
+    $('sheetChip').textContent = c.name;
+    $('sheetDate').textContent = fmtFull(it);
+    $('sheetTitle').textContent = it.title;
+    $('sheetSummary').textContent = it.summary;
+    $('sheetAction').textContent = it.action;
+    $('sheetSource').textContent = it.source;
+    $('sheetDate2').textContent = fmtFull(it);
+    updateSheetBm();
+
+    var links = document.querySelectorAll('.modal-link.static-art');
+    for (var k = 0; k < links.length; k++){
+      links[k].hidden = links[k].getAttribute('data-id') !== id;
+    }
+
+    var scrim = $('scrim'), sheet = $('sheet');
+    scrim.hidden = false; sheet.hidden = false;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        scrim.classList.add('show');
+        sheet.classList.add('show');
+        $('sheetClose').focus();
+      });
+    });
+    document.body.classList.add('lock');
+    sheet.scrollTop = 0;
+  }
+
+  function closeSheet(){
+    var scrim = $('scrim'), sheet = $('sheet');
+    if (sheet.hidden) return;
+    scrim.classList.remove('show');
+    sheet.classList.remove('show');
+    document.body.classList.remove('lock');
+    var id = state.current;
+    state.current = null;
+    window.setTimeout(function(){
+      if (!state.current){ scrim.hidden = true; sheet.hidden = true; }
+    }, 230);
+  }
+
+  /* ── events ─────────────────────────────────────── */
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    while (el && el !== document && !(el.getAttribute && (el.getAttribute('data-open') || el.getAttribute('data-live') !== null || el.getAttribute('data-bm') || el.getAttribute('data-tab') || el.id === 'sheetClose' || el.id === 'scrim' || el.id === 'sheetBm'))){
+      el = el.parentNode;
+    }
+    if (!el || el === document) return;
+
+    if (el.id === 'sheetClose' || el.id === 'scrim'){ closeSheet(); return; }
+
+    var liveIdx = el.getAttribute('data-live');
+    if (liveIdx !== null && liveIdx !== ''){ openLiveSheet(Number(liveIdx)); return; }
+
+    if (el.id === 'sheetBm'){
+      var cur = state.current;
+      if (!cur) return;
+      var next = !isBm(cur);
+      setBm(cur, next);
+      syncBmButtons(cur);
+      applyFilter();
+      return;
+    }
+
+    var openId = el.getAttribute('data-open');
+    if (openId){ openSheet(openId); return; }
+
+    var bmId = el.getAttribute('data-bm');
+    if (bmId){
+      var to = !isBm(bmId);
+      setBm(bmId, to);
+      syncBmButtons(bmId);
+      applyFilter();
+      return;
+    }
+
+    var tab = el.getAttribute('data-tab');
+    if (tab){ setTab(tab); }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeSheet();
+  });
+
+  $('refreshBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    doRefresh();
+  });
+
+  /* ── init ───────────────────────────────────────── */
+  function safeRun(fn){ try { fn(); } catch (e) {} }
+  safeRun(renderHeader);
+  safeRun(renderDash);
+  safeRun(renderList);
+  safeRun(renderLive);
+
+  /* bind tabs directly so taps always work on iOS WebView */
+  var tabBtns = document.querySelectorAll('.tabs button[data-tab]');
+  for (var tb = 0; tb < tabBtns.length; tb++){
+    (function(btn){
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        setTab(btn.getAttribute('data-tab'));
+        var lh = $('listTitle');
+        if (lh && lh.scrollIntoView) lh.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    })(tabBtns[tb]);
+  }
+
+  var savedTab = null;
+  try { savedTab = sessionStorage.getItem(TAB_KEY); } catch (e) {}
+  state.tab = (savedTab && TABS.indexOf(savedTab) >= 0) ? savedTab : 'all';
+  safeRun(applyFilter);
+})();
+</script>
+</body>
+</html>
