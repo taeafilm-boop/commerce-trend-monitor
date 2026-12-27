@@ -4,10 +4,26 @@
 6개 이커머스 몰의 뷰티 랭킹을 한 화면에서 비교하는 **뷰티 MD 인사이트**와,
 공개 소스 5곳을 실시간으로 확인하는 **1020 메타 유행 트렌드**를 포함합니다.
 
+![뷰티 MD 인사이트 — 데스크톱](docs/screenshots/beauty-report-desktop.png)
+
 | 앱 | 설명 | 형태 |
 | :--- | :--- | :--- |
 | [뷰티 MD 인사이트](#-1-뷰티-md-인사이트-beauty-best-report) | 6대 몰 뷰티 랭킹 · 기획 구성 · MD 인사이트 (Vol.17) | 단일 HTML (정적) |
 | [1020 메타 유행 트렌드](#-2-1020-메타-유행-트렌드-meta-trend-radar) | 공개 소스 5곳 모니터링 + 29건 큐레이션 카드 | HTML + Python(Flask) 백엔드 |
+
+---
+
+## 📸 스크린샷
+
+실제 브라우저(Chromium, 데스크톱 1440×900 · 모바일 390×844)로 렌더링했습니다. 콘솔 에러 없음.
+
+| 뷰티 MD 인사이트 (모바일) | 몰별 베스트 5 — G마켓 탭 |
+| :---: | :---: |
+| ![뷰티 MD 인사이트 모바일](docs/screenshots/beauty-report-mobile.png) | ![G마켓 베스트 5](docs/screenshots/beauty-report-gmarket.png) |
+
+| 1020 메타 유행 트렌드 (데스크톱) | 트렌드 카드 상세 (MD·커머스 인사이트 포함) | 1020 메타 유행 트렌드 (모바일) |
+| :---: | :---: | :---: |
+| ![1020 메타 유행 트렌드](docs/screenshots/meta-trend-desktop.png) | ![트렌드 상세](docs/screenshots/meta-trend-detail.png) | ![트렌드 모바일](docs/screenshots/meta-trend-mobile.png) |
 
 ---
 
@@ -94,6 +110,47 @@ flask --app app run --port 8000
 
 > `index.html`은 큐레이션 데이터가 내장된 정적 프리뷰로도 열리며, 서버와 함께 띄우면 **업데이트 버튼**이
 > `/api/refresh`를 호출해 실시간 소스를 확인합니다. 서버 없이 열면 업데이트 버튼만 동작하지 않습니다.
+
+---
+
+## 🧱 아키텍처 & 동작 흐름
+
+```mermaid
+flowchart LR
+    subgraph SRC["Public sources"]
+        S1["Mall best pages<br/>6 malls × 7 categories"]
+        S2["1020 trend sources ×5<br/>public web pages"]
+    end
+
+    subgraph BUILD["Snapshot build (offline, periodic)"]
+        B1["Collect & normalize<br/>rank · price · review · planning type"]
+        B2["MD insight notes<br/>curated JSON"]
+    end
+
+    subgraph APP["Static front-end — no build"]
+        F1["beauty-best-report/index.html<br/>category tabs × mall tabs"]
+        F2["meta-trend-radar/index.html<br/>category filters · bookmarks · detail modal"]
+    end
+
+    subgraph SERVER["Flask API — meta-trend-radar/app.py"]
+        API1["GET /api/load"]
+        API2["GET|POST /api/refresh"]
+        DB[("meta_trends.json snapshot")]
+    end
+
+    S1 --> B1 --> F1
+    S2 --> B2 --> F2
+    F2 --> API1 --> DB
+    F2 --> API2 --> DB
+    API2 --> S2
+```
+
+| 구성 | 역할 | 기술 |
+| :--- | :--- | :--- |
+| **뷰티 MD 인사이트** | 몰 × 카테고리 랭킹·기획 구성·MD 인사이트를 탭 전환으로 탐색하는 단일 HTML 리포트 | HTML · CSS · Vanilla JS (외부 라이브러리 0) |
+| **1020 메타 트렌드 (화면)** | 29건 큐레이션 카드, 카테고리 필터, 북마크, 상세 모달, 실시간 신호 표시 | HTML · CSS · Vanilla JS |
+| **1020 메타 트렌드 (서버)** | 공개 소스 5곳 재수집, 스냅샷 저장, `/api/*` 제공 | Python 3 · Flask · requests |
+| **데이터** | JSON 스냅샷 파일 (`meta_trends.json`) · 공개 웹 소스 HTML 파싱 | 정적 JSON |
 
 ---
 
